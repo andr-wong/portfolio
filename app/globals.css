@@ -222,12 +222,27 @@ html, body { background: var(--paper); }
    actual portrait. */
 .paper-doc .fig-zero { margin-top: clamp(24px, 3.4vw, 36px); position: relative; }
 .paper-doc .fig-zero-visual {
-  position: relative; height: 150px; border: 1px solid var(--line); overflow: hidden;
+  position: relative; height: 172px; border: 1px solid var(--line); overflow: hidden;
   background: var(--tile); display: flex; align-items: center; justify-content: center;
+  background-image:
+    linear-gradient(var(--accent-2-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--accent-2-soft) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 .paper-doc .fig-zero-mark {
   font-family: var(--fd); font-style: italic; font-weight: 600;
   font-size: clamp(40px, 7vw, 64px); letter-spacing: -0.01em; color: var(--accent);
+  position: relative;
+}
+/* Print-production registration marks — a specimen-plate detail, in place
+   of the mark just floating alone in an otherwise empty box. */
+.paper-doc .fig-zero-corner { position: absolute; width: 14px; height: 14px; pointer-events: none; }
+.paper-doc .fig-zero-corner--tl { top: 10px; left: 10px; border-top: 1.5px solid var(--dim); border-left: 1.5px solid var(--dim); }
+.paper-doc .fig-zero-corner--tr { top: 10px; right: 10px; border-top: 1.5px solid var(--dim); border-right: 1.5px solid var(--dim); }
+.paper-doc .fig-zero-corner--bl { bottom: 10px; left: 10px; border-bottom: 1.5px solid var(--dim); border-left: 1.5px solid var(--dim); }
+.paper-doc .fig-zero-corner--br { bottom: 10px; right: 10px; border-bottom: 1.5px solid var(--dim); border-right: 1.5px solid var(--dim); }
+.paper-doc .fig-zero-coords {
+  position: absolute; bottom: 12px; left: 32px; font-size: 9.5px; color: var(--dim); letter-spacing: 0.04em;
 }
 .paper-doc .fig-zero figcaption {
   font-size: 10.5px; color: var(--dim); letter-spacing: 0.04em; margin-top: 8px; text-align: center;
@@ -240,6 +255,11 @@ html, body { background: var(--paper); }
 }
 .paper-doc .pspec { margin: 0 0 clamp(24px, 3vw, 34px); position: relative; }
 .paper-doc .pspec:last-child { margin-bottom: 0; }
+/* Column balancing after a column-span:all figure (see .fig-featured) can
+   otherwise split a short section's heading from its own figures into
+   different rebalanced columns — keep the whole section as one atomic
+   unit for sections short enough that this is a real risk. */
+.paper-doc .pspec-nobreak { break-inside: avoid; }
 .paper-doc .pspec h2 {
   font-family: var(--fd); font-weight: 600; font-size: 16.5px; letter-spacing: -0.005em;
   margin: 0 0 14px; break-after: avoid; display: flex; align-items: baseline; gap: 8px;
@@ -426,6 +446,21 @@ html, body { background: var(--paper); }
 .paper-doc .fig-casestudy:hover { border-color: currentColor; }
 
 .paper-doc .fig-supp { padding: 0; overflow: hidden; }
+
+/* A tied-to-the-work watermark, not decoration for its own sake — see
+   ProjectMotif.tsx. Sits in normal flow between the description and the
+   stack/doi line, right-aligned, low-contrast, so it never competes with
+   or sits underneath the text it accompanies. */
+.paper-doc .fig-motif { display: block; width: 92px; height: 34px; margin: 10px 0 0 auto; color: var(--dim); opacity: 0.8; }
+
+/* The one figure that breaks the otherwise-identical box rhythm: spans
+   both flowing columns (column-span pulls it out of the column flow
+   entirely, so it doesn't need break-inside), with a bigger mark and
+   heading to match its wider frame. Reserved for a single flagship
+   project — using it on more than one defeats the point. */
+.paper-doc .fig-featured { column-span: all; margin-bottom: clamp(24px, 3vw, 34px); }
+.paper-doc .fig-featured h3 { font-size: 22px; }
+.paper-doc .fig-featured .fig-motif { width: 132px; height: 46px; }
 
 /* ---- correspondence ---- */
 .paper-doc .correspondence { margin-top: clamp(32px, 4.5vw, 48px); padding-top: 22px; border-top: 1.5px solid var(--line); }

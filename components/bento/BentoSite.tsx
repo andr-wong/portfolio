@@ -6,6 +6,7 @@ import { BENTO, BENTO_PERSONAL, RESUME_URL } from './data';
 import { useBentoMotion } from './useBentoMotion';
 import { useProjectStatus } from './useProjectStatus';
 import { PersonalWidget } from './PersonalWidget';
+import ProjectMotif, { type MotifKind } from './ProjectMotif';
 
 const CI_REPO = 'andr-wong/portfolio';
 const CI_WORKFLOW_URL = `https://github.com/${CI_REPO}/actions/workflows/ci.yml`;
@@ -44,14 +45,19 @@ const Section = ({
   n,
   title,
   dly,
+  noBreak,
   children,
 }: {
   n: string;
   title: string;
   dly?: string;
+  noBreak?: boolean;
   children: React.ReactNode;
 }) => (
-  <section className="pspec reveal" style={{ '--d': dly ?? '0ms' } as React.CSSProperties}>
+  <section
+    className={`pspec reveal${noBreak ? ' pspec-nobreak' : ''}`}
+    style={{ '--d': dly ?? '0ms' } as React.CSSProperties}
+  >
     <h2>
       <span className="secnum mono">&sect;{n}</span> {title}
     </h2>
@@ -71,6 +77,8 @@ const Figure = ({
   meta,
   quiet,
   dly,
+  motif,
+  featured,
 }: {
   n: string;
   tag: string;
@@ -83,9 +91,11 @@ const Figure = ({
   meta?: React.ReactNode;
   quiet?: boolean;
   dly?: string;
+  motif?: MotifKind;
+  featured?: boolean;
 }) => (
   <figure
-    className={`fig reveal${quiet ? ' quiet' : ''}`}
+    className={`fig reveal${quiet ? ' quiet' : ''}${featured ? ' fig-featured' : ''}`}
     style={{ '--d': dly ?? '0ms' } as React.CSSProperties}
   >
     {href && <a className="fig-cover" href={href} target="_blank" rel="noreferrer" aria-label={`Open ${name}`} />}
@@ -96,6 +106,7 @@ const Figure = ({
       <h3>{name}</h3>
     </figcaption>
     <p>{desc}</p>
+    {motif && <ProjectMotif kind={motif} />}
     <p className="fig-meta mono">
       {tags.join(' · ')}
       {host && <span className="fig-doi">doi:{host}</span>}
@@ -154,7 +165,14 @@ export default function BentoSite({ variant, page, onOpenContact }: BentoSitePro
     <figure className="fig fig-zero reveal" style={{ '--d': '120ms' } as React.CSSProperties}>
       <div className="fig-plate mono">FIG. 0</div>
       <div className="fig-zero-visual" aria-hidden="true">
+        <span className="fig-zero-corner fig-zero-corner--tl" />
+        <span className="fig-zero-corner fig-zero-corner--tr" />
+        <span className="fig-zero-corner fig-zero-corner--bl" />
+        <span className="fig-zero-corner fig-zero-corner--br" />
         <span className="fig-zero-mark">AW</span>
+        {/* Adelaide's real coordinates, not a placeholder — a specimen-plate
+            detail that's actually true rather than decorative filler. */}
+        <span className="fig-zero-coords mono">34.9285&deg;S 138.6007&deg;E</span>
       </div>
       <figcaption className="mono">Subject, identifying marks visible in {city}.</figcaption>
     </figure>
@@ -233,6 +251,8 @@ export default function BentoSite({ variant, page, onOpenContact }: BentoSitePro
               href={p.mapster.url}
               caseStudyHref="/work/mapster"
               meta={<span className="fig-award">&#9733; {p.mapster.award}</span>}
+              motif="mapster"
+              featured
               dly="0ms"
             />
             <Figure
@@ -250,6 +270,7 @@ export default function BentoSite({ variant, page, onOpenContact }: BentoSitePro
                   live
                 </span>
               }
+              motif="headcount"
               dly="60ms"
             />
             <Figure
@@ -258,12 +279,13 @@ export default function BentoSite({ variant, page, onOpenContact }: BentoSitePro
               name={p.hcf.name}
               desc={p.hcf.desc}
               tags={p.hcf.stack}
+              motif="hcf"
               quiet
               dly="120ms"
             />
           </Section>
 
-          <Section n="3" title="Currently building" dly="120ms">
+          <Section n="3" title="Currently building" dly="120ms" noBreak>
             <Figure
               n="4"
               tag={b.churchApp.tag}
