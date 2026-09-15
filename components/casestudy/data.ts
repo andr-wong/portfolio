@@ -3,6 +3,20 @@ export interface CaseStudySection {
   paragraphs: string[];
 }
 
+// 'pending' renders a placeholder plate instead of a real screenshot — use
+// it for a stage whose real artifact hasn't been supplied yet, rather than
+// inventing a fake screenshot of history that didn't happen that way.
+export type IterationStageKind = 'paper' | 'spreadsheet' | 'screenshot' | 'pending';
+
+export interface IterationStage {
+  tag: string;
+  label: string;
+  body: string;
+  kind: IterationStageKind;
+  imageSrc?: string;
+  imageAlt?: string;
+}
+
 export interface CaseStudy {
   slug: string;
   name: string;
@@ -12,6 +26,7 @@ export interface CaseStudy {
   host: string;
   stack: string[];
   sections: CaseStudySection[];
+  iterationStory?: IterationStage[];
 }
 
 export const CASE_STUDIES: Record<string, CaseStudy> = {
@@ -56,6 +71,34 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         paragraphs: [
           "Vanilla JS, HTML, and CSS, with Supabase for the database, auth, and edge functions, deployed on GitHub Pages. No framework: the app is small enough that a build step would have cost more than it saved, and GitHub Pages' static hosting doesn't need one.",
         ],
+      },
+    ],
+    iterationStory: [
+      {
+        tag: 'STAGE 1',
+        label: 'A printed sheet',
+        kind: 'paper',
+        body: "Every Sunday, someone added up two services by hand on a printed sheet, then typed the total into WhatsApp. No history, and no way to check a number from a few weeks back.",
+      },
+      {
+        tag: 'STAGE 2',
+        label: 'A shared spreadsheet',
+        kind: 'spreadsheet',
+        body: "Next came a shared spreadsheet with a formula to do the adding. Less arithmetic by hand, but still no history, and two people editing the same cell at once still stepped on each other.",
+      },
+      {
+        tag: 'STAGE 3',
+        label: 'The first real app',
+        kind: 'pending',
+        body: "Replaced the spreadsheet with an actual app: one form, one total, nothing to fix by hand. (Real screenshot pending.)",
+      },
+      {
+        tag: 'STAGE 4',
+        label: 'Headcount today',
+        kind: 'screenshot',
+        imageSrc: '/casestudy/headcount-now.png',
+        imageAlt: 'The live Headcount sign-in screen for Hope Church Adelaide',
+        body: 'Now: Google sign-in, live paired counting, a searchable attendance lookup, and a stats view by week, month, and year.',
       },
     ],
   },

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { CaseStudy } from './data';
+import IterationStory from './IterationStory';
 
 export default function CaseStudyPage({ study }: { study: CaseStudy }) {
   return (
@@ -32,6 +33,15 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
           </section>
         ))}
       </div>
+
+      {study.iterationStory && (
+        <section className="pspec">
+          <h2>
+            <span className="secnum mono">&sect;{study.sections.length + 1}</span> How this evolved
+          </h2>
+          <IterationStory stages={study.iterationStory} ariaLabel={`How ${study.name} evolved`} />
+        </section>
+      )}
 
       <p className="mono see-also casestudy-nav">
         <Link href="/">&larr; Back to the full portfolio</Link> &middot;{' '}
