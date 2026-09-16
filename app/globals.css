@@ -282,10 +282,17 @@ html, body { background: var(--paper); }
   display: grid; border: 1px solid var(--line); position: relative; margin-bottom: 14px;
 }
 .paper-doc .iter-panel {
-  grid-area: 1 / 1; padding: 26px 20px 20px; opacity: 0; pointer-events: none;
+  grid-area: 1 / 1; position: absolute; inset: 0;
+  padding: 26px 20px 20px; opacity: 0; pointer-events: none;
   transition: opacity .45s ease, transform .5s cubic-bezier(.22,1,.36,1);
 }
-.paper-doc .iter-panel.is-active { opacity: 1; transform: none; pointer-events: auto; }
+/* Only the active panel sits in normal flow, so the viewport's height
+   tracks its content instead of stretching every panel to match the
+   tallest one (the real screenshot stage left short text-only stages
+   with a large dead gap below their content). */
+.paper-doc .iter-panel.is-active {
+  position: relative; opacity: 1; transform: none; pointer-events: auto;
+}
 .paper-doc .iter-caption { margin-top: 16px; }
 .paper-doc .iter-caption h3 {
   font-family: var(--fd); font-weight: 600; font-size: 16px; margin: 0 0 6px;
