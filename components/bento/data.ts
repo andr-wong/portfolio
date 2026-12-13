@@ -40,8 +40,8 @@ export const BENTO = {
   location: { city: 'Adelaide, SA', meta: 'Adelaide, SA · UTC+9:30' },
   stats: [
     { n: 3, suffix: 'yr', cap: 'writing production code' },
-    { n: 7, suffix: '', cap: 'projects shipped or completed' },
-    { n: 3, suffix: '', cap: 'apps live in production' },
+    { n: 10, suffix: '', cap: 'projects shipped or completed' },
+    { n: 4, suffix: '', cap: 'apps live in production' },
     { n: '2nd', suffix: '', cap: 'CSC × UPC Hackathon 2025' },
   ] as StatItem[],
   skills: [
@@ -80,23 +80,44 @@ export const BENTO = {
       desc: 'Someone used to sit down every week and manually match passengers to drivers. Now Dijkstra\'s algorithm does it: high-priority passengers seated first, everyone else route-optimised by total distance. Addresses save between runs, groups and destinations are configurable, and the whole thing renders on a live map with autocomplete on the address fields.',
       stack: ['Next.js', 'MapLibre', 'OSRM', 'Supabase', 'Mapbox Geocoding', 'Zustand'],
     } as ProjectData,
+    reimbursements: {
+      tag: 'PRJ_004',
+      name: 'Reimbursement Portal',
+      live: true,
+      desc: "Claiming a reimbursement at Hope Church used to mean emailing different people, then someone hand-typing every cost and GST amount into a spreadsheet. Now you photograph the receipt. Claude reads the date, store, total and GST off it, a check catches GST that doesn't add up before anything is sent, and the portal fills in the church's exact Excel claim form and emails it to whoever handles that department. Department, organiser and event are suggested from past claims, so most receipts need a single tap.",
+      stack: ['Next.js', 'Supabase', 'Claude Vision', 'ExcelJS', 'Resend'],
+      url: 'https://hcf-reimbursement-portal.vercel.app',
+      host: 'hcf-reimbursement-portal.vercel.app',
+    } as ProjectData,
+    sst: {
+      tag: 'PRJ_005',
+      name: 'Sunday Setup Checklist',
+      desc: "The Sunday setup team worked off a static checklist, so nobody could tell what someone else had already done. Now everyone opens the same link on their phone and a tick shows up on every screen straight away, even after a phone sleeps or drops offline. The list clears itself at midnight every Monday, the top of the page says which bins go out this week, and anyone on the team can change the tasks by editing one Markdown file on GitHub.",
+      stack: ['Cloudflare Workers', 'Durable Objects', 'TypeScript', 'Playwright'],
+    } as ProjectData,
+    trip: {
+      tag: 'PRJ_006',
+      name: 'Trip Planner',
+      desc: "53 days across Asia, travelling solo. Instead of juggling screenshots and booking emails, I built the app I travelled with: an offline-first PWA with the itinerary hour by hour, every train seat and flight gate, a push reminder before each flight's online check-in, and state that syncs across devices without overwriting edits. Family got their own invite-only view with flights, hotels, weather and my \"I'm safe\" check-ins. I kept updating it from the road, 268 commits in all.",
+      stack: ['Vanilla JS', 'Cloudflare Pages', 'D1', 'Web Push', 'Service Worker'],
+    } as ProjectData,
   },
   building: {
     churchApp: {
       tag: 'WIP_001',
-      name: 'Church Management App',
-      desc: "Hope Church currently pays a recurring yearly fee for externally-hosted management software. I'm building an in-house replacement: same job, but something we actually own and can change ourselves as the church's needs shift, instead of waiting on a vendor's roadmap.",
-      stack: [],
+      name: 'Hope Adelaide App',
+      desc: "Hope Church pays around $150 a month for a hosted church app it can't really change. With a co-developer, I'm building the replacement: an iOS and Android app for 400 to 500 members that covers everything the current one does, plus the features it can't. The church owns it, so changes ship when the church needs them instead of whenever a vendor gets round to it.",
+      stack: ['Expo', 'React Native', 'TypeScript', 'Zustand'],
     } as ProjectData,
-    reimbursements: {
+    parking: {
       tag: 'WIP_002',
-      name: 'Reimbursement Automation',
-      desc: "Reimbursements at Hope Church currently mean emailing different people, then someone hand-entering every cost and GST amount into a spreadsheet. I'm replacing that with a single upload: staff photograph their receipts, an AI agent reads the costs and GST straight off them, and the totals come out the other end without anyone typing a number.",
+      name: 'Parking Finder',
+      desc: "Every trip into the Adelaide CBD starts the same way: open Wilson, open UPark+, compare rates for however long I'm staying, which can be anywhere from one hour to sixteen. I'm building the tool that does that comparison for me and picks the cheapest car park for the exact stay. It's for my own trips first; if it holds up, it might become an app other people can use.",
       stack: [],
     } as ProjectData,
   },
   timeline: [
-    ['2026', 'Final year. Open to grad roles.'],
+    ['2026', 'Final year. Shipped the reimbursement portal. Open to grad roles.'],
     ['2025', 'Mapster, 2nd at CSC × UPC Hackathon.'],
     ['2024', 'Retail at JB Hi-Fi & Myer. Shipped Headcount.'],
     ['2023', 'Switched Mech Eng → Computer Science, UofA.'],

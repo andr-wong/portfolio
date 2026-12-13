@@ -110,7 +110,7 @@ export default function CommandPalette({
       external: true,
       run: () => window.open('/feed.xml', '_blank', 'noopener,noreferrer'),
     });
-    for (const proj of [BENTO.projects.mapster, BENTO.projects.headcount]) {
+    for (const proj of [BENTO.projects.mapster, BENTO.projects.headcount, BENTO.projects.reimbursements]) {
       if (!proj.url) continue;
       list.push({
         id: `proj-${proj.host}`,

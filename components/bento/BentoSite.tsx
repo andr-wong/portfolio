@@ -275,19 +275,53 @@ export default function BentoSite({ variant, page, onOpenContact }: BentoSitePro
             />
             <Figure
               n="3"
+              tag={p.reimbursements.tag}
+              name={p.reimbursements.name}
+              desc={p.reimbursements.desc}
+              tags={p.reimbursements.stack}
+              host={p.reimbursements.host}
+              href={p.reimbursements.url}
+              meta={
+                <span className="fig-live">
+                  <span className="livedot" />
+                  live
+                </span>
+              }
+              dly="120ms"
+            />
+            <Figure
+              n="4"
               tag={p.hcf.tag}
               name={p.hcf.name}
               desc={p.hcf.desc}
               tags={p.hcf.stack}
               motif="hcf"
               quiet
-              dly="120ms"
+              dly="180ms"
+            />
+            <Figure
+              n="5"
+              tag={p.sst.tag}
+              name={p.sst.name}
+              desc={p.sst.desc}
+              tags={p.sst.stack}
+              quiet
+              dly="240ms"
+            />
+            <Figure
+              n="6"
+              tag={p.trip.tag}
+              name={p.trip.name}
+              desc={p.trip.desc}
+              tags={p.trip.stack}
+              quiet
+              dly="300ms"
             />
           </Section>
 
           <Section n="3" title="Currently building" dly="120ms" noBreak>
             <Figure
-              n="4"
+              n="7"
               tag={b.churchApp.tag}
               name={b.churchApp.name}
               desc={b.churchApp.desc}
@@ -297,11 +331,11 @@ export default function BentoSite({ variant, page, onOpenContact }: BentoSitePro
               dly="0ms"
             />
             <Figure
-              n="5"
-              tag={b.reimbursements.tag}
-              name={b.reimbursements.name}
-              desc={b.reimbursements.desc}
-              tags={b.reimbursements.stack}
+              n="8"
+              tag={b.parking.tag}
+              name={b.parking.name}
+              desc={b.parking.desc}
+              tags={b.parking.stack}
               meta={<span className="fig-wip">in progress</span>}
               quiet
               dly="60ms"
@@ -340,6 +374,7 @@ export default function BentoSite({ variant, page, onOpenContact }: BentoSitePro
                 {[
                   { label: p.mapster.name, host: p.mapster.host },
                   { label: p.headcount.name, host: p.headcount.host },
+                  { label: p.reimbursements.name, host: p.reimbursements.host },
                 ].map(({ label, host }) => {
                   const check = projectStatus?.projects.find((c) => c.host === host);
                   return (

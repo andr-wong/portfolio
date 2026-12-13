@@ -19,6 +19,7 @@ export interface StatusResponse {
 const TARGETS: readonly { host: string; url: string }[] = [
   { host: 'mapster.city', url: 'https://mapster.city' },
   { host: 'headcount.andrwong.com', url: 'https://headcount.andrwong.com' },
+  { host: 'hcf-reimbursement-portal.vercel.app', url: 'https://hcf-reimbursement-portal.vercel.app' },
 ]
 
 const TIMEOUT_MS = 5000
