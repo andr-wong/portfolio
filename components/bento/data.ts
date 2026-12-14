@@ -1,7 +1,14 @@
 export const RESUME_URL = '/andrew-wong-resume.pdf';
 
 export type StatItem = { n: number | string; suffix: string; cap: string };
-export type Skill = [string, number];
+// Evidence, not a self-rating: each skill cites the projects (keys of
+// BENTO.projects / BENTO.building) that actually used it, plus an
+// optional note for work that isn't on this page (e.g. coursework).
+export interface Skill {
+  name: string;
+  usedIn: string[];
+  note?: string;
+}
 
 export type TimelineEntry = [string, string];
 export type NowEntry = [string, string];
@@ -17,6 +24,8 @@ export interface ProjectData {
   award?: string;
   live?: boolean;
   github?: string;
+  // One line, outcome first, only from a source that backs it up.
+  result?: string;
 }
 
 export interface ContactInfo {
@@ -41,32 +50,34 @@ export const BENTO = {
   stats: [
     { n: 3, suffix: 'yr', cap: 'writing production code' },
     { n: 10, suffix: '', cap: 'projects shipped or completed' },
-    { n: 4, suffix: '', cap: 'apps live in production' },
+    { n: 3, suffix: '', cap: 'apps live in production' },
     { n: '2nd', suffix: '', cap: 'CSC × UPC Hackathon 2025' },
   ] as StatItem[],
   skills: [
-    ['TypeScript / JS', 96],
-    ['Python', 92],
-    ['React / Next.js', 84],
-    ['SvelteKit', 80],
-    ['Supabase / Postgres', 82],
-    ['Maps · GL / OSRM', 78],
-    ['C++ · R', 62],
+    { name: 'TypeScript / JS', usedIn: ['mapster', 'headcount', 'hcf', 'reimbursements', 'sst', 'trip', 'churchApp'] },
+    { name: 'Supabase / Postgres', usedIn: ['mapster', 'headcount', 'hcf', 'reimbursements'] },
+    { name: 'React / Next.js', usedIn: ['hcf', 'reimbursements', 'churchApp'] },
+    { name: 'LLM & vision APIs', usedIn: ['mapster', 'reimbursements'] },
+    { name: 'Cloudflare Workers / D1', usedIn: ['sst', 'trip'] },
+    { name: 'Maps · GL / OSRM', usedIn: ['mapster', 'hcf'] },
+    { name: 'Python', usedIn: ['mapster'], note: 'ML coursework' },
+    { name: 'SvelteKit', usedIn: ['mapster'] },
+    { name: 'C++ · R', usedIn: [], note: 'coursework' },
   ] as Skill[],
   projects: {
     mapster: {
       tag: 'PRJ_001',
       award: '2nd · CSC × UPC 2025',
+      result: '2nd place at CSC × UPC Hackathon 2025, with 100+ live events from six sources.',
       name: 'Mapster',
       desc: "Adelaide's events, pulled onto one map. 100+ listings from six live sources (Eventbrite, Ticketmaster, Adelaide Festival Centre, SA Tourism, and more), deduped against each other so the same gig doesn't show up six times. Also reads paper posters: point OpenAI Vision at a photo of a flyer stapled to a pole, get a structured event out the other end. Built the map, the Ticketmaster integration, and the scraper dedup logic myself, with the HackerCodex team, in one hackathon weekend.",
       stack: ['SvelteKit', 'FastAPI', 'Supabase', 'Mapbox GL', 'OpenAI'],
-      url: 'https://mapster.city',
-      host: 'mapster.city',
       github: 'https://github.com/andr-wong',
     } as ProjectData,
     headcount: {
       tag: 'PRJ_002',
       name: 'Headcount',
+      result: 'Replaced a hand-typed WhatsApp count; in use at Hope Church since 2024.',
       live: true,
       desc: "Two Sunday services, attendance tracked by someone typing it into WhatsApp by hand. Built the app that replaced it: paste-to-import for the exact message formats staff already used, so nobody had to change how they worked. Kept growing since launch: two counters can now see each other's tallies live so nobody double-counts a row, there's a searchable lookup for returning visitors, and pastors get a stats view broken down by week, month, and year.",
       stack: ['Vanilla JS', 'Supabase', 'Edge Fns'],
@@ -77,12 +88,14 @@ export const BENTO = {
     hcf: {
       tag: 'PRJ_003',
       name: 'HCF Router',
+      result: 'A weekly by-hand passenger and driver match, now worked out by the app.',
       desc: 'Someone used to sit down every week and manually match passengers to drivers. Now Dijkstra\'s algorithm does it: high-priority passengers seated first, everyone else route-optimised by total distance. Addresses save between runs, groups and destinations are configurable, and the whole thing renders on a live map with autocomplete on the address fields.',
       stack: ['Next.js', 'MapLibre', 'OSRM', 'Supabase', 'Mapbox Geocoding', 'Zustand'],
     } as ProjectData,
     reimbursements: {
       tag: 'PRJ_004',
       name: 'Reimbursement Portal',
+      result: 'Built to turn a ~20 minute claim into a photo and a tap.',
       live: true,
       desc: "Claiming a reimbursement at Hope Church used to mean emailing different people, then someone hand-typing every cost and GST amount into a spreadsheet. Now you photograph the receipt. Claude reads the date, store, total and GST off it, a check catches GST that doesn't add up before anything is sent, and the portal fills in the church's exact Excel claim form and emails it to whoever handles that department. Department, organiser and event are suggested from past claims, so most receipts need a single tap.",
       stack: ['Next.js', 'Supabase', 'Claude Vision', 'ExcelJS', 'Resend'],
@@ -92,12 +105,14 @@ export const BENTO = {
     sst: {
       tag: 'PRJ_005',
       name: 'Sunday Setup Checklist',
+      result: 'One shared list for the whole setup team, live on every phone.',
       desc: "The Sunday setup team worked off a static checklist, so nobody could tell what someone else had already done. Now everyone opens the same link on their phone and a tick shows up on every screen straight away, even after a phone sleeps or drops offline. The list clears itself at midnight every Monday, the top of the page says which bins go out this week, and anyone on the team can change the tasks by editing one Markdown file on GitHub.",
       stack: ['Cloudflare Workers', 'Durable Objects', 'TypeScript', 'Playwright'],
     } as ProjectData,
     trip: {
       tag: 'PRJ_006',
       name: 'Trip Planner',
+      result: 'Travelled with it for all 53 days; 65 of its 268 commits were made on the road.',
       desc: "53 days across Asia, travelling solo. Instead of juggling screenshots and booking emails, I built the app I travelled with: an offline-first PWA with the itinerary hour by hour, every train seat and flight gate, a push reminder before each flight's online check-in, and state that syncs across devices without overwriting edits. Family got their own invite-only view with flights, hotels, weather and my \"I'm safe\" check-ins. I kept updating it from the road, 268 commits in all.",
       stack: ['Vanilla JS', 'Cloudflare Pages', 'D1', 'Web Push', 'Service Worker'],
     } as ProjectData,

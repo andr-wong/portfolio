@@ -50,6 +50,22 @@ describe('BENTO (work page data)', () => {
     }
   })
 
+  it('every shipped project states a one-line result', () => {
+    for (const project of Object.values(BENTO.projects)) {
+      expect(project.result?.length ?? 0).toBeGreaterThan(0)
+    }
+  })
+
+  it('every skill is backed by real projects or a stated note, never a bare self-rating', () => {
+    const known = new Set([...Object.keys(BENTO.projects), ...Object.keys(BENTO.building)])
+    for (const skill of BENTO.skills) {
+      for (const key of skill.usedIn) {
+        expect(known.has(key), `${skill.name} cites unknown project "${key}"`).toBe(true)
+      }
+      expect(skill.usedIn.length + (skill.note ? 1 : 0)).toBeGreaterThan(0)
+    }
+  })
+
   it('building tags do not collide with shipped project tags', () => {
     const projectTags = Object.values(BENTO.projects).map((p) => p.tag)
     const buildingTags = Object.values(BENTO.building).map((p) => p.tag)

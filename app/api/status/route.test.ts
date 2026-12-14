@@ -13,7 +13,7 @@ describe('GET /api/status', () => {
     )
     const res = await GET()
     const body = (await res.json()) as StatusResponse
-    expect(body.projects).toHaveLength(3)
+    expect(body.projects).toHaveLength(2)
     for (const check of body.projects) {
       expect(check.ok).toBe(true)
       expect(check.ms).not.toBeNull()
@@ -60,6 +60,6 @@ describe('GET /api/status', () => {
     )
     const res = await GET()
     const body = (await res.json()) as StatusResponse
-    expect(body.projects.map((c) => c.ok)).toEqual([false, true, true])
+    expect(body.projects.map((c) => c.ok)).toEqual([false, true])
   })
 })

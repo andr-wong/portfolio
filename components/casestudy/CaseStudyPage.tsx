@@ -9,10 +9,15 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
         <h1 className="paper-title">{study.name}</h1>
         <p className="paper-subtitle">{study.tagline}</p>
         <p className="byline mono">
-          {study.meta} &middot;{' '}
-          <a href={study.liveUrl} target="_blank" rel="noreferrer">
-            {study.host} &#8599;
-          </a>
+          {study.meta}
+          {study.liveUrl && (
+            <>
+              {' '}&middot;{' '}
+              <a href={study.liveUrl} target="_blank" rel="noreferrer">
+                {study.host} &#8599;
+              </a>
+            </>
+          )}
         </p>
         <p className="keywords mono">
           <span className="kw-label">Stack:</span> {study.stack.join(', ')}
@@ -44,10 +49,15 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
       )}
 
       <p className="mono see-also casestudy-nav">
-        <Link href="/">&larr; Back to the full portfolio</Link> &middot;{' '}
-        <a href={study.liveUrl} target="_blank" rel="noreferrer">
-          Visit {study.name} &#8599;
-        </a>
+        <Link href="/">&larr; Back to the full portfolio</Link>
+        {study.liveUrl && (
+          <>
+            {' '}&middot;{' '}
+            <a href={study.liveUrl} target="_blank" rel="noreferrer">
+              Visit {study.name} &#8599;
+            </a>
+          </>
+        )}
       </p>
 
       <footer className="doc-footer mono">p. 1 of 1 &middot; compiled 2026 &middot; Andrew Wong</footer>

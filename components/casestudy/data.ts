@@ -22,8 +22,9 @@ export interface CaseStudy {
   name: string;
   tagline: string;
   meta: string;
-  liveUrl: string;
-  host: string;
+  // Omit while the deployment is offline, rather than linking to a dead site.
+  liveUrl?: string;
+  host?: string;
   stack: string[];
   sections: CaseStudySection[];
   iterationStory?: IterationStage[];
@@ -108,8 +109,6 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     tagline:
       "Pulling Adelaide's scattered event listings (six sources, plus paper posters) onto one map.",
     meta: '2nd Place, CSC × UPC Hackathon 2025',
-    liveUrl: 'https://mapster.city',
-    host: 'mapster.city',
     stack: [
       'SvelteKit',
       'TypeScript',

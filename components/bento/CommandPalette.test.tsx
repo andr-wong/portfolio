@@ -104,11 +104,12 @@ describe('CommandPalette', () => {
     expect(onOpenChange).toHaveBeenCalledWith(true)
   })
 
-  it('only lists projects that have a live url (HCF Router is excluded)', () => {
+  it('only lists projects that have a live url (HCF Router and offline Mapster are excluded)', () => {
     setup()
-    expect(screen.getByText('Open Mapster')).toBeInTheDocument()
     expect(screen.getByText('Open Headcount')).toBeInTheDocument()
+    expect(screen.getByText('Open Reimbursement Portal')).toBeInTheDocument()
     expect(screen.queryByText('Open HCF Router')).not.toBeInTheDocument()
+    expect(screen.queryByText('Open Mapster')).not.toBeInTheDocument()
   })
 
   it('shows "No matches." for a query that matches nothing', () => {

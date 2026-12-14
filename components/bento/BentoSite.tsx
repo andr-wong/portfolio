@@ -7,6 +7,7 @@ import { useBentoMotion } from './useBentoMotion';
 import { useProjectStatus } from './useProjectStatus';
 import { PersonalWidget } from './PersonalWidget';
 import ProjectMotif, { type MotifKind } from './ProjectMotif';
+import { Building, Contributions, FigureZero, SkillEvidence } from './WorkSections';
 
 const CI_REPO = 'andr-wong/portfolio';
 const CI_WORKFLOW_URL = `https://github.com/${CI_REPO}/actions/workflows/ci.yml`;
@@ -161,7 +162,7 @@ export default function BentoSite({ variant, page, onOpenContact }: BentoSitePro
     };
   }, [variant, page, ref]);
 
-  const FigureZero = ({ city }: { city: string }) => (
+  const SubjectFigure = ({ city }: { city: string }) => (
     <figure className="fig fig-zero reveal" style={{ '--d': '120ms' } as React.CSSProperties}>
       <div className="fig-plate mono">FIG. 0</div>
       <div className="fig-zero-visual" aria-hidden="true">
@@ -170,8 +171,7 @@ export default function BentoSite({ variant, page, onOpenContact }: BentoSitePro
         <span className="fig-zero-corner fig-zero-corner--bl" />
         <span className="fig-zero-corner fig-zero-corner--br" />
         <span className="fig-zero-mark">AW</span>
-        {/* Adelaide's real coordinates, not a placeholder — a specimen-plate
-            detail that's actually true rather than decorative filler. */}
+        {/* Adelaide's real coordinates, not a placeholder. */}
         <span className="fig-zero-coords mono">34.9285&deg;S 138.6007&deg;E</span>
       </div>
       <figcaption className="mono">Subject, identifying marks visible in {city}.</figcaption>
@@ -180,10 +180,9 @@ export default function BentoSite({ variant, page, onOpenContact }: BentoSitePro
 
   const renderWork = () => {
     const p = BENTO.projects;
-    const b = BENTO.building;
     const keywords = BENTO.skills
-      .slice(0, 5)
-      .map(([k]) => k)
+      .slice(0, 4)
+      .map((skill) => skill.name)
       .join(', ');
     return (
       <>
@@ -207,142 +206,23 @@ export default function BentoSite({ variant, page, onOpenContact }: BentoSitePro
           <p className="status-line mono">{BENTO.status} (under review)</p>
         </section>
 
-        <FigureZero city={BENTO.location.city} />
+        <FigureZero />
+
+        <div className="paper-wide">
+          <Section n="1" title="Contributions" dly="0ms">
+            <Contributions />
+          </Section>
+          <Section n="2" title="Currently building" dly="60ms">
+            <Building />
+          </Section>
+        </div>
 
         <div className="paper-body">
-          <Section n="1" title="Related work" dly="0ms">
-            <table className="spec-table">
-              <thead>
-                <tr>
-                  <th>Domain</th>
-                  <th>Confidence</th>
-                </tr>
-              </thead>
-              <tbody>
-                {BENTO.skills.map(([k, v], i) => (
-                  <tr key={k}>
-                    <td>{k}</td>
-                    <td className="mono bar-cell">
-                      <span className="bar-track">
-                        <span
-                          className="bar-fill"
-                          style={{
-                            transform: shown ? `scaleX(${v / 100})` : 'scaleX(0)',
-                            transitionDelay: `${300 + i * 60}ms`,
-                          }}
-                        />
-                      </span>
-                      {v}%
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <Section n="3" title="Methods" dly="0ms">
+            <SkillEvidence />
           </Section>
 
-          <Section n="2" title="Contributions" dly="60ms">
-            <Figure
-              n="1"
-              tag={p.mapster.tag}
-              name={p.mapster.name}
-              desc={p.mapster.desc}
-              tags={p.mapster.stack}
-              host={p.mapster.host}
-              href={p.mapster.url}
-              caseStudyHref="/work/mapster"
-              meta={<span className="fig-award">&#9733; {p.mapster.award}</span>}
-              motif="mapster"
-              featured
-              dly="0ms"
-            />
-            <Figure
-              n="2"
-              tag={p.headcount.tag}
-              name={p.headcount.name}
-              desc={p.headcount.desc}
-              tags={p.headcount.stack}
-              host={p.headcount.host}
-              href={p.headcount.url}
-              caseStudyHref="/work/headcount"
-              meta={
-                <span className="fig-live">
-                  <span className="livedot" />
-                  live
-                </span>
-              }
-              motif="headcount"
-              dly="60ms"
-            />
-            <Figure
-              n="3"
-              tag={p.reimbursements.tag}
-              name={p.reimbursements.name}
-              desc={p.reimbursements.desc}
-              tags={p.reimbursements.stack}
-              host={p.reimbursements.host}
-              href={p.reimbursements.url}
-              meta={
-                <span className="fig-live">
-                  <span className="livedot" />
-                  live
-                </span>
-              }
-              dly="120ms"
-            />
-            <Figure
-              n="4"
-              tag={p.hcf.tag}
-              name={p.hcf.name}
-              desc={p.hcf.desc}
-              tags={p.hcf.stack}
-              motif="hcf"
-              quiet
-              dly="180ms"
-            />
-            <Figure
-              n="5"
-              tag={p.sst.tag}
-              name={p.sst.name}
-              desc={p.sst.desc}
-              tags={p.sst.stack}
-              quiet
-              dly="240ms"
-            />
-            <Figure
-              n="6"
-              tag={p.trip.tag}
-              name={p.trip.name}
-              desc={p.trip.desc}
-              tags={p.trip.stack}
-              quiet
-              dly="300ms"
-            />
-          </Section>
-
-          <Section n="3" title="Currently building" dly="120ms" noBreak>
-            <Figure
-              n="7"
-              tag={b.churchApp.tag}
-              name={b.churchApp.name}
-              desc={b.churchApp.desc}
-              tags={b.churchApp.stack}
-              meta={<span className="fig-wip">in progress</span>}
-              quiet
-              dly="0ms"
-            />
-            <Figure
-              n="8"
-              tag={b.parking.tag}
-              name={b.parking.name}
-              desc={b.parking.desc}
-              tags={b.parking.stack}
-              meta={<span className="fig-wip">in progress</span>}
-              quiet
-              dly="60ms"
-            />
-          </Section>
-
-          <Section n="4" title="Evaluation" dly="180ms">
+          <Section n="4" title="Evaluation" dly="60ms">
             <table className="spec-table results-table">
               <tbody>
                 {BENTO.stats.map((s, i) => (
@@ -358,7 +238,7 @@ export default function BentoSite({ variant, page, onOpenContact }: BentoSitePro
             </table>
           </Section>
 
-          <Section n="5" title="Chronology" dly="240ms">
+          <Section n="5" title="Chronology" dly="120ms">
             <ol className="ref-list mono">
               {BENTO.timeline.map(([y, t]) => (
                 <li key={y}>
@@ -368,11 +248,10 @@ export default function BentoSite({ variant, page, onOpenContact }: BentoSitePro
             </ol>
           </Section>
 
-          <Section n="6" title="Status" dly="300ms">
+          <Section n="6" title="Status" dly="180ms">
             <table className="spec-table status-table">
               <tbody>
                 {[
-                  { label: p.mapster.name, host: p.mapster.host },
                   { label: p.headcount.name, host: p.headcount.host },
                   { label: p.reimbursements.name, host: p.reimbursements.host },
                 ].map(({ label, host }) => {
@@ -414,7 +293,7 @@ export default function BentoSite({ variant, page, onOpenContact }: BentoSitePro
             </p>
           </Section>
 
-          <Section n="7" title="Colophon" dly="360ms">
+          <Section n="7" title="Colophon" dly="240ms">
             <p className="prose-text">
               Built with Next.js 16 and React 19, typeset in Source Serif 4 and IBM Plex Mono.
               Every push runs lint, a typecheck, and the full test suite before it deploys (see
@@ -484,7 +363,7 @@ export default function BentoSite({ variant, page, onOpenContact }: BentoSitePro
           <p className="status-line mono">{bp.status}</p>
         </section>
 
-        <FigureZero city={bp.location.city} />
+        <SubjectFigure city={bp.location.city} />
 
         <div className="paper-body">
           <Section n="1" title="Off the clock" dly="0ms">
