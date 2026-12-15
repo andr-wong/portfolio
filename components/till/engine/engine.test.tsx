@@ -33,7 +33,7 @@ describe('terminal replies', () => {
 describe('startEngine', () => {
   let root: HTMLElement
   beforeEach(() => {
-    vi.stubGlobal('matchMedia', () => ({ matches: false }))
+    vi.stubGlobal('matchMedia', () => Object.assign(new EventTarget(), { matches: false }))
     vi.stubGlobal('IntersectionObserver', class { observe() {} disconnect() {} })
     Object.defineProperty(document, 'fonts', { configurable: true, value: { ready: Promise.resolve() } })
     HTMLCanvasElement.prototype.getContext = (() => null) as never
@@ -60,6 +60,20 @@ describe('startEngine', () => {
     stop()
     cmdK()
     expect(term.classList.contains('open')).toBe(true)
+  })
+
+  it('opens the phone menu, blocks the page behind it, and closes on a link', () => {
+    const stop = startEngine(root), button = root.querySelector<HTMLElement>('#menuBtn')!, main = root.querySelector('main')!
+    button.click()
+    expect(root.dataset.menu).toBe('open')
+    expect(button.getAttribute('aria-expanded')).toBe('true')
+    expect(main.inert).toBe(true)
+    root.querySelector<HTMLElement>('#menu a[href="#projects"]')!.click()
+    expect(root.dataset.menu).toBe('closed')
+    expect(main.inert).toBe(false)
+    button.click()
+    stop()
+    expect(document.documentElement.style.overflow).toBe('')
   })
 
   it('has no dead links', () => {

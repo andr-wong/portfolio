@@ -10,6 +10,7 @@ import Retired from './sections/Retired';
 import Stack from './sections/Stack';
 import TopNav from './sections/TopNav';
 import './till.css';
+import './mobile.css';
 
 const display = Bricolage_Grotesque({ subsets: ['latin'], axes: ['opsz'], variable: '--font-display', display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });

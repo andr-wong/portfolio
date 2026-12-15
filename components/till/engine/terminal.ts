@@ -30,6 +30,7 @@ export function startTerminal({ $, on, after }: Stage, setHand: (hand: boolean) 
   const close = () => { if (!isOpen()) return; term.classList.remove('open'); opener?.focus({ preventScroll: true }); };
 
   on($('#kbd'), 'click', open);
+  on($('#menuTerm'), 'click', open);
   on(term, 'click', (e) => { if (e.target === term) close(); });
   on<KeyboardEvent>(window, 'keydown', (e) => {
     const typing = !!(e.target as Element | null)?.closest?.('input, textarea, select');

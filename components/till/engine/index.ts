@@ -1,5 +1,5 @@
 import { startChangelog, startCode, startDiff, startPhones, startPiano, startSlider, startTally, startTrip, startWords } from './bento';
-import { startFooter, startInk, startModes, startReveals, startScrollProgress, startTabTitle } from './chrome';
+import { startFooter, startInk, startMenu, startModes, startReveals, startScrollProgress } from './chrome';
 import { startClock, startSheet } from './hero';
 import { startPaper } from './paper';
 import { startPrinter } from './print';
@@ -19,10 +19,10 @@ export function startEngine(root: HTMLElement): () => void {
   startReveals(stage); // first, so content is visible even if a scene fails
   const stopPaper = startPaper(stage);
   startPrinter(stage);
+  const closeMenu = startMenu(stage);
   startTerminal(stage, startModes(stage));
-  const restoreTitle = startTabTitle(stage);
   for (const start of SCENES) {
     try { start(stage); } catch (error) { console.error('Homepage scene failed to start', error); }
   }
-  return () => { stopPaper(); restoreTitle(); stage.dispose(); };
+  return () => { stopPaper(); closeMenu(); stage.dispose(); };
 }

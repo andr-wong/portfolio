@@ -7,7 +7,7 @@
 
 ## Summary
 
-I'm a Computer Science student at Adelaide University who just finished all my exams (degree conferral is expected late Sept/early Oct 2026). I build things people actually use. Replaced a church's manual WhatsApp attendance chain with a full production web app, now in live use. Won 2nd place at the CSC × UPC Hackathon 2025 with a platform pulling 100+ live events from six sources. When I see a process being done manually that shouldn't be, I tend to end up writing the software for it. Looking for a graduate role where I can do that at larger scale.
+Computer Science (Artificial Intelligence) student at Adelaide University, all coursework completed 2026, joining Deloitte. Most of what I build starts with someone doing a job by hand that a computer should be doing. At Hope Church Adelaide that meant attendance, reimbursements and the Sunday setup checklist. I built an app for each, and the attendance app is now used by about 10 people every week. I care about the unglamorous parts too: who can see and change what, tests that run before anything goes live, and fixing what a security review turns up. Also won 2nd place at the CSC × UPC Hackathon 2025.
 
 ---
 
@@ -63,43 +63,66 @@ McDonald's — Adelaide, SA
 
 ## What I'm Building Now
 
-**Church Management App — Hope Church Adelaide**
-- Building an end-to-end, in-house app to replace the church's externally-hosted management software. It cuts the recurring yearly subscription cost and gives us a system we can actually modify and update ourselves as the church's needs change
+**Hope Adelaide App** *(in progress, with a co-developer)*
+- iOS/Android app for the church's 400–500 members, to replace an externally hosted church app (about $150/month) that the church can't customise
+- **Stack so far:** Expo, React Native, TypeScript, Zustand
 
-**HCF Transport Calculator**
-- Passenger-to-driver assignment was done by hand each week. Built a tool that does it automatically
+**HCF Transport Calculator** *(work in progress)*
+- Passenger-to-driver assignment was done by hand each week. Building a tool that does it automatically
 - Uses Dijkstra's shortest-distance algorithm: high-priority passengers assigned first, then the rest are route-optimised by total distance (driver → passenger → destination)
 - Saves driver and passenger addresses; supports multiple groups (church, lifegroup, custom) and configurable destinations
 - Address autocomplete via Mapbox Geocoding API; routes rendered on an interactive MapLibre map with OpenStreetMap tiles and OSRM routing
 - **Stack:** Next.js 16, React 19, TypeScript, Supabase (PostgreSQL), MapLibre GL, OSRM, Mapbox Geocoding API, Zustand, Tailwind CSS, shadcn/ui
 
-**Reimbursement Automation — Hope Church Adelaide**
-- Replacing the manual reimbursement process (emailing different people, then hand-entering every cost and GST amount into a spreadsheet) with a webapp: staff upload receipts, and an AI agent reads them and pulls out the costs automatically
-- The whole process becomes a single upload, with totals and GST calculated automatically instead of typed in by hand
-
 ---
 
 ## Projects
 
+**Hope Church Adelaide — Headcount Tool**
+https://headcount.andrwong.com *(in live use, about 10 people access it each week)*
+- Church receptionists were coordinating Sunday attendance across two services by manually crafting WhatsApp messages. Built and shipped an offline-capable web app that replaced the whole process
+- Multi-area form with live auto-calculating totals and a tap-to-count modal; one-tap WhatsApp generation so staff didn't have to change how they were already working
+- Paste-to-import parser for the three WhatsApp message formats already in use, so the switch from the old system was basically invisible
+- Kept iterating from user feedback: shared counting sessions so up to 6 counters can count the same service together, visitor tracking with a pending list for uncertain names, a searchable attendance lookup to flag returning visitors, statistics for pastors (average headcount by week, month and year), event scheduling separate from Sunday services, and a check that flags typos and unusual numbers
+- Built an admin panel and church-wide settings (service names and times, areas, lock day, email recipients, announcements) so staff can change how the app works without a developer; admins can preview the app as a Receptionist or Viewer
+- Governance and data integrity: three roles (admin, receptionist, viewer), owner-approved sign-up, Google SSO, and a weekly scheduled job that locks the previous week's reports, enforced in the database rather than only in the UI
+- Ran a full security review and fixed its findings: tightened access rules, cross-site scripting protection, rate-limited feedback email, admin-only email sending
+- Release management: 29 pull requests merged in two weeks (Dec 2026); plain-English changelog entries generated automatically from commits via a Supabase Edge Function, and an in-app update prompt
+- Redesigned interface with church-wide seasonal and event themes
+- **Stack:** Vanilla JS, HTML, CSS (offline-capable web app), Supabase (PostgreSQL with row-level security, Auth, Storage, Edge Functions), GitHub Actions, Resend, Cloudflare Turnstile, GitHub Pages
+
+**Hope Church Adelaide — Reimbursement Portal**
+https://reimbursement.andrwong.com *(deployed; preparing for launch, with consultation with the church's finance team to come before rollout)*
+- Replacing the manual reimbursement process (filling in a fixed Excel claim form, emailing receipts to several people, hand-entering every cost and GST amount) with a web app: members photograph receipts, AI reads them, and the app fills in the church's exact Excel claim form and sends the claim
+- AI receipt extraction (store, date, total, GST, item type) using Claude vision models, starting with a cheaper model and escalating to a stronger one only when needed, plus a GST sanity check
+- Claim workflow with statuses (unfinished, downloaded, sent, approved, paid); sent claims are locked against editing
+- Receipt inbox that sorts receipts into claims by department using the person's history; suggests event names and fills in organiser emails
+- Access control: four access levels (member, reviewer, admin, owner), sign-in limited to church email domains, owner approval of new accounts, and an activity log written automatically by database triggers
+- Ran a full security review and fixed its high-severity findings, including closing a database path that could bypass the lock on sent claims
+- About 560 automated tests
+- **Stack:** Next.js 15, React 19, TypeScript, zod, Supabase (PostgreSQL with row-level security, Auth, Storage), Anthropic Claude API, Resend, Vercel, Vitest
+
+**Hope Church Adelaide — Sunday Setup Checklist**
+https://sst.andrwong.com *(live Dec 2026, launching with the setup team)*
+- Replaced the volunteer setup team's laminated paper checklist, which went out of date and left volunteers unsure which tasks were done, with one shared live checklist on their phones: a tick on one phone appears on every screen within about a second
+- Resets automatically every Monday at midnight Adelaide time (daylight saving handled); shows which council bins go out that week, calculated from the council calendar with public-holiday shifts
+- Non-technical volunteers can edit the checklist content in a plain Markdown file; handles phones going offline or to sleep and syncs on reconnect; printable QR-code sign for the church
+- 49 automated tests (unit, integration, and multi-device Playwright end-to-end) run on every push, then deploy automatically to Cloudflare
+- **Stack:** TypeScript, Cloudflare Workers, Durable Objects, WebSockets, vanilla HTML/CSS/JS, Vitest, Playwright, GitHub Actions
+
+**Trip Planner — Personal Travel App**
+- Offline-first app I built and relied on for a 53-day solo trip across Asia (Oct–Nov 2026): hour-by-hour itinerary, seat/platform/gate details, push reminders for online check-in, ticket attachments
+- Conflict-safe sync across devices with version history, plus an invite-only family view with flights, hotels, weather and "I'm safe" check-ins
+- 268 commits, 65 of them made during the trip
+- **Stack:** Vanilla JS, Cloudflare Pages + Functions, D1, Workers cron, Web Push, Service Worker
+
 **Mapster — Event Aggregation Platform**
-https://mapster.city
 - **2nd Place, CSC × UPC Hackathon 2025**, built with the HackerCodex team
 - Pulled 100+ events from 6 live sources (Eventbrite, Ticketmaster, Experience Adelaide, SA Tourism, Adelaide Festival Centre, Google Events) at launch
 - Built the interactive map, Ticketmaster API integration, and dark/light map themes
 - Wrote backend deduplication logic to handle the same events coming in from multiple scrapers
 - Used OpenAI's Vision API to extract event details from photos of physical posters
 - **Stack:** SvelteKit, TypeScript, Python, FastAPI, Supabase (PostgreSQL), Mapbox GL JS, OpenAI Vision API, Selenium, BeautifulSoup, Vercel, Railway
-
-**Hope Church Adelaide — Headcount Tool**
-https://headcount.andrwong.com
-- Church receptionists were coordinating Sunday attendance across two services by manually crafting WhatsApp messages. Built and shipped a web app that replaced the whole process, now in live use
-- Multi-area form with live auto-calculating totals and a tap-to-count modal; one-tap WhatsApp generation so staff didn't have to change how they were already working
-- Paste-to-import parser for the three WhatsApp message formats already in use, so the switch from the old system was basically invisible
-- Cloud storage with calendar-based reports, attendance trend charts, and locked historical entries
-- Automated changelog via Supabase Edge Function on git commits; transactional email via Resend
-- Kept iterating after launch based on user feedback and complaints: added a live paired-counting mode so two counters can see each other's tallies in real time and catch mismatches, a searchable attendance lookup to flag returning visitors, and a statistics overview for pastors covering average headcount by week, month, and year
-- Added Google SSO and a privileged-accounts system so only admins can change destructive settings
-- **Stack:** Vanilla JS, HTML, CSS, Supabase (PostgreSQL + Auth + Edge Functions), Resend, Cloudflare Turnstile, GitHub Pages
 
 **AI-Generated Text Detector — NNDL Group Project**
 - **High Distinction.** One of a 4-person team, but I built and iterated the final model on my own, working through five full versions (1.0 to 1.5) before landing on the one that worked
@@ -139,9 +162,11 @@ https://headcount.andrwong.com
 **Languages:** JavaScript, TypeScript, Python, R, C++, MATLAB
 **Frameworks & Libraries:** SvelteKit, Next.js, React, FastAPI, Node.JS, HTML, CSS, Tailwind CSS, shadcn/ui, AJAX, PyTorch, Hugging Face Transformers, scikit-learn
 **Databases:** Supabase (PostgreSQL), MySQL
-**Tools:** Git, GitHub, Figma, Vercel, Railway, Selenium, BeautifulSoup, Zustand, Kaggle, Ollama
-**APIs & Services:** OpenAI API, Mapbox GL JS, MapLibre GL, OSRM, Ticketmaster API, OpenCage API, Resend, Cloudflare Turnstile, Google OAuth
-**Other:** Data analysis, regression modelling, systems design, web scraping, REST APIs, auth & access control, algorithm design, deep learning, NLP, ensemble methods
+**Cloud & DevOps:** Cloudflare Workers, Durable Objects, D1, Supabase Edge Functions, GitHub Actions (CI/CD), Vercel, Railway, GitHub Pages
+**Testing:** Vitest, Playwright (end-to-end), Node test runner
+**Tools:** Git, GitHub, Figma, Selenium, BeautifulSoup, Zustand, Kaggle, Ollama
+**APIs & Services:** Anthropic Claude API, OpenAI API, Mapbox GL JS, MapLibre GL, OSRM, Ticketmaster API, OpenCage API, Resend, Cloudflare Turnstile, Google OAuth, WebSockets, Web Push
+**Other:** Data analysis, regression modelling, systems design, web scraping, REST APIs, auth & role-based access control, security reviews, offline-first web apps, process automation, algorithm design, deep learning, NLP, ensemble methods
 
 ---
 

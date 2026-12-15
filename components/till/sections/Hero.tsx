@@ -44,7 +44,7 @@ export default function Hero() {
                 </div>
               </div>
             </div></div>
-            <button className="reprint" id="reprint" type="button">↻ REPRINT</button><span className="gust" id="gust">WIND <i></i></span><div className="hint2">drag it · fling it · yank down to tear · scroll fast</div>
+            <button className="reprint" id="reprint" type="button">↻ REPRINT</button><button className="reprint tear" id="tear" type="button">✂ TEAR OFF</button><span className="gust" id="gust">WIND <i></i></span><div className="hint2">drag it · fling it · yank down to tear · scroll fast</div><div className="hint2 touch">swipe it sideways · tap it · scroll fast</div>
           </div>
         </div>
       </div>

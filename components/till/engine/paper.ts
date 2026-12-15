@@ -3,16 +3,17 @@ import { clamp, make, type Stage } from './stage';
 // Once printed, the receipt becomes simulated paper: a Verlet strip hanging
 // from the slot. Paper is stiff in its own plane, so sideways it only swings as
 // a whole; out of plane (towards and away from you) it bends, curls and billows.
-const SLICES = 26;
+const TAP_MS = 250, TAP_PX = 8;
 const DT = 1 / 180; // fixed step, so 60Hz and 120Hz screens feel identical
 const GRAVITY = 2200;
 const MAX_FEED = 120;
 
 interface Point { y: number; z: number; py: number; pz: number }
-interface Drag { gi: number; x0: number; y0: number; x: number; y: number; vx: number; vy: number; at: number; baseY: number }
+interface Drag { gi: number; x0: number; y0: number; x: number; y: number; vx: number; vy: number; at: number; baseY: number; t0: number }
 
 export function startPaper({ $, on, after, frames, toast, reduce }: Stage) {
   if (reduce) return () => {};
+  const SLICES = matchMedia('(pointer: coarse)').matches ? 16 : 26; // fewer layers for phones to composite
   const hang = $('.hang'), tilt = $('#tilt'), feed = $('#feed'), paper = $('#paper'), stamp = $('#stamp'), meter = $('#gust'), till = $('#till');
   let cloth: HTMLElement | null = null;
   let slices: HTMLElement[] = [], shades: HTMLElement[] = [], pts: Point[] = [];
@@ -73,7 +74,7 @@ export function startPaper({ $, on, after, frames, toast, reduce }: Stage) {
   on<PointerEvent>(hang, 'pointerdown', (e) => {
     if (!cloth || torn || !(e.target as Element).closest('.cloth')) return;
     const gi = clamp(Math.round((e.clientY - cloth.getBoundingClientRect().top) / h), 2, SLICES);
-    drag = { gi, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, vx: 0, vy: 0, at: performance.now(), baseY: pts[gi].y };
+    drag = { gi, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, vx: 0, vy: 0, at: performance.now(), baseY: pts[gi].y, t0: performance.now() };
     if (e.isTrusted) hang.setPointerCapture(e.pointerId);
     hang.classList.add('grabbing');
   });
@@ -83,7 +84,8 @@ export function startPaper({ $, on, after, frames, toast, reduce }: Stage) {
     drag = { ...drag, x: e.clientX, y: e.clientY, at: now, vx: drag.vx * .5 + (e.clientX - drag.x) / dt * .5, vy: drag.vy * .5 + (e.clientY - drag.y) / dt * .5 };
     if (feedY >= MAX_FEED - 2) letGo(true);
   });
-  on(hang, 'pointerup', () => letGo(false));
+  on(hang, 'pointerup', () => { if (drag) poke(drag); letGo(false); });
+  on($('#tear'), 'click', () => { if (cloth && !torn) tear(); });
   on(hang, 'pointercancel', () => letGo(false));
 
   function letGo(ripped: boolean) {
@@ -97,8 +99,17 @@ export function startPaper({ $, on, after, frames, toast, reduce }: Stage) {
     if (ripped || (feedY > 70 && d.vy > 900)) tear();
   }
 
+  // A tap knocks the paper back where you touched it and off to the far side.
+  function poke(d: Drag) {
+    if (performance.now() - d.t0 > TAP_MS || Math.hypot(d.x - d.x0, d.y - d.y0) > TAP_PX) return;
+    pts.forEach((p, i) => { if (i) p.pz += 9 * Math.exp(-(((i - d.gi) / (SLICES / 5)) ** 2)); });
+    const r = till.getBoundingClientRect();
+    spin += (d.x - (r.left + r.width / 2)) / r.width * 70;
+  }
+
   function tear() {
     torn = true;
+    navigator.vibrate?.(25);
     spin += (Math.random() - .5) * 20;
     toast('1 × RECEIPT ...... TORN OFF');
     after(1300, () => $('#reprint').click());

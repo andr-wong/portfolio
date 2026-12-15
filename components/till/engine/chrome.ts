@@ -36,6 +36,25 @@ export function startScrollProgress({ $, $$, on }: Stage) {
   update();
 }
 
+// Phones: the section links, plus the mode switch that would otherwise float over the page.
+export function startMenu({ root, $, $$, on }: Stage) {
+  const button = $('#menuBtn'), behind = [$('main'), $('.foot5')];
+  const isOpen = () => root.dataset.menu === 'open';
+  const set = (open: boolean) => {
+    root.dataset.menu = open ? 'open' : 'closed';
+    button.setAttribute('aria-expanded', String(open));
+    button.textContent = open ? 'Close' : 'Menu';
+    behind.forEach((el) => { el.inert = open; });
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+  };
+  on(button, 'click', () => set(!isOpen()));
+  $$('#menu a, #menu button, .logo').forEach((el) => on(el, 'click', () => set(false)));
+  on($('#menu'), 'click', (e) => { if (e.target === e.currentTarget) set(false); });
+  on<KeyboardEvent>(window, 'keydown', (e) => { if (e.key === 'Escape' && isOpen()) { set(false); button.focus(); } });
+  on(matchMedia('(min-width: 901px)'), 'change', () => set(false));
+  return () => set(false);
+}
+
 // "By hand" redraws the whole page as paper and pen.
 export function startModes({ root, $, $$, on, after, toast }: Stage) {
   const flash = $('#mflash');
@@ -89,10 +108,4 @@ export function startFooter({ root, $, whenSeen }: Stage) {
     $('#fAn').textContent = String(document.getAnimations().length);
     $('#fCv').textContent = `${root.querySelectorAll('canvas').length} canvases`;
   });
-}
-
-export function startTabTitle({ on }: Stage) {
-  const title = document.title;
-  on(document, 'visibilitychange', () => { document.title = document.hidden ? 'Still doing it by hand?' : title; });
-  return () => { if (document.title === 'Still doing it by hand?') document.title = title; };
 }

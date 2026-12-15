@@ -582,56 +582,11 @@ html:has(.v7), body:has(.v7) { background: #121110; }
 .v7 .form .sent { color: #2349b4; font: 20px/1.5 "Chalkboard SE", "Comic Sans MS", cursive; margin: 0; }
 .v7 .form .send:disabled { opacity: .6; cursor: progress; }
 
-/* Touch: vertical drags must scroll the page, so the receipt only takes sideways ones. */
-@media (pointer: coarse) {
-  .v7 :is(.tilt, .cloth) { touch-action: pan-y; }
-  .v7 .hint2, .v7 .kbd { display: none; }
-}
-
 body:has(.v7) { margin: 0; }
 .v7 .logo, .v7 .btn { white-space: nowrap; }
-@media (max-width: 900px) {
-  .v7 section { padding: 80px 0; }
-  .v7 .kbd { display: none; }
-  .v7 .mini-sst { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-}
-@media (max-width: 600px) {
-  .v7 .wrap { width: calc(100% - 40px); }
-  .v7 nav .wrap { height: 64px; }
-  .v7 .logo { font-size: 19px; }
-  .v7 .sheet { opacity: .3; }
-  .v7 .kicker { font-size: 13px; }
-  .v7 .cta { gap: 10px; }
-  .v7 .cta .btn { padding: 15px 18px; letter-spacing: .06em; }
-  .v7 .ico { flex: none; }
-  .v7 .pill { bottom: 14px; }
-  .v7 .pill button { white-space: nowrap; font-size: 12px; padding: 10px 12px; }
-  .v7 .pill .sw button { padding: 0; }
-  .v7 .was .x { white-space: normal; text-decoration: line-through; text-decoration-color: var(--acc); }
-  .v7 .was .x::after { display: none; }
-  .v7 .mini-sst { padding: 22px 14px; gap: 12px; }
-  .v7 .ph .it { font-size: 10px; overflow: hidden; }
-  .v7 .pass { width: 88%; grid-template-columns: 1fr 92px; }
-  .v7 .shifts { grid-template-columns: 1fr; }
-  .v7 .catch { padding: 20px; grid-template-columns: minmax(0, 1fr); }
-  .v7 .catch .scan { font-size: 10.5px; overflow-x: auto; }
-  .v7 .ledger div { flex-wrap: wrap; }
-  .v7 .ledger .x { white-space: normal; }
-  .v7 .talk h2 { font-size: 52px; }
-}
-
 .v7 .ba .after img { height: auto; }
-@media (max-width: 900px) {
-  .v7 .ba .after img { height: 100%; object-fit: cover; object-position: 70% top; }
-  .v7 .c-code .code { width: 100%; height: 50%; font-size: 11px; border-top-left-radius: 0; overflow-x: auto; }
-  .v7 .reset { position: static; display: inline-block; margin-top: 14px; }
-  .v7 .bento .c-auroc { min-height: 600px !important; }
-  .v7 .c-auroc h3, .v7 .c-auroc .why { max-width: none; }
-  .v7 .chart { width: calc(100% - 36px); height: 46%; }
-  .v7 .bento .c-piano { min-height: 290px; }
-  .v7 .diff { overflow-x: auto; font-size: 10.5px; }
-  .v7 .diff div.l { width: max-content; min-width: 100%; }
-}
-
 .v7 .reset { position: static; display: inline-block; margin-top: 12px; }
 .v7 .term input:focus-visible { outline: none; }
+/* :where keeps this weak enough for mobile.css to switch them back on */
+.v7 :where(.menu, .menu-btn) { display: none; }
+.v7 .reprint.tear, .v7 .hint2.touch { display: none; }
