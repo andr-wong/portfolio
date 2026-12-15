@@ -4,7 +4,7 @@ const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const FORMULAS: Record<string, string> = {
   A: '=SUM(jobs_by_hand)', B: '=COUNT(apps_deployed)  → 3', C: '=AVERAGE(sunday_headcount)',
   D: '=VLOOKUP("GST", receipt, 4)', E: '=IF(by_hand, "automate", "ship")', F: '=TRIP_DAYS()  → 53',
-  G: '=ROUND(total / 11, 2)', H: '=HIRE("Andrew")', I: '#REF!  (that was the old sheet)',
+  G: '=ROUND(total / 11, 2)', H: '=HIRED("Andrew")  → TRUE', I: '#REF!  (that was the old sheet)',
 };
 const COL = 120, ROW = 34, GUTTER = 46, HEADER = 26; // must match .sheet in till.css
 

@@ -36,7 +36,7 @@ export default function Hero() {
                   <div className="row"><span>9 or 10/10 reviews in a row</span><b>13</b></div>
                   <div className="row"><span>Rows typed by hand</span><b>0</b></div>
                   <hr className="rule" />
-                  <div className="total"><span>TOTAL</span><em>1 GRAD HIRE</em></div>
+                  <div className="total"><span>TOTAL</span><em>HIRED</em></div>
                   <div className="tiny">GST checked: total ÷ 11 ✓</div>
                   <div className="barcode"></div>
                   <div className="thanks">KEEP FOR YOUR RECORDS</div>
