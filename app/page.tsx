@@ -1,12 +1,12 @@
 import type { Metadata } from 'next'
-import PortfolioApp from '@/components/bento/PortfolioApp'
+import TillPage from '@/components/till/TillPage'
 
 export const metadata: Metadata = {
-  title: 'Andrew Wong',
+  title: 'Andrew Wong · Software Engineer',
   description:
-    'Portfolio of Andrew Wong, final-year CS student at the University of Adelaide. Building real systems that ship. Adelaide / Remote.',
+    "Andrew Wong, software engineer in Adelaide. I find the job someone is still doing by hand, and make it the computer's problem.",
 }
 
 export default function HomePage() {
-  return <PortfolioApp />
+  return <TillPage />
 }

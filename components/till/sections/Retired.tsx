@@ -1,0 +1,26 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { vars } from '../vars';
+
+// Project cards. Cards only link where there is something public to open.
+export default function Retired() {
+  return (
+    <>
+    <section id="projects">
+      <div className="wrap">
+        <div className="secno rv">No. 02 <i></i> RETIRED</div>
+        <h2 className="rv">Retired by <span className="acc">software</span></h2>
+        <p className="h2sub rv" style={vars({ '--d': '1' })}>Each one started as somebody&apos;s manual job.</p>
+        <div className="projects">
+          <a className="proj rv" href="https://hcf-reimbursement-portal.vercel.app" target="_blank" rel="noopener"><div className="pic"><Image src="/work/reimbursement.png" alt="" width={1280} height={800} sizes="(max-width: 900px) 100vw, 700px" /></div><div className="was">replaces: <span className="x">a fixed Excel form and receipts emailed around</span></div><h4>Reimbursement Portal <em>DEPLOYED</em></h4><p>Claude reads the store, date, total and GST off a photo. Sent claims lock, in the database, not just the UI.</p><div className="fact"><span><b>~560</b>tests</span><span><b>4</b>access levels</span><span><b>5</b>claim states</span></div><div className="foot"><div className="chips"><span>Next.js</span><span>Supabase</span><span>Claude API</span><span>Vitest</span></div><span className="go">Open app <i>↗</i></span></div></a>
+          <Link className="proj rv" href="/work/headcount" style={vars({ '--d': '1' })}><div className="pic"><Image src="/work/headcount.png" alt="" width={1280} height={800} sizes="(max-width: 900px) 100vw, 700px" /></div><div className="was">replaced: <span className="x">attendance typed into WhatsApp by hand</span></div><h4>Headcount <em>LIVE</em></h4><p>Still writes the WhatsApp message, so nobody had to change how they work. Reads the three old formats so the switch was invisible.</p><div className="fact"><span><b>~10</b>people a week</span><span><b>29</b>PRs in 2 weeks</span><span><b>3</b>roles</span></div><div className="foot"><div className="chips"><span>Vanilla JS</span><span>Supabase</span><span>Edge Functions</span></div><span className="go">Case study <i>→</i></span></div></Link>
+          <div className="proj rv"><div className="pic"><div className="mini-sst" id="miniSst"></div></div><div className="was">replaced: <span className="x">a laminated paper checklist</span></div><h4>Sunday Setup Checklist <em>LIVE</em></h4><p>A tick on one phone shows on every phone in about a second. Resets Monday midnight, Adelaide time, and knows which bins go out.</p><div className="fact"><span><b>~1s</b>sync</span><span><b>49</b>tests</span><span><b>0</b>paper</span></div><div className="foot"><div className="chips"><span>Workers</span><span>Durable Objects</span><span>WebSockets</span><span>Playwright</span></div></div></div>
+          <div className="proj rv" style={vars({ '--d': '1' })}><div className="pic"><div className="mini-pass"><div className="pass"><div className="main"><div className="sm">PASSENGER</div><div className="big">A. WONG</div><div className="grid"><span className="sm">DAYS</span><span className="sm">COMMITS</span><span className="sm">ON THE ROAD</span><b>53</b><b>268</b><b>65</b></div></div><div className="stub"><span className="sm">SOLO · ASIA</span><b>OCT</b><span className="sm">OFFLINE-FIRST</span></div></div></div></div><div className="was">built for: a 53-day solo trip</div><h4>Trip Planner</h4><p>Hour-by-hour itinerary, gate and seat details, check-in reminders. Family got an invite-only view with &quot;I&apos;m safe&quot; check-ins.</p><div className="fact"><span><b>53</b>days</span><span><b>268</b>commits</span><span><b>65</b>on the trip</span></div><div className="foot"><div className="chips"><span>Cloudflare Pages</span><span>D1</span><span>Web Push</span></div></div></div>
+          <Link className="proj rv" href="/work/mapster"><div className="pic"><canvas id="pmap"></canvas><div className="poster">JAZZ ON THE LAWN<small>SAT 7PM · FREE<br />ELDER PARK</small></div><div className="vision" id="vision"></div></div><div className="was">replaced: <span className="x">six event websites</span></div><h4>Mapster <em>2ND</em></h4><p>100+ events from six live sources on one map. OpenAI Vision reads photos of paper posters.</p><div className="fact"><span><b>100+</b>events</span><span><b>6</b>sources</span><span><b>2nd</b>CSC × UPC</span></div><div className="foot"><div className="chips"><span>SvelteKit</span><span>FastAPI</span><span>Mapbox</span></div><span className="go">Case study <i>→</i></span></div></Link>
+          <div className="proj rv" style={vars({ '--d': '1' })}><div className="pic"><canvas id="proute"></canvas></div><div className="was">replaces: <span className="x">matching drivers to passengers by hand, weekly</span></div><h4>HCF Transport Calculator <em className="wip">BUILDING</em></h4><p>High-priority passengers first, then everyone else routed by total distance with Dijkstra.</p><div className="fact"><span><b>Dijkstra</b>routing</span><span><b>OSRM</b>roads</span></div><div className="foot"><div className="chips"><span>Next.js 16</span><span>MapLibre</span><span>Supabase</span></div></div></div>
+        </div>
+      </div>
+    </section>
+    </>
+  );
+}
