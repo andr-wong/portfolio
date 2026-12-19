@@ -107,6 +107,10 @@
   .v7 .proj p { line-height: 1.55; }
   .v7 .was .x { white-space: normal; text-decoration: line-through; text-decoration-color: var(--acc); }
   .v7 .was .x::after { display: none; }
+  .v7 .phones { position: static; margin: 22px 0 -24px; }
+  .v7 .ph { width: 43%; }
+  .v7 .ph .top { font-size: 7.5px; letter-spacing: .04em; white-space: nowrap; }
+  .v7 .ph .it { font-size: 10px; overflow: hidden; }
   .v7 .mini-sst { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 20px 14px; gap: 12px; }
   .v7 .pass { width: 88%; grid-template-columns: 1fr 88px; }
   .v7 .poster { width: 112px; left: 14px; top: 18px; font-size: 13px; }
@@ -185,7 +189,7 @@
   .v7 .pgrid .p-ask { min-height: 220px; }
   .v7 .pgrid .p-next { display: block; }
   .v7 .p-next .say { max-width: none; }
-  .v7 .p-next pre { position: static; width: auto; margin-top: 20px; padding: 18px 0 0; border-left: 0; border-top: 1px solid var(--line); font-size: 12px; }
+  .v7 .p-next pre { position: static; width: auto; margin-top: 20px; padding: 18px 0 0; overflow-x: auto; border-left: 0; border-top: 1px solid var(--line); font-size: 12px; }
 }
 @media (max-width: 360px) {
   .v7 .pgrid .card { padding: 20px; }

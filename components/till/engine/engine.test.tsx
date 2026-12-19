@@ -1,4 +1,6 @@
 // @vitest-environment jsdom
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import TillPage from '../TillPage'
@@ -71,9 +73,26 @@ describe('startEngine', () => {
     const code = root.querySelector('#pcode')!, before = code.textContent
     const stop = startEngine(root)
     expect(code.textContent).not.toBe(before)
+    expect(code.textContent).not.toBe(before)
     stop()
-    startEngine(root)()
-    expect(code.querySelectorAll('.kw')).toHaveLength(6)
+    vi.stubGlobal('IntersectionObserver', class { observe() {} disconnect() {} }) // not seen this time
+    const stopAgain = startEngine(root)
+    expect(code.textContent).toBe(before)
+    stopAgain()
+  })
+
+  it('holds the code block height while it types, so the page below does not jump', () => {
+    seeEverything()
+    const stop = startEngine(root)
+    expect(root.querySelector<HTMLElement>('#pcode')!.style.minHeight).not.toBe('')
+    stop()
+  })
+
+  it('draws the two checklist phones on the Sunday Setup card', () => {
+    const stop = startEngine(root)
+    expect(root.querySelectorAll('#miniSst .ph')).toHaveLength(2)
+    expect(root.querySelectorAll('#miniSst .ph .it.on')).toHaveLength(6)
+    stop()
   })
 
   it('leaves the code complete when motion is reduced', () => {
@@ -143,5 +162,15 @@ describe('startEngine', () => {
       expect(href).not.toBe('#')
       if (href.startsWith('#')) expect(root.querySelector(href), href).not.toBeNull()
     }
+  })
+})
+
+describe('stylesheet', () => {
+  const css = readFileSync(join(__dirname, '../till.css'), 'utf8')
+  it('keeps the display font on headings and body copy', () => {
+    expect(css).toMatch(/:is\(h1, h2, h3, h4, \.lede[^{]*\) \{ font-family: var\(--disp\); \}/)
+  })
+  it('keeps the rules that live markup depends on', () => {
+    for (const rule of ['.v7 .shifts:focus-visible {', '.v7 .ph .it.on .bx {', '.v7 .mini-sst .ph {']) expect(css).toContain(rule)
   })
 })

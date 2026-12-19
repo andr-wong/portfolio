@@ -116,6 +116,25 @@ export function startScan({ $, wait, whenSeen, reduce }: Stage) {
   });
 }
 
+const TASKS = ['Chairs out', 'Projector + slides', 'Bins out', 'Welcome table', 'Sound check'];
+const TICKED = [0, 1, 3];
+
+// Sunday Setup Checklist: two phones showing the same ticks.
+export function startChecklist({ $ }: Stage) {
+  const phones = [0, 1].map(() => {
+    const phone = make('div', 'ph'), top = make('div', 'top');
+    top.append(make('span', '', 'SUNDAY SETUP'), make('b', '', '● LIVE'));
+    const items = TASKS.map((task, i) => {
+      const item = make('div', TICKED.includes(i) ? 'it on' : 'it');
+      item.append(make('i', 'bx'), make('span', '', task));
+      return item;
+    });
+    phone.append(top, ...items);
+    return phone;
+  });
+  $('#miniSst').replaceChildren(...phones);
+}
+
 // Decorative: random pentatonic notes, not the model's output.
 export function startPiano({ $, frames, root, accent }: Stage) {
   const cv = $<HTMLCanvasElement>('#roll'), ROWS = 24;

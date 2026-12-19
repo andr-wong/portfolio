@@ -30,10 +30,12 @@ export function startTyping({ $, wait, whenSeen, reduce }: Stage) {
   const original = originals.get(pre) ?? pre.innerHTML;
   originals.set(pre, original);
   pre.innerHTML = original;
+  pre.style.minHeight = '';
   if (reduce) return;
   whenSeen(pre, .4, async () => {
     const walker = document.createTreeWalker(pre, NodeFilter.SHOW_TEXT), nodes: [Text, string][] = [];
     while (walker.nextNode()) nodes.push([walker.currentNode as Text, walker.currentNode.textContent ?? '']);
+    pre.style.minHeight = `${pre.offsetHeight}px`; // hold the block's height so nothing below jumps
     nodes.forEach(([node]) => { node.textContent = ''; });
     for (const [node, text] of nodes) {
       for (const char of text) {

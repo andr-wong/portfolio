@@ -222,7 +222,17 @@ html:has(.v7) { scroll-behavior: smooth; }
 .v7 .proj .fact b { display: block; font-size: 22px; color: var(--text); letter-spacing: -.03em; }
 
 /* css-only project pictures */
+.v7 .ph { width: 41%; height: 196px; border-radius: 24px 24px 0 0; border: 2px solid #3a3733; border-bottom: 0; background: #141311; padding: 16px 12px 0; flex: none; }
+.v7 .ph .top { display: flex; justify-content: space-between; font-size: 9px; letter-spacing: .14em; color: var(--muted); margin-bottom: 8px; }
+.v7 .ph .top b { color: var(--acc); font-weight: 700; }
+.v7 .ph .it { display: flex; gap: 8px; align-items: center; font-size: 11px; padding: 6px 0; color: #e2ddd4; border-bottom: 1px solid #24221f; white-space: nowrap; }
+.v7 .ph .bx { width: 14px; height: 14px; border: 1.5px solid #57524a; border-radius: 4px; flex: none; display: grid; place-items: center; font-size: 10px; font-weight: 800; color: var(--bg); transition: background .2s, border-color .2s; }
+.v7 .ph .it.on .bx { background: var(--acc); border-color: var(--acc); }
+.v7 .ph .it.on .bx::after { content: '✓'; }
+.v7 .ph .it.on span { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--acc); }
+.v7 .ph .it.tap { animation: v7-tap .35s; }
 .v7 .mini-sst { height: 100%; padding: 26px 34px; background: #151413; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.v7 .mini-sst .ph { width: 100%; height: 260px; }
 
 .v7 .mini-pass { height: 100%; display: grid; place-items: center; background: radial-gradient(circle at 70% 20%, rgba(var(--acc-rgb), .25), transparent 55%), #151413; }
 .v7 .pass { width: 78%; display: grid; grid-template-columns: 1fr 120px; background: var(--paper); color: var(--ink); border-radius: 14px; overflow: hidden; transform: rotate(-4deg); box-shadow: 0 30px 50px -20px rgba(0,0,0,.8); transition: transform .8s var(--ease); }
@@ -559,7 +569,7 @@ body:has(.v7) { margin: 0; }
 .v7 .pgrid .p-next { display: flex; align-items: center; }
 .v7 .p-next .say { position: relative; z-index: 2; max-width: 46%; }
 .v7 .p-next pre { position: absolute; right: 0; top: 0; bottom: 0; width: 52%; margin: 0; padding: 26px; display: grid; align-content: center; border-left: 1px solid var(--line); font: 13px/1.75 var(--font-mono), monospace; color: #c8c2b8; white-space: pre; overflow: hidden; }
-.v7 .p-next pre code { font: inherit; }
+.v7 .p-next pre code { display: block; font: inherit; }
 .v7 .p-next pre .n { display: inline-block; width: 26px; color: #6f6a62; } .v7 .p-next pre .kw { color: var(--acc); }
 
 @media (prefers-reduced-motion: reduce) {
@@ -595,3 +605,9 @@ body:has(.v7) { margin: 0; }
 .v7[data-by="hand"] .p-ask a { background: #23201a; color: #fffdf6; border: 0; font-family: inherit; }
 .v7[data-by="hand"] .p-next pre { color: #3a362d; border-color: #3a362d; }
 .v7[data-by="hand"] .p-next pre .n { color: #7a7363; }
+
+/* restored: these were removed with the old grid but live markup still needs them */
+.v7:not(.v7[data-by="hand"]) :is(h1, h2, h3, h4, .lede, .sub, .h2sub, .proj p, .yr p, .talk p, .catch p, .tcard ul) { font-family: var(--disp); }
+.v7 .shifts:focus-visible { outline: 2px solid var(--acc); outline-offset: 4px; }
+.v7[data-by="hand"] .ph { background: #fffdf6; border-color: #3a362d; } .v7[data-by="hand"] .ph .it { color: #23201a; border-color: #e5dfd0; }
+.v7 .p-jobs li.done::after { animation-fill-mode: backwards; }
