@@ -20,6 +20,14 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Travel map (`/travel`)
+
+The travel pages are a photo map built on Mapbox GL JS. Without a token, with reduced motion on, or without WebGL they show a plain list of albums and photos instead; the browser console says why with a `[travel] map off: …` line.
+
+- **Token.** Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_MAPBOX_TOKEN` to a Mapbox *public* token (`pk.…`), URL-restricted in the Mapbox dashboard to the site's domains plus `http://localhost:3000`. It is inlined at build time, so restart `bun dev` or rebuild after changing it. Never commit a real token.
+- **Data.** `bun run travel:build` regenerates `content/travel/travel.json` from the sample fixture in `scripts/travel/fixtures/sample.ts`. The file is validated when the site builds, so a malformed one fails the build.
+- **Phase 1.** The pages hold sample data only, are `noindex`, and nothing on the site links to them yet.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
