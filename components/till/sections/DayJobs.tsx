@@ -16,7 +16,7 @@ export default function DayJobs() {
           <div className="tcard" style={vars({ '--r': '2deg', '--d': '3' })}><div className="hole"></div><header><small>TIME CARD · 2019 – 2022</small><strong>McDonald&apos;s</strong><span>Kitchen hand</span></header><ul><li>Ran the kitchen at peak, a few hundred covers an hour</li><li>Trained new starters on procedures and food safety</li></ul><div className="st">PROMOTED<small>CREW → TRAINER</small></div></div>
         </div>
         <div className="catch rv">
-          <div className="scan" id="scan"></div>
+          <div className="scan" id="scan" tabIndex={0} role="group" aria-label="Scan count, scrolls sideways on small screens"></div>
           <div><div className="lab fav">Favourite catch</div><h3>The coffee machines that weren&apos;t missing</h3><p>A scan count across several floors showed a big variance. I traced it to a batch of coffee machines scanned under the wrong code, and several thousand dollars of stock turned back up.</p></div>
         </div>
       </div>

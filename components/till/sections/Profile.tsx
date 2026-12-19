@@ -23,7 +23,7 @@ export default function Profile() {
             <div className="lab">McDonald&apos;s · JB Hi-Fi · Myer</div>
             <h3>Shift work since 2019.</h3>
             <p className="note">9 or 10/10 reviews in a row: <b>13</b></p>
-            <div className="badges" id="badges" tabIndex={0} role="img" aria-label="Name badges: McDonald's crew trainer, JB Hi-Fi retail, Myer sales">
+            <div className="badges" id="badges" tabIndex={0} role="button" aria-label="Name badges: McDonald's crew trainer, JB Hi-Fi retail, Myer sales. Fan them out.">
               <div className="bd b1"><i></i><b>Crew Trainer</b><span>McDonald&apos;s</span></div>
               <div className="bd b2"><i></i><b>Retail</b><span>JB Hi-Fi</span></div>
               <div className="bd b3"><i></i><b>Sales, Level 4</b><span>Myer</span></div>
@@ -82,7 +82,7 @@ export default function Profile() {
               <div className="lab">right now</div>
               <h3>Finishing my degree, starting at Deloitte, still building for church.</h3>
             </div>
-            <pre id="pcode" aria-hidden="true">
+            <pre aria-hidden="true"><code id="pcode">
               <span className="n">1</span><span className="kw">const</span> next = jobs{'\n'}
               <span className="n">2</span>{'  '}.filter(j =&gt; j.<span className="kw">doneByHand</span>){'\n'}
               <span className="n">3</span>{'  '}.sort(byHoursSaved){'\n'}
@@ -90,7 +90,7 @@ export default function Profile() {
               <span className="n">5</span><span className="kw">for</span> (<span className="kw">const</span> job <span className="kw">of</span> next) {'{'}{'\n'}
               <span className="n">6</span>{'  '}<span className="kw">await</span> build(job){'\n'}
               <span className="n">7</span>{'}'}
-            </pre>
+            </code></pre>
           </div>
         </div>
       </div>
