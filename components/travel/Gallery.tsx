@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import { photoAlt } from '@/lib/travel/atlas'
 import type { Album, Photo, Stop, TravelData } from '@/lib/travel/types'
@@ -38,38 +38,30 @@ function Thumb({ photo, position, total, onOpen }: { photo: Photo; position: num
   )
 }
 
-interface PanelProps {
-  stop: Stop
-  photos: readonly Photo[]
-  index: number | null
-  onView: (index: number | null) => void
-  onClose: () => void
-}
-
-/** The dialog itself: a grid of every photo, or one photo large with previous and next. */
-function Panel({ stop, photos, index, onView, onClose }: PanelProps) {
-  const dialogRef = useRef<HTMLDivElement>(null)
-  const closeRef = useRef<HTMLButtonElement>(null)
-  const backRef = useRef<HTMLButtonElement>(null)
+/** Focus follows the view: close on open, back when a photo opens, its thumbnail when it closes. */
+function usePanelFocus(
+  index: number | null,
+  refs: { dialog: RefObject<HTMLElement | null>; close: RefObject<HTMLElement | null>; back: RefObject<HTMLElement | null> },
+) {
   const lastViewed = useRef<number | null>(null)
   const wasViewing = useRef(false)
-  const total = photos.length
-
-  // Focus follows the view: close on open, back when a photo opens, its thumbnail when it closes.
   useEffect(() => {
     if (index !== null) {
       lastViewed.current = index
       // Only the grid -> photo step moves focus; stepping with Previous/Next keeps it on that button.
-      if (!wasViewing.current) backRef.current?.focus()
+      if (!wasViewing.current) refs.back.current?.focus()
       wasViewing.current = true
       return
     }
     wasViewing.current = false
-    const thumb = lastViewed.current === null ? null : dialogRef.current?.querySelectorAll<HTMLElement>('.tv-thumb')[lastViewed.current]
+    const thumb = lastViewed.current === null ? null : refs.dialog.current?.querySelectorAll<HTMLElement>('.tv-thumb')[lastViewed.current]
     lastViewed.current = null
-    ;(thumb ?? closeRef.current)?.focus()
-  }, [index])
+    ;(thumb ?? refs.close.current)?.focus()
+  }, [index, refs])
+}
 
+/** Escape steps back (photo to grid, grid to closed), arrows step through photos, Tab stays inside. */
+function usePanelKeys(index: number | null, total: number, onView: (index: number | null) => void, onClose: () => void, dialog: RefObject<HTMLElement | null>) {
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
@@ -81,40 +73,66 @@ function Panel({ stop, photos, index, onView, onClose }: PanelProps) {
       } else if (event.key === 'ArrowLeft' && index !== null) {
         onView(Math.max(index - 1, 0))
       } else if (event.key === 'Tab') {
-        trapTab(event, dialogRef.current)
+        trapTab(event, dialog.current)
       }
     }
     document.addEventListener('keydown', onKeyDown)
     return () => document.removeEventListener('keydown', onKeyDown)
-  }, [index, total, onView, onClose])
+  }, [index, total, onView, onClose, dialog])
+}
+
+/** One photo large, with previous and next. */
+function LargePhoto({ photo, index, total, onView }: { photo: Photo; index: number; total: number; onView: (index: number) => void }) {
+  return (
+    <div className="tv-large">
+      <PhotoFigure key={photo.id} photo={photo} priority sizes="100vw" />
+      <div className="tv-large-nav">
+        <button type="button" aria-disabled={index === 0} onClick={() => onView(Math.max(index - 1, 0))}>
+          Previous photo
+        </button>
+        <p aria-live="polite">{`Photo ${index + 1} of ${total}`}</p>
+        <button type="button" aria-disabled={index === total - 1} onClick={() => onView(Math.min(index + 1, total - 1))}>
+          Next photo
+        </button>
+      </div>
+    </div>
+  )
+}
+
+interface PanelProps {
+  stop: Stop
+  photos: readonly Photo[]
+  index: number | null
+  onView: (index: number | null) => void
+  onClose: () => void
+}
+
+/** The dialog itself: a grid of every photo, or one photo large with previous and next. */
+function Panel({ stop, photos, index, onView, onClose }: PanelProps) {
+  const dialog = useRef<HTMLDivElement>(null)
+  const close = useRef<HTMLButtonElement>(null)
+  const back = useRef<HTMLButtonElement>(null)
+  const refs = useMemo(() => ({ dialog, close, back }), [])
+  const total = photos.length
+  usePanelFocus(index, refs)
+  usePanelKeys(index, total, onView, onClose, dialog)
 
   const photo = index === null ? null : photos[index]
   return (
-    <div className="tv-gallery" role="dialog" aria-modal="true" aria-labelledby="tv-gallery-h" ref={dialogRef}>
+    <div className="tv-gallery" role="dialog" aria-modal="true" aria-labelledby="tv-gallery-h" ref={dialog}>
       <header className="tv-gallery-bar">
         <h2 id="tv-gallery-h">All photos from {stop.name}</h2>
         {photo && (
-          <button type="button" ref={backRef} onClick={() => onView(null)}>
+          <button type="button" ref={back} onClick={() => onView(null)}>
             Back to all photos
           </button>
         )}
-        <button type="button" ref={closeRef} onClick={onClose}>
+        <button type="button" ref={close} onClick={onClose}>
           Close gallery
         </button>
       </header>
       {photo && index !== null ? (
-        <div className="tv-large">
-          <PhotoFigure key={photo.id} photo={photo} priority sizes="100vw" />
-          <div className="tv-large-nav">
-            <button type="button" aria-disabled={index === 0} onClick={() => onView(Math.max(index - 1, 0))}>
-              Previous photo
-            </button>
-            <p aria-live="polite">{`Photo ${index + 1} of ${total}`}</p>
-            <button type="button" aria-disabled={index === total - 1} onClick={() => onView(Math.min(index + 1, total - 1))}>
-              Next photo
-            </button>
-          </div>
-        </div>
+        <LargePhoto photo={photo} index={index} total={total} onView={onView} />
       ) : (
         <ul className="tv-grid">
           {photos.map((p, i) => (
@@ -156,7 +174,7 @@ function pageAround(host: HTMLElement): HTMLElement[] {
 }
 
 /** While open, hides the rest of the page from the keyboard and screen readers and stops page scroll. */
-function useModalPage(open: boolean, hostRef: React.RefObject<HTMLElement | null>) {
+function useModalPage(open: boolean, hostRef: RefObject<HTMLElement | null>) {
   useEffect(() => {
     if (!open || !hostRef.current) return
     const others = pageAround(hostRef.current)
@@ -174,13 +192,12 @@ function useModalPage(open: boolean, hostRef: React.RefObject<HTMLElement | null
   }, [open, hostRef])
 }
 
-/** Opens from any [data-gallery] button, or from #all-<stopId> in the URL. Renders nothing while closed. */
-export default function Gallery({ album, data }: { album: Album; data: TravelData }) {
+/** The open stop and photo, kept in step with the URL hash and with clicks on any [data-gallery] button. */
+function useGalleryState(album: Album, data: TravelData) {
   const [stopId, setStopId] = useState<string | null>(null)
   const [index, setIndex] = useState<number | null>(null)
   const opener = useRef<HTMLElement | null>(null)
   const restoreFocusTo = useRef<HTMLElement | null>(null)
-  const host = useRef<HTMLDivElement>(null)
   const stopIds = album.stopIds
   const stop = useMemo(() => data.stops.find((s) => s.id === stopId && stopIds.includes(s.id)), [data, stopId, stopIds])
   const photos = useMemo(() => (stop ? stopPhotos(stop, data) : []), [stop, data])
@@ -201,17 +218,24 @@ export default function Gallery({ album, data }: { album: Album; data: TravelDat
     setIndex(null)
   }, [stopId])
 
+  useHashSync(stopIds, setStopId, setIndex)
+  useOpenButtons(stopIds, open)
+  return { stop, photos, index, setIndex, close, restoreFocusTo }
+}
+
+function useHashSync(stopIds: readonly string[], setStopId: (id: string | null) => void, setIndex: (index: number | null) => void) {
   useEffect(() => {
     const syncFromHash = () => {
-      const id = parseGalleryHash(window.location.hash, stopIds)
-      setStopId(id)
+      setStopId(parseGalleryHash(window.location.hash, stopIds))
       setIndex(null)
     }
     syncFromHash()
     window.addEventListener('hashchange', syncFromHash)
     return () => window.removeEventListener('hashchange', syncFromHash)
-  }, [stopIds])
+  }, [stopIds, setStopId, setIndex])
+}
 
+function useOpenButtons(stopIds: readonly string[], open: (id: string, from: HTMLElement | null) => void) {
   useEffect(() => {
     function onClick(event: MouseEvent) {
       const button = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-gallery]') : null
@@ -221,16 +245,21 @@ export default function Gallery({ album, data }: { album: Album; data: TravelDat
     document.addEventListener('click', onClick)
     return () => document.removeEventListener('click', onClick)
   }, [open, stopIds])
+}
 
-  useModalPage(stop !== undefined, host)
+/** Opens from any [data-gallery] button, or from #all-<stopId> in the URL. Renders nothing while closed. */
+export default function Gallery({ album, data }: { album: Album; data: TravelData }) {
+  const host = useRef<HTMLDivElement>(null)
+  const { stop, photos, index, setIndex, close, restoreFocusTo: restoreFocusRef } = useGalleryState(album, data)
+  const isOpen = stop !== undefined
+  useModalPage(isOpen, host)
 
   // Declared after useModalPage so, in the commit that closes the dialog, its cleanup (removing inert) runs first.
-  const isOpen = stop !== undefined
   useEffect(() => {
     if (isOpen) return
-    restoreFocusTo.current?.focus()
-    restoreFocusTo.current = null
-  }, [isOpen])
+    restoreFocusRef.current?.focus()
+    restoreFocusRef.current = null
+  }, [isOpen, restoreFocusRef])
 
   if (!stop) return null
   return createPortal(

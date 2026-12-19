@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { Bricolage_Grotesque, JetBrains_Mono } from 'next/font/google'
-import Link from 'next/link'
 import ForceDark from '@/components/travel/ForceDark'
 import '@/components/travel/travel.css'
 
@@ -15,7 +14,8 @@ export default function TravelLayout({ children }: { children: React.ReactNode }
     <div className={`tv ${display.variable} ${mono.variable}`}>
       <ForceDark />
       <nav className="tv-top" aria-label="Site">
-        <Link href="/">← andrwong.com</Link>
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a full page load on purpose: the homepage must get its own security policy, not travel's looser one */}
+        <a href="/">← andrwong.com</a>
       </nav>
       {children}
     </div>
