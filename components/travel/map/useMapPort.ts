@@ -23,6 +23,12 @@ function hasWebgl(): boolean {
   }
 }
 
+/** The real adapter, fetched only once the map has been decided on. */
+const loadMapboxPort: CreateMapPort = async (container, token) => {
+  const { createMapboxPort } = await import('./mapboxPort')
+  return createMapboxPort(container, token)
+}
+
 export function readMapEnv(): MapSupportEnv {
   return {
     token: process.env.NEXT_PUBLIC_MAPBOX_TOKEN,
@@ -34,7 +40,8 @@ export function readMapEnv(): MapSupportEnv {
 /**
  * 'pending' until decided; 'off' forever after any failure. Never throws:
  * every failure path ends in 'off' and the page stays the plain document.
- * `readEnv` exists so tests can supply what jsdom lacks.
+ * Without `create`, the real adapter is loaded on demand, in the browser,
+ * only when the map is on. `readEnv` exists so tests can supply what jsdom lacks.
  */
 export function useMapPort(
   container: RefObject<HTMLElement | null>,
@@ -73,11 +80,11 @@ export function useMapPort(
       } catch {
         token = undefined
       }
-      if (!token || !element || !create) return fail()
+      if (!token || !element) return fail()
 
       let pending: Promise<MapPort>
       try {
-        pending = create(element, token)
+        pending = (create ?? loadMapboxPort)(element, token)
       } catch {
         return fail()
       }

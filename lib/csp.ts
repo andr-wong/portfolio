@@ -31,17 +31,16 @@ const SITE_DIRECTIVES: readonly (readonly [name: string, value: string])[] = [
   ['frame-ancestors', `'none'`],
 ]
 
-// Travel pages only: what Mapbox GL JS needs (blob workers, its tile/API/
-// telemetry hosts, blob: images for sprites/tiles). Nothing else is widened.
+// Travel pages only: the minimum Mapbox GL JS lists in its CSP guide
+// (docs.mapbox.com, GL JS guide "Security and testing"): blob workers,
+// data:/blob: images, and its API and telemetry hosts. Styles, tiles, glyphs
+// and terrain all load from api.mapbox.com. Nothing else is widened.
 const TRAVEL_OVERRIDES: Readonly<Record<string, string>> = {
   'img-src': `'self' data: blob: https://github.com`,
-  'connect-src': `'self' https://api.mapbox.com https://*.tiles.mapbox.com https://events.mapbox.com`,
+  'connect-src': `'self' https://api.mapbox.com https://events.mapbox.com`,
 }
 
-const TRAVEL_ADDITIONS: readonly (readonly [name: string, value: string])[] = [
-  ['worker-src', 'blob:'],
-  ['child-src', 'blob:'],
-]
+const TRAVEL_ADDITIONS: readonly (readonly [name: string, value: string])[] = [['worker-src', 'blob:']]
 
 export function buildCsp(kind: CspKind): string {
   const directives =

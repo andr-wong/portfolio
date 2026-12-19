@@ -18,10 +18,11 @@ describe('buildCsp', () => {
   it('travel policy allows Mapbox and blob workers and nothing wider', () => {
     const p = buildCsp('travel')
     expect(p).toContain('worker-src blob:')
-    expect(p).toContain('child-src blob:')
     expect(p).toContain('https://api.mapbox.com')
-    expect(p).not.toContain('*.com')
-    expect(p).not.toMatch(/connect-src[^;]*\*(?!\.tiles\.mapbox\.com)/)
+    expect(p).not.toContain('*')
+    expect(p).not.toContain('child-src')
+    expect(p).not.toContain('tiles.mapbox.com')
+    expect(p).not.toContain('wasm-unsafe-eval')
     expect(p).toContain("frame-ancestors 'none'")
     expect(p).toContain("object-src 'none'")
   })
@@ -31,10 +32,10 @@ describe('buildCsp', () => {
     const site = directives(buildCsp('site'))
     const travel = directives(buildCsp('travel'))
     const changed = [...travel.keys()].filter((k) => site.get(k) !== travel.get(k)).sort()
-    expect(changed).toEqual(['child-src', 'connect-src', 'img-src', 'worker-src'])
+    expect(changed).toEqual(['connect-src', 'img-src', 'worker-src'])
     expect(travel.get('img-src')).toBe("img-src 'self' data: blob: https://github.com")
     expect(travel.get('connect-src')).toBe(
-      "connect-src 'self' https://api.mapbox.com https://*.tiles.mapbox.com https://events.mapbox.com",
+      "connect-src 'self' https://api.mapbox.com https://events.mapbox.com",
     )
   })
 })

@@ -1,11 +1,25 @@
 // @vitest-environment jsdom
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, render, waitFor } from '@testing-library/react'
 import { createRef, useEffect, type RefObject } from 'react'
 import { createFakePort } from './fakePort'
 import type { CreateMapPort } from './MapPort'
 import { useMapPort } from './useMapPort'
 import type { MapSupportEnv } from './support'
+
+// The real adapter, replaced. `adapter.loaded` turns true only if the hook imports the module,
+// and stays true for the rest of the file: the no-token test must stay ahead of the loading tests.
+const adapter = vi.hoisted(() => ({
+  loaded: false,
+  create: null as null | ((container: HTMLElement, token: string) => Promise<unknown>),
+}))
+vi.mock('./mapboxPort', () => {
+  adapter.loaded = true
+  return {
+    createMapboxPort: (container: HTMLElement, token: string) =>
+      adapter.create ? adapter.create(container, token) : Promise.reject(new Error('no adapter')),
+  }
+})
 
 const ON: MapSupportEnv = { token: 'pk.x', reducedMotion: false, webgl: true }
 
@@ -30,6 +44,9 @@ function mount(create: CreateMapPort | undefined, env: () => MapSupportEnv = () 
 }
 
 afterEach(cleanup)
+beforeEach(() => {
+  adapter.create = null
+})
 
 describe('useMapPort', () => {
   it('is on once the port is created', async () => {
@@ -74,7 +91,28 @@ describe('useMapPort', () => {
     await waitFor(() => expect(fake.calls).toContainEqual(['destroy']))
   })
 
-  it('is off without a create function', async () => {
+  it('without a create function, is off with no token and never loads the adapter', async () => {
+    const { seen } = mount(undefined, () => ({ ...ON, token: undefined }))
+    await waitFor(() => expect(seen.status).toBe('off'))
+    expect(adapter.loaded).toBe(false)
+  })
+
+  it('without a create function, loads the adapter once the map is on', async () => {
+    const fake = createFakePort()
+    const args: unknown[] = []
+    adapter.create = async (container, token) => {
+      args.push(container, token)
+      return fake
+    }
+    const { seen } = mount(undefined)
+    await waitFor(() => expect(seen.status).toBe('on'))
+    expect(adapter.loaded).toBe(true)
+    expect(seen.port).toBe(fake)
+    expect(args[0]).toBeInstanceOf(HTMLElement)
+    expect(args[1]).toBe('pk.x')
+  })
+
+  it('without a create function, is off when the adapter rejects', async () => {
     const { seen } = mount(undefined)
     await waitFor(() => expect(seen.status).toBe('off'))
   })
