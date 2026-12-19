@@ -76,6 +76,18 @@ describe('startEngine', () => {
     expect(document.documentElement.style.overflow).toBe('')
   })
 
+  it('pauses looping animations in sections that are off screen', () => {
+    const seen: [Element, (e: { isIntersecting: boolean }[]) => void][] = []
+    vi.stubGlobal('IntersectionObserver', class { constructor(private cb: (e: { isIntersecting: boolean }[]) => void) {} observe(el: Element) { seen.push([el, this.cb]) } disconnect() {} })
+    const stop = startEngine(root)
+    const [el, cb] = seen.find(([e]) => e.id === 'profile')!
+    cb([{ isIntersecting: false }])
+    expect(el.hasAttribute('data-off')).toBe(true)
+    cb([{ isIntersecting: true }])
+    expect(el.hasAttribute('data-off')).toBe(false)
+    stop()
+  })
+
   it('has no dead links', () => {
     const hrefs = [...root.querySelectorAll('a')].map((a) => a.getAttribute('href')!)
     for (const href of hrefs) {

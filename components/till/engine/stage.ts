@@ -12,6 +12,7 @@ export interface Stage {
   every: (ms: number, fn: () => void) => void;
   wait: (ms: number) => Promise<void>;
   whenSeen: (el: Element, threshold: number, fn: () => void) => void;
+  watch: (el: Element, fn: (visible: boolean) => void) => void;
   frames: (el: Element | null, draw: (t: number) => void) => void;
   tween: (ms: number, fn: (k: number) => void) => void;
   toast: (text: string) => void;
@@ -69,6 +70,7 @@ export function createStage(root: HTMLElement): Stage {
     every: (ms, fn) => { const tick = () => { fn(); after(ms, tick); }; after(ms, tick); },
     // Never resolves once disposed, so `while (true)` scenes simply stop.
     wait: (ms) => new Promise((resolve) => { if (alive) after(ms, resolve); }),
+    watch: (el, fn) => observe(el, 0, (visible) => fn(visible)),
     whenSeen: (el, threshold, fn) => observe(el, threshold, (visible, o) => { if (visible) { o.disconnect(); fn(); } }),
     tween: (ms, fn) => {
       const loop = { raf: 0 };

@@ -6,7 +6,7 @@ export default function Chrome() {
     <>
     <footer className="foot5">
       <div className="rc">
-        <h6>THIS PAGE</h6>
+        <p className="h6">THIS PAGE</p>
         <hr className="rule" />
         <div className="row"><span>Elements on the page</span><b id="fEl">0</b></div>
         <div className="row"><span>Animations running now</span><b id="fAn">0</b></div>

@@ -36,6 +36,13 @@ export function startScrollProgress({ $, $$, on }: Stage) {
   update();
 }
 
+// Looping CSS animations (map pin, feed roll, carets) pause while their card is off screen.
+export function startPausing({ $$, watch }: Stage) {
+  $$('.v7 header.hero, .v7 section, .v7 .card, .v7 .proj').forEach((el) => {
+    watch(el, (visible) => { el.toggleAttribute('data-off', !visible); });
+  });
+}
+
 // Phones: the section links, plus the mode switch that would otherwise float over the page.
 export function startMenu({ root, $, $$, on }: Stage) {
   const button = $('#menuBtn'), behind = [$('main'), $('.foot5')];

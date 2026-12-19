@@ -11,6 +11,7 @@ const sourceSerif4 = Source_Serif_4({
   weight: ['400', '500', '600', '700'],
   variable: '--ff-source-serif',
   display: 'swap',
+  preload: false, // only the case studies and 404 use the old fonts; the homepage never downloads them
 })
 
 const ibmPlexMono = IBM_Plex_Mono({
@@ -18,6 +19,7 @@ const ibmPlexMono = IBM_Plex_Mono({
   weight: ['400', '500', '600', '700'],
   variable: '--ff-ibm-plex-mono',
   display: 'swap',
+  preload: false,
 })
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://andrwong.com'

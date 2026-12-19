@@ -176,8 +176,8 @@ html:has(.v7) { scroll-behavior: smooth; }
 .v7 .was { margin: 20px 8px 0; font-size: 12.5px; color: var(--muted); letter-spacing: .02em; }
 .v7 .was .x { color: #aaa499; }
 .v7 .was .x::after { height: 2px; }
-.v7 .proj h4 { margin: 6px 8px 0; font-size: 22px; font-weight: 800; letter-spacing: -.02em; display: flex; justify-content: space-between; align-items: center; }
-.v7 .proj h4 em { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: .1em; padding: 5px 9px; border-radius: 99px; background: rgba(var(--acc-rgb), .12); color: var(--acc); }
+.v7 .proj h3 { margin: 6px 8px 0; font-size: 22px; font-weight: 800; letter-spacing: -.02em; display: flex; justify-content: space-between; align-items: center; }
+.v7 .proj h3 em { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: .1em; padding: 5px 9px; border-radius: 99px; background: rgba(var(--acc-rgb), .12); color: var(--acc); }
 .v7 .proj p { margin: 10px 8px 0; font-size: 15px; line-height: 1.7; color: #c0bab0; }
 .v7 .proj .foot { margin: 22px 8px 0; display: flex; justify-content: space-between; align-items: center; }
 .v7 .chips { display: flex; } .v7 .chips span { width: 34px; height: 34px; margin-right: -8px; border-radius: 50%; background: #22201d; border: 2px solid var(--card); display: grid; place-items: center; font-size: 10px; font-weight: 800; color: #e2ddd4; }
@@ -317,7 +317,7 @@ html:has(.v7) { scroll-behavior: smooth; }
 /* stack pills instead of initials */
 .v7 .chips { flex-wrap: wrap; gap: 6px; }
 .v7 .chips span { width: auto; height: auto; margin: 0; border-radius: 99px; padding: 6px 10px; border: 1px solid var(--line); font-size: 11px; font-weight: 500; color: #d3cec5; }
-.v7 .proj h4 em.wip { background: rgba(255,255,255,.07); color: #d3cec5; }
+.v7 .proj h3 em.wip { background: rgba(255,255,255,.07); color: #d3cec5; }
 .v7 .proj .foot { flex-wrap: wrap; gap: 14px; }
 .v7 .proj .fact { margin: 14px 8px 0; display: flex; gap: 18px; font-size: 12px; color: var(--muted); }
 .v7 .proj .fact b { display: block; font-size: 22px; color: var(--text); letter-spacing: -.03em; }
@@ -472,7 +472,7 @@ html:has(.v7) { scroll-behavior: smooth; }
 .v7:not(.v7[data-by="hand"]) :is(h1, h2, h3, h4, .lede, .sub, .h2sub, .proj p, .yr p, .talk p, .catch p, .c-auroc .why, .tcard ul) { font-family: var(--disp); }
 .v7:not(.v7[data-by="hand"]) h1 { font-weight: 800; letter-spacing: -.035em; font-size: clamp(46px, 5.4vw, 86px); line-height: 1; }
 .v7:not(.v7[data-by="hand"]) h2 { letter-spacing: -.035em; font-size: clamp(40px, 4.6vw, 64px); }
-.v7:not(.v7[data-by="hand"]) .card h3, .v7:not(.v7[data-by="hand"]) .proj h4 { letter-spacing: -.025em; }
+.v7:not(.v7[data-by="hand"]) .card h3, .v7:not(.v7[data-by="hand"]) .proj h3 { letter-spacing: -.025em; }
 .v7 ::selection { background: rgba(var(--acc-rgb), .35); color: inherit; }
 .v7[data-by="hand"] ::selection { background: #fff17a; }
 
@@ -523,7 +523,7 @@ html:has(.v7) { scroll-behavior: smooth; }
 .v7 .foot5 .rc { width: min(520px, 100%); margin: 0 auto; background: var(--paper); color: var(--ink); padding: 26px 26px 34px; font: 12.5px/1.8 var(--font-mono), monospace; transform: rotate(-.8deg); box-shadow: 0 40px 60px -24px rgba(0,0,0,.7);
   -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 9px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 14px 9px repeat-x;
   mask: linear-gradient(#000 0 0) top / 100% calc(100% - 9px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 14px 9px repeat-x; }
-.v7 .foot5 h6 { margin: 0 0 10px; text-align: center; font-size: 13px; letter-spacing: .2em; }
+.v7 .foot5 .h6 { margin: 0 0 10px; text-align: center; font-size: 13px; letter-spacing: .2em; }
 .v7 .foot5 .row b { font-variant-numeric: tabular-nums; }
 .v7 .foot5 small { display: block; margin-top: 12px; text-align: center; font-size: 10.5px; color: #5c5966; letter-spacing: .08em; }
 
@@ -590,3 +590,16 @@ body:has(.v7) { margin: 0; }
 /* :where keeps this weak enough for mobile.css to switch them back on */
 .v7 :where(.menu, .menu-btn) { display: none; }
 .v7 .reprint.tear, .v7 .hint2.touch { display: none; }
+
+/* Set by startPausing: nothing loops where nobody can see it. */
+.v7 [data-off], .v7 [data-off] *, .v7 [data-off] *::before, .v7 [data-off] *::after { animation-play-state: paused !important; }
+
+/* Contrast: dimmed text still has to be readable (WCAG AA). */
+.v7 .yr .yh { color: #7a746b; }
+.v7[data-by="hand"] .yr .yh { color: #857d6b; }
+.v7[data-by="hand"] .was .x { color: #6f695e; }
+.v7[data-by="hand"] .proj h3 em:not(.wip) { color: #a8211b; }
+.v7 :is(.shifts, .diff):focus-visible { outline: 2px solid var(--acc); outline-offset: 4px; }
+.v7 .catch .fav { font-size: 13px; color: #c0bab0; }
+.v7[data-by="hand"] .catch .fav { color: #5c574d; }
+.v7[data-by="hand"] .proj h3 em.wip { background: #ece6d8; color: #4a453c; }

@@ -17,7 +17,7 @@ export default function Receipts() {
               <div className="before">
                 <div className="xl-bar">▦ claims_FINAL_v3 (2).xlsx <i>· mock-up</i></div>
                 <table className="xl"><tbody>
-                  <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+                  <tr><td></td><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
                   <tr><td>1</td><td><b>Date</b></td><td><b>Item</b></td><td><b>Amount</b></td><td><b>GST</b></td><td><b>Dept</b></td></tr>
                   <tr><td>2</td><td>03/02</td><td>Bunnings</td><td>$84.20</td><td>$7.65</td><td>Youth</td></tr>
                   <tr><td>3</td><td>04/02</td><td className="hand">snacks??</td><td>$31.00</td><td className="bad">#REF!</td><td></td></tr>
@@ -116,7 +116,7 @@ export default function Receipts() {
           <div className="card c-sec rv" style={vars({ '--d': '1' })} id="sec">
             <div className="lab">Security review · reimbursement portal · fixed</div>
             <h3>Sent claims are locked. A review found a way round it.</h3>
-            <div className="diff" id="diff"><div className="hd"><span>policies.sql (sketch)</span><b>closed</b></div></div>
+            <div className="diff" id="diff" tabIndex={0} role="group" aria-label="Policy fix, as a diff"><div className="hd"><span>policies.sql (sketch)</span><b>closed</b></div></div>
           </div>
         </div>
       </div>
