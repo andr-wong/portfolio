@@ -99,6 +99,15 @@ describe('Gallery', () => {
     expect(document.activeElement).toBe(screen.getByRole('button', { name: /photo 2 of 3/i }))
   })
 
+  it('asks for a full-width source in the large view and a small one in the grid', () => {
+    mount()
+    openKyoto()
+    const thumbSizes = within(screen.getByRole('dialog')).getAllByRole('img')[0].getAttribute('sizes')
+    expect(thumbSizes).not.toContain('760px')
+    fireEvent.click(screen.getByRole('button', { name: /photo 1 of 3/i }))
+    expect(within(screen.getByRole('dialog')).getByRole('img')).toHaveAttribute('sizes', '100vw')
+  })
+
   it('ArrowRight and ArrowLeft move between large photos and stop at the ends', () => {
     mount()
     openKyoto()

@@ -100,7 +100,7 @@ function Panel({ stop, photos, index, onView, onClose }: PanelProps) {
       </header>
       {photo && index !== null ? (
         <div className="tv-large">
-          <PhotoFigure key={photo.id} photo={photo} priority />
+          <PhotoFigure key={photo.id} photo={photo} priority sizes="100vw" />
           <div className="tv-large-nav">
             <button type="button" aria-disabled={index === 0} onClick={() => onView(Math.max(index - 1, 0))}>
               Previous photo
