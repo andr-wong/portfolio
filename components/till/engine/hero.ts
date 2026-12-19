@@ -29,24 +29,3 @@ export function startSheet({ $, on }: Stage) {
   });
 }
 
-const TZ = 'Australia/Adelaide';
-const CLOCK = new Intl.DateTimeFormat('en-AU', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZoneName: 'short' });
-const PARTS = new Intl.DateTimeFormat('en-AU', { timeZone: TZ, weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' });
-
-// Minutes until the checklist's next reset: Monday 00:00, Adelaide time.
-export function minutesToReset(now: Date): number {
-  const p = Object.fromEntries(PARTS.formatToParts(now).map((x) => [x.type, x.value]));
-  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday.slice(0, 3));
-  return (((8 - day) % 7) || 7) * 1440 - (Number(p.hour) * 60 + Number(p.minute));
-}
-
-export function startClock({ $, every }: Stage) {
-  const pad = (n: number) => String(n).padStart(2, '0');
-  const tick = () => {
-    const now = new Date(), mins = minutesToReset(now), reset = $('#reset');
-    $('#clock').textContent = CLOCK.format(now);
-    reset.textContent = `RESETS IN ${Math.floor(mins / 1440)}D ${pad(Math.floor(mins % 1440 / 60))}H ${pad(mins % 60)}M`;
-  };
-  tick();
-  every(20000, tick);
-}

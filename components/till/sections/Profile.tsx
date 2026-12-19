@@ -54,7 +54,7 @@ export default function Profile() {
           </div>
 
           <div className="card p-now rv">
-            <div className="lab">Adelaide · ACDT</div>
+            <div className="lab">Adelaide · <span id="tz">ACDT</span></div>
             <p className="clock"><span id="clock">--:--</span><small>local</small></p>
             <span className="pill-next"><i></i>Next: Deloitte</span>
             <div className="sky" id="sky" aria-hidden="true"></div>

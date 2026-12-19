@@ -1,15 +1,15 @@
-import { startChangelog, startCode, startDiff, startPhones, startPiano, startSlider, startTally, startTrip, startWords } from './bento';
 import { startFooter, startInk, startMenu, startModes, startPausing, startReveals, startScrollProgress } from './chrome';
-import { startClock, startSheet } from './hero';
+import { startSheet } from './hero';
 import { startPaper } from './paper';
 import { startPrinter } from './print';
+import { startBadges, startLocalTime, startTyping } from './profile';
 import { startMap, startRouter, startScan, startVision } from './projects';
 import { createStage, type Stage } from './stage';
 import { startStack } from './stack';
 import { startTerminal } from './terminal';
 
 const SCENES: ((stage: Stage) => void)[] = [
-  startSheet, startClock, startSlider, startWords, startTally, startCode, startPhones, startTrip, startPiano, startChangelog, startDiff,
+  startSheet, startLocalTime, startTyping, startBadges,
   startMap, startRouter, startVision, startScan, startStack, startScrollProgress, startInk, startFooter,
 ];
 

@@ -115,3 +115,30 @@ export function startScan({ $, wait, whenSeen, reduce }: Stage) {
     }
   });
 }
+
+// Decorative: random pentatonic notes, not the model's output.
+export function startPiano({ $, frames, root, accent }: Stage) {
+  const cv = $<HTMLCanvasElement>('#roll'), ROWS = 24;
+  let notes = Array.from({ length: 14 }, (_, i) => ({ x: i * 60, row: [0, 3, 5, 7, 10][i * 3 % 5] + (i % 2) * 12, len: 40 + i * 37 % 90 })), spawned = 0, last = 0;
+  frames(cv, (t) => {
+    const fit = fitCanvas(cv);
+    if (!fit) return;
+    const [m, W, H] = fit, rowH = H / ROWS, acc = accent(), rgb = getComputedStyle(root).getPropertyValue('--acc-rgb');
+    const dt = Math.min(50, t - last); last = t;
+    m.fillStyle = '#1b1a18'; m.fillRect(0, 0, W, H);
+    m.fillStyle = '#151413';
+    for (let r = 0; r < ROWS; r++) if ([1, 3, 6, 8, 10].includes(r % 12)) m.fillRect(0, r * rowH, W, rowH);
+    if (t - spawned > 140) {
+      spawned = t;
+      const row = [0, 3, 5, 7, 10][Math.floor(Math.random() * 5)] + (Math.random() < .5 ? 0 : 12);
+      notes.push({ x: W, row, len: 30 + Math.random() * 120 });
+      if (Math.random() < .4) notes.push({ x: W, row: (row + 7) % ROWS, len: 40 + Math.random() * 90 });
+    }
+    notes = notes.map((n) => ({ ...n, x: n.x - dt * .12 })).filter((n) => n.x + n.len > 0);
+    for (const n of notes) {
+      m.fillStyle = n.x < W * .25 && n.x + n.len > W * .25 ? acc : `rgba(${rgb},.45)`;
+      m.fillRect(n.x, H - (n.row + 1) * rowH + 2, n.len, rowH - 4);
+    }
+    m.fillStyle = 'rgba(239,235,228,.35)'; m.fillRect(W * .25, 0, 2, H);
+  });
+}

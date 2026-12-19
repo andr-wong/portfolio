@@ -3,18 +3,14 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import TillPage from '../TillPage'
 import { startEngine } from './index'
-import { minutesToReset } from './hero'
+import { skyFor } from './profile'
 import { reply } from './terminal'
 
 vi.mock('next/font/google', () => ({ Bricolage_Grotesque: () => ({ variable: 'd' }), JetBrains_Mono: () => ({ variable: 'm' }) }))
 
-describe('minutesToReset', () => {
-  it('counts down to Monday midnight in Adelaide, not UTC', () => {
-    // Sunday 23:30 in Adelaide (UTC+10:30 in December)
-    expect(minutesToReset(new Date('2026-12-13T13:00:00Z'))).toBe(30)
-  })
-  it('rolls over to a full week right after the reset', () => {
-    expect(minutesToReset(new Date('2026-12-13T13:30:00Z'))).toBe(7 * 1440)
+describe('skyFor', () => {
+  it('picks the sky from the Adelaide hour', () => {
+    expect([6, 12, 17, 18, 19, 20, 5].map(skyFor)).toEqual(['day', 'day', 'day', 'dusk', 'dusk', 'night', 'night'])
   })
 })
 
@@ -40,7 +36,7 @@ describe('startEngine', () => {
     document.body.innerHTML = renderToStaticMarkup(<TillPage />)
     root = document.querySelector<HTMLElement>('.v7')!
   })
-  afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); document.body.innerHTML = '' })
+  afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks(); document.body.innerHTML = '' })
 
   it('starts every scene without an error, and twice gives no duplicates', () => {
     const errors = vi.spyOn(console, 'error').mockImplementation(() => {})
@@ -49,7 +45,49 @@ describe('startEngine', () => {
     startEngine(root)()
     expect(errors).not.toHaveBeenCalled()
     expect(root.querySelectorAll('*').length).toBe(once)
-    expect(root.querySelectorAll('#days i')).toHaveLength(53)
+    expect(root.querySelector('#clock')!.textContent).toMatch(/^\d\d:\d\d$/)
+  })
+
+  it('shows Adelaide time on the profile card', () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-12-19T03:05:00Z')) // 13:35 ACDT
+    const stop = startEngine(root)
+    expect(root.querySelector('#clock')!.textContent).toBe('13:35')
+    expect(root.querySelector('#tz')!.textContent).toBe('ACDT')
+    expect(root.querySelector<HTMLElement>('#sky')!.dataset.sky).toBe('day')
+    stop()
+  })
+
+  const seeEverything = () => vi.stubGlobal('IntersectionObserver', class {
+    constructor(private cb: (e: { isIntersecting: boolean }[]) => void) {}
+    observe() { this.cb([{ isIntersecting: true }]) }
+    disconnect() {}
+  })
+
+  it('retypes the code once seen, and puts it back when stopped and restarted', () => {
+    seeEverything()
+    const code = root.querySelector('#pcode')!, before = code.textContent
+    const stop = startEngine(root)
+    expect(code.textContent).not.toBe(before)
+    stop()
+    startEngine(root)()
+    expect(code.querySelectorAll('.kw')).toHaveLength(6)
+  })
+
+  it('leaves the code complete when motion is reduced', () => {
+    seeEverything()
+    vi.stubGlobal('matchMedia', () => Object.assign(new EventTarget(), { matches: true }))
+    const before = root.querySelector('#pcode')!.textContent
+    const stop = startEngine(root)
+    expect(root.querySelector('#pcode')!.textContent).toBe(before)
+    stop()
+  })
+
+  it('fans the badges out on tap', () => {
+    const stop = startEngine(root), badges = root.querySelector<HTMLElement>('#badges')!
+    badges.click()
+    expect(badges.classList.contains('fan')).toBe(true)
+    stop()
   })
 
   it('opens the terminal with Cmd+K and stops listening once disposed', () => {
