@@ -95,6 +95,52 @@ function crossReferenceProblems(data: z.infer<typeof travelDataSchema>): string[
       if (!stopIds.has(id)) problems.push(`album "${album.slug}" lists stop "${id}" which does not exist`)
     }
   }
+  problems.push(...linkProblems(data), ...dateProblems(data))
+  return problems
+}
+
+/** Every photo/stop/album reference must resolve, and be listed back by its parent. */
+function linkProblems(data: z.infer<typeof travelDataSchema>): string[] {
+  const stopsById = new Map(data.stops.map((s) => [s.id, s]))
+  const albumsBySlug = new Map(data.albums.map((a) => [a.slug, a]))
+  const problems: string[] = []
+
+  for (const photo of data.photos) {
+    const stop = stopsById.get(photo.stopId)
+    if (!stop) problems.push(`photo "${photo.id}" names stop "${photo.stopId}" which does not exist`)
+    else if (!stop.photoIds.includes(photo.id)) {
+      problems.push(`photo "${photo.id}" is not listed by its stop "${stop.id}"`)
+    }
+    if (!albumsBySlug.has(photo.albumSlug)) {
+      problems.push(`photo "${photo.id}" names album "${photo.albumSlug}" which does not exist`)
+    }
+  }
+  for (const stop of data.stops) {
+    const album = albumsBySlug.get(stop.albumSlug)
+    if (!album) problems.push(`stop "${stop.id}" names album "${stop.albumSlug}" which does not exist`)
+    else if (!album.stopIds.includes(stop.id)) {
+      problems.push(`stop "${stop.id}" is not listed by its album "${album.slug}"`)
+    }
+  }
+  return problems
+}
+
+const isValidDate = (value: string): boolean => !Number.isNaN(Date.parse(value))
+
+function dateProblems(data: z.infer<typeof travelDataSchema>): string[] {
+  const problems: string[] = []
+  const check = (label: string, field: string, value: string) => {
+    if (!isValidDate(value)) problems.push(`${label}: ${field} "${value}" is not a valid date`)
+  }
+  for (const p of data.photos) check(`photo "${p.id}"`, 'takenAt', p.takenAt)
+  for (const s of data.stops) {
+    check(`stop "${s.id}"`, 'start', s.start)
+    check(`stop "${s.id}"`, 'end', s.end)
+  }
+  for (const a of data.albums) {
+    check(`album "${a.slug}"`, 'start', a.start)
+    check(`album "${a.slug}"`, 'end', a.end)
+  }
   return problems
 }
 

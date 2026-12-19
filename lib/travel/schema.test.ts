@@ -93,6 +93,44 @@ describe('parseTravelData', () => {
     expect(() => parseTravelData(bad)).toThrow(/duplicate/i)
   })
 
+  it('rejects a photo whose stop does not exist', () => {
+    expect(() => parseTravelData(withPhoto({ stopId: 'ghost-stop' }))).toThrow(/photo "p1".*ghost-stop/)
+  })
+
+  it('rejects a photo that its stop does not list', () => {
+    expect(() => parseTravelData(withStop({ photoIds: [] }))).toThrow(/photo "p1".*"s1"/)
+  })
+
+  it('rejects a photo whose album does not exist', () => {
+    expect(() => parseTravelData(withPhoto({ albumSlug: 'ghost-album' }))).toThrow(/ghost-album/)
+  })
+
+  it('rejects a stop whose album does not exist', () => {
+    expect(() => parseTravelData(withStop({ albumSlug: 'ghost-album' }))).toThrow(/stop "s1".*ghost-album/)
+  })
+
+  it('rejects a stop that its album does not list', () => {
+    expect(() => parseTravelData(withAlbum({ stopIds: [] }))).toThrow(/stop "s1".*"sample-japan"/)
+  })
+
+  it('rejects an unparseable photo date and names the photo', () => {
+    expect(() => parseTravelData(withPhoto({ takenAt: 'not a date' }))).toThrow(/photo "p1".*takenAt/)
+  })
+
+  it('rejects an unparseable stop or album date', () => {
+    expect(() => parseTravelData(withStop({ start: 'not a date' }))).toThrow(/stop "s1".*start/)
+    expect(() => parseTravelData(withStop({ end: 'soon' }))).toThrow(/stop "s1".*end/)
+    expect(() => parseTravelData(withAlbum({ start: 'x' }))).toThrow(/album "sample-japan".*start/)
+    expect(() => parseTravelData(withAlbum({ end: 'x' }))).toThrow(/album "sample-japan".*end/)
+  })
+
+  it('rejects non-finite coordinates', () => {
+    expect(() => parseTravelData(withPhoto({ coord: [Number.NaN, 10] }))).toThrow(TravelDataError)
+    expect(() => parseTravelData(withPhoto({ coord: [10, Number.POSITIVE_INFINITY] }))).toThrow(TravelDataError)
+    expect(() => parseTravelData(withStop({ center: [Number.NEGATIVE_INFINITY, 0] }))).toThrow(TravelDataError)
+    expect(() => parseTravelData({ ...VALID, home: { name: 'h', coord: [Number.NaN, 0] } })).toThrow(TravelDataError)
+  })
+
   it('rejects non-object input', () => {
     expect(() => parseTravelData(null)).toThrow(TravelDataError)
   })
