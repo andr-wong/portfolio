@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation'
 import StoryDocument from '@/components/travel/StoryDocument'
 import { getAlbum, getAlbumSlugs, getTravelData } from '@/lib/travel/load'
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://andrwong.com'
+
 export const dynamicParams = false
 
 type Props = { params: Promise<{ album: string }> }
@@ -16,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { album: slug } = await params
   const album = getAlbum(slug)
   if (!album) return {}
-  return { title: `${album.title} · Travel`, alternates: { canonical: `/travel/${slug}` } }
+  return { title: `${album.title} · Travel`, alternates: { canonical: `${SITE_URL}/travel/${slug}` } }
 }
 
 export default async function AlbumPage({ params }: Props) {

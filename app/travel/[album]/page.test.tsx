@@ -17,10 +17,15 @@ describe('travel album page', () => {
     expect(el).toBeTruthy()
   })
 
+  it.each(getAlbumSlugs())('declares its own canonical for %s, not the homepage', async (album) => {
+    const meta = await generateMetadata({ params: Promise.resolve({ album }) })
+    expect(meta.alternates?.canonical).toBe(`https://andrwong.com/travel/${album}`)
+  })
+
   it('sets a per-album title and its own canonical', async () => {
     const meta = await generateMetadata({ params: Promise.resolve({ album: 'sample-europe-2024' }) })
     expect(meta.title).toBe('Sample · Europe 2024 · Travel')
-    expect(meta.alternates?.canonical).toBe('/travel/sample-europe-2024')
+    expect(meta.alternates?.canonical).toBe('https://andrwong.com/travel/sample-europe-2024')
   })
 
   it('returns empty metadata for an unknown album', async () => {

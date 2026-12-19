@@ -1,7 +1,15 @@
+import type { Metadata } from 'next'
 import AlbumList from '@/components/travel/AlbumList'
 import RouteStill from '@/components/travel/RouteStill'
 import { albumRoute, travelCounts } from '@/lib/travel/atlas'
 import { getTravelData } from '@/lib/travel/load'
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://andrwong.com'
+
+export const metadata: Metadata = {
+  title: 'Travel · Andrew Wong',
+  alternates: { canonical: `${SITE_URL}/travel` },
+}
 
 export default function TravelPage() {
   const data = getTravelData()
