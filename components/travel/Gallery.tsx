@@ -52,15 +52,19 @@ function Panel({ stop, photos, index, onView, onClose }: PanelProps) {
   const closeRef = useRef<HTMLButtonElement>(null)
   const backRef = useRef<HTMLButtonElement>(null)
   const lastViewed = useRef<number | null>(null)
+  const wasViewing = useRef(false)
   const total = photos.length
 
   // Focus follows the view: close on open, back when a photo opens, its thumbnail when it closes.
   useEffect(() => {
     if (index !== null) {
       lastViewed.current = index
-      backRef.current?.focus()
+      // Only the grid -> photo step moves focus; stepping with Previous/Next keeps it on that button.
+      if (!wasViewing.current) backRef.current?.focus()
+      wasViewing.current = true
       return
     }
+    wasViewing.current = false
     const thumb = lastViewed.current === null ? null : dialogRef.current?.querySelectorAll<HTMLElement>('.tv-thumb')[lastViewed.current]
     lastViewed.current = null
     ;(thumb ?? closeRef.current)?.focus()
@@ -175,6 +179,7 @@ export default function Gallery({ album, data }: { album: Album; data: TravelDat
   const [stopId, setStopId] = useState<string | null>(null)
   const [index, setIndex] = useState<number | null>(null)
   const opener = useRef<HTMLElement | null>(null)
+  const restoreFocusTo = useRef<HTMLElement | null>(null)
   const host = useRef<HTMLDivElement>(null)
   const stopIds = album.stopIds
   const stop = useMemo(() => data.stops.find((s) => s.id === stopId && stopIds.includes(s.id)), [data, stopId, stopIds])
@@ -189,11 +194,12 @@ export default function Gallery({ album, data }: { album: Album; data: TravelDat
 
   const close = useCallback(() => {
     window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}`)
+    // Focus is restored in an effect once the page is no longer inert; a browser ignores focus() on inert elements.
+    restoreFocusTo.current = opener.current ?? document.querySelector<HTMLElement>(`[data-gallery="${CSS.escape(stopId ?? '')}"]`)
+    opener.current = null
     setStopId(null)
     setIndex(null)
-    opener.current?.focus()
-    opener.current = null
-  }, [])
+  }, [stopId])
 
   useEffect(() => {
     const syncFromHash = () => {
@@ -217,6 +223,14 @@ export default function Gallery({ album, data }: { album: Album; data: TravelDat
   }, [open, stopIds])
 
   useModalPage(stop !== undefined, host)
+
+  // Declared after useModalPage so, in the commit that closes the dialog, its cleanup (removing inert) runs first.
+  const isOpen = stop !== undefined
+  useEffect(() => {
+    if (isOpen) return
+    restoreFocusTo.current?.focus()
+    restoreFocusTo.current = null
+  }, [isOpen])
 
   if (!stop) return null
   return createPortal(

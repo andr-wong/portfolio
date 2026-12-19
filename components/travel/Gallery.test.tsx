@@ -78,6 +78,48 @@ describe('Gallery', () => {
     expect(document.activeElement).toBe(button)
   })
 
+  it('restores focus only after the opener is no longer inert', () => {
+    mount()
+    const button = seeAll(KYOTO)
+    const page = button.closest('article')!.parentElement!
+    const inertWhenFocused: boolean[] = []
+    const realFocus = button.focus.bind(button)
+    button.focus = () => {
+      inertWhenFocused.push(page.hasAttribute('inert'))
+      realFocus()
+    }
+    realFocus()
+    fireEvent.click(button)
+    inertWhenFocused.length = 0
+    expect(page).toHaveAttribute('inert')
+    key('Escape')
+    expect(inertWhenFocused).toEqual([false])
+    expect(document.activeElement).toBe(button)
+  })
+
+  it('returns focus to the stop button when opened from the hash', () => {
+    window.history.replaceState(null, '', `/travel/sample-asia-2026#all-${KYOTO}`)
+    mount()
+    key('Escape')
+    expect(document.activeElement).toBe(seeAll(KYOTO))
+  })
+
+  it('keeps focus on Next and Previous while stepping through photos', () => {
+    mount()
+    openKyoto()
+    fireEvent.click(screen.getByRole('button', { name: /photo 1 of 3/i }))
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: /back to all/i }))
+    const next = screen.getByRole('button', { name: /next/i })
+    next.focus()
+    fireEvent.click(next)
+    expect(screen.getByText('Photo 2 of 3')).toBeInTheDocument()
+    expect(document.activeElement).toBe(next)
+    const previous = screen.getByRole('button', { name: /previous/i })
+    previous.focus()
+    fireEvent.click(previous)
+    expect(document.activeElement).toBe(previous)
+  })
+
   it('the close button closes it and returns focus', () => {
     mount()
     const button = openKyoto()
