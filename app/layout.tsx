@@ -26,13 +26,13 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://andrwong.com'
 
 const TITLE = 'Andrew Wong · Software Engineer'
 const SHORT_DESCRIPTION =
-  'CS student at the University of Adelaide specialising in software engineering and AI.'
+  'Computer science graduate from Adelaide University, specialising in software engineering and AI.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: TITLE,
   description:
-    'Portfolio of Andrew Wong, CS student at the University of Adelaide specialising in software engineering and AI. Adelaide / Remote.',
+    'Portfolio of Andrew Wong, Computer science graduate from Adelaide University, specialising in software engineering and AI. Adelaide / Remote.',
   alternates: {
     canonical: SITE_URL,
     types: { 'application/rss+xml': '/feed.xml' },

@@ -2,7 +2,7 @@ import { make, type Stage } from './stage';
 
 const REPLIES: Record<string, string> = {
   help: 'whoami · projects · tests · stack · jobs · trip · detector · hackathon · contact · byhand · byapp · clear · exit',
-  whoami: 'Andrew Wong. Computer Science (AI), Adelaide University, all coursework done in 2026.\nI build software for the jobs people still do by hand.',
+  whoami: 'Andrew Wong. Computer Science (AI) graduate, Adelaide University, 2026.\nI build software for the jobs people still do by hand.',
   projects: 'Reimbursement Portal   deployed   ~560 tests\nHeadcount              live       ~10 people a week, 29 PRs in 2 weeks\nSetup Checklist        live       ~1s sync across phones, 49 tests\nTrip Planner           used       53 days, 268 commits\nMapster                2nd        100+ events, 6 sources\nHCF Transport          building   Dijkstra, priority passengers first\nHope Adelaide app      building   Expo + React Native',
   tests: 'Reimbursement Portal  ~560 (Vitest)\nSetup Checklist       49 (unit, integration, multi-device Playwright), run on every push',
   stack: 'Most used: TypeScript, Supabase, Python, Next.js, React.\nScroll to "What I reach for" for the full map.',

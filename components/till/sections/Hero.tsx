@@ -13,7 +13,7 @@ export default function Hero() {
             <div className="kicker rv in">Software engineer · Adelaide</div>
             <h1 className="h1v5"><span className="ln"><span style={vars({ '--d': '0' })}>Andrew Wong.</span></span><span className="ln"><span style={vars({ '--d': '1' })}>Jobs done by</span></span><span className="ln"><span style={vars({ '--d': '2' })}><span className="hx">hand</span> <em className="app">app.</em></span></span></h1>
             <p className="lede rv in" style={vars({ '--d': '3' })}>I find the job someone is still doing by hand, and make it the computer&apos;s problem.</p>
-            <p className="sub rv" style={vars({ '--d': '4' })}>Computer Science (AI) at Adelaide University, coursework done in 2026. Before that: one semester of mechanical engineering, and years of retail and kitchen shifts doing those jobs by hand myself.</p>
+            <p className="sub rv" style={vars({ '--d': '4' })}>Computer Science (AI) graduate from Adelaide University, 2026. Before that: one semester of mechanical engineering, and years of retail and kitchen shifts doing those jobs by hand myself.</p>
             <div className="cta rv" style={vars({ '--d': '5' })}><a className="btn" href="#projects">See the work ›</a><a className="ico" href="https://github.com/andr-wong" target="_blank" rel="noopener" aria-label="GitHub">GH</a><a className="ico" href="https://linkedin.com/in/andrwong" target="_blank" rel="noopener" aria-label="LinkedIn">in</a><a className="ico" href="#talk" aria-label="Send me a message">@</a></div>
           </div>
           <div className="till rv in" id="till">

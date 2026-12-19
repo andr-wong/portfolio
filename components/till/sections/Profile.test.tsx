@@ -2,6 +2,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import Profile from './Profile'
+import { ROUTE_PATH, STOPS, toXY } from './tripRoute'
 import Retired from './Retired'
 
 describe('short profile grid', () => {
@@ -16,7 +17,7 @@ describe('short profile grid', () => {
       'Most of what I build is for my church.',
       'Manual jobs I’ve replaced.',
       'Got a job that’s still done by hand?',
-      'Finishing my degree, starting at Deloitte, still building for church.',
+      'Graduated in 2026, starting at Deloitte, still building for church.',
     ])
     expect(document.querySelector('.p-now #clock')?.textContent).toBe('--:--')
   })
@@ -30,6 +31,30 @@ describe('short profile grid', () => {
   it('links the ask card to the contact form', () => {
     expect(document.querySelector('.p-ask a')?.getAttribute('href')).toBe('#talk')
     expect(document.querySelector('.p-ask a')?.textContent).toBe('Tell me about it ›')
+  })
+})
+
+describe('trip route', () => {
+  beforeEach(() => { document.body.innerHTML = renderToStaticMarkup(<Profile />) })
+
+  it('draws the stops of the real trip, in the order they were visited', () => {
+    expect(STOPS.map((s) => s.name)).toEqual(['Johor Bahru', 'Beijing', 'Xi’an', 'Chongqing', 'Zhangjiajie', 'Shanghai', 'Taipei', 'Seoul', 'Busan', 'Jeju', 'Tokyo', 'Kyoto', 'Hiroshima'])
+    expect(document.querySelectorAll('.p-trip .route circle')).toHaveLength(STOPS.length)
+    expect([...document.querySelectorAll('.p-trip .route text')].map((t) => t.textContent)).toEqual(STOPS.map((s) => s.name))
+  })
+
+  it('places each stop from its longitude and latitude', () => {
+    const [beijing, tokyo, johor] = ['Beijing', 'Tokyo', 'Johor Bahru'].map((n) => toXY(STOPS.find((s) => s.name === n)!))
+    expect(beijing[1]).toBeLessThan(tokyo[1]) // Beijing is further north
+    expect(tokyo[0]).toBeGreaterThan(beijing[0]) // and Tokyo further east
+    expect(johor[1]).toBeGreaterThan(tokyo[1]) // Johor Bahru is near the equator
+  })
+
+  it('starts in Johor Bahru and finishes back in Tokyo', () => {
+    const at = (n: string) => toXY(STOPS.find((s) => s.name === n)!).join(' ')
+    expect(ROUTE_PATH.startsWith(`M${at('Johor Bahru')}`)).toBe(true)
+    expect(ROUTE_PATH.endsWith(at('Tokyo'))).toBe(true)
+    expect(document.querySelector('.p-trip .route')?.getAttribute('aria-label')).toContain('Johor Bahru and Singapore, Beijing')
   })
 })
 

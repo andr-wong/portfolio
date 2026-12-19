@@ -525,14 +525,17 @@ body:has(.v7) { margin: 0; }
 .v7 .p-floor:hover .b1, .v7 .badges.fan .b1 { transform: rotate(-16deg) translate(-20px, -10px); }
 .v7 .p-floor:hover .b3, .v7 .badges.fan .b3 { transform: rotate(6deg) translate(20px, -14px); }
 
-.v7 .p-trip .route { position: absolute; inset: auto 0 0 0; width: 100%; height: 55%; }
-.v7 .route .land { fill: rgba(255,255,255,.045); } .v7 .route circle, .v7 .route .plane path { fill: var(--text); }
-.v7 .route .path { fill: none; stroke: var(--acc); stroke-width: 2.5; stroke-dasharray: 6 7; stroke-linecap: round; animation: v7-dash 2.5s linear infinite; }
-.v7 .route .plane { offset-path: path("M30 150 C 120 40, 200 140, 270 80 S 400 30, 470 100"); offset-rotate: auto; offset-distance: 55%; animation: v7-fly 9s linear infinite; }
-.v7 .pgrid .card.p-trip > .onpic { position: absolute; right: 26px; bottom: 20px; margin: 0; }
-.v7 .pgrid .p-trip { min-height: 300px; }
-.v7 .pgrid .p-trip h3 { max-width: 560px; }
-@keyframes v7-dash { to { stroke-dashoffset: -26; } }
+.v7 .p-trip .route { position: absolute; right: 14px; top: 14px; bottom: 14px; width: 56%; height: calc(100% - 28px); overflow: visible; }
+.v7 .route circle, .v7 .route .plane path { fill: var(--text); }
+.v7 .route circle { stroke: var(--card); stroke-width: 2; }
+.v7 .route text { fill: #a8a297; font: 10.5px var(--font-mono), monospace; letter-spacing: .02em; }
+.v7 .route g:not(.minor):not(.plane) text { fill: var(--text); }
+.v7 .route .path { fill: none; stroke: var(--acc); stroke-width: 2; stroke-dasharray: 5 6; stroke-linecap: round; stroke-linejoin: round; animation: v7-dash 2.5s linear infinite; }
+.v7 .route .plane { offset-rotate: auto; offset-distance: 38%; animation: v7-fly 16s linear infinite; }
+.v7 .route .plane path { fill: var(--acc); }
+.v7 .pgrid .p-trip { min-height: 360px; }
+.v7 .pgrid .p-trip h3 { max-width: 40%; }
+@keyframes v7-dash { to { stroke-dashoffset: -22; } }
 @keyframes v7-fly { from { offset-distance: 0%; } to { offset-distance: 100%; } }
 
 .v7 .orbit { position: absolute; right: 20px; bottom: -110px; width: 300px; height: 300px; border-radius: 50%; border: 1px dashed #3a3632; }
@@ -594,7 +597,7 @@ body:has(.v7) { margin: 0; }
 .v7[data-by="hand"] .bd { border: 2px solid #3a362d; box-shadow: 3px 4px 0 rgba(58,54,45,.18); }
 .v7[data-by="hand"] .bd.b3 { background: #3a362d; }
 .v7[data-by="hand"] .bd :is(b, span) { font-family: inherit; }
-.v7[data-by="hand"] .route .land { fill: rgba(58,54,45,.07); }
+.v7[data-by="hand"] .route text { fill: #3a362d; font-family: inherit; }
 .v7[data-by="hand"] .orbit, .v7[data-by="hand"] .orbit::before { border-color: #8d8676; }
 .v7[data-by="hand"] .orbit .core { color: #fffdf6; box-shadow: none; border: 2px solid #3a362d; }
 .v7[data-by="hand"] .orbit .sat span { background: #fffdf6; border: 2px solid #3a362d; }
