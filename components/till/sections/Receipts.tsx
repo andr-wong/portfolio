@@ -16,7 +16,7 @@ export default function Receipts() {
               <div className="after"><Image src="/work/reimbursement.png" alt="Reimbursement portal" width={1280} height={800} sizes="(max-width: 900px) 100vw, 700px" /></div>
               <div className="before">
                 <div className="xl-bar">▦ claims_FINAL_v3 (2).xlsx <i>· mock-up</i></div>
-                <table className="xl">
+                <table className="xl"><tbody>
                   <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
                   <tr><td>1</td><td><b>Date</b></td><td><b>Item</b></td><td><b>Amount</b></td><td><b>GST</b></td><td><b>Dept</b></td></tr>
                   <tr><td>2</td><td>03/02</td><td>Bunnings</td><td>$84.20</td><td>$7.65</td><td>Youth</td></tr>
@@ -26,7 +26,7 @@ export default function Receipts() {
                   <tr><td>6</td><td>11/02</td><td>Kmart</td><td>$46.00</td><td className="hl">$4.60</td><td>Kids</td></tr>
                   <tr><td>7</td><td>12/02</td><td>Woolies</td><td>$58.35</td><td>$5.30</td><td>Youth</td></tr>
                   <tr><td>8</td><td></td><td></td><td className="bad">=SUM(C2:C6</td><td></td><td></td></tr>
-                </table>
+                </tbody></table>
                 <div className="sticky">who approved row 5?? ask Sunday</div>
               </div>
               <div className="handle"><b>⇆</b></div>

@@ -17,7 +17,7 @@ export default function DayJobs() {
         </div>
         <div className="catch rv">
           <div className="scan" id="scan"></div>
-          <div><div className="lab" style={vars({ 'font-size': '13px', 'color': '#c0bab0' })}>Favourite catch</div><h3>The coffee machines that weren&apos;t missing</h3><p>A scan count across several floors showed a big variance. I traced it to a batch of coffee machines scanned under the wrong code, and several thousand dollars of stock turned back up.</p></div>
+          <div><div className="lab" style={vars({ fontSize: '13px', color: '#c0bab0' })}>Favourite catch</div><h3>The coffee machines that weren&apos;t missing</h3><p>A scan count across several floors showed a big variance. I traced it to a batch of coffee machines scanned under the wrong code, and several thousand dollars of stock turned back up.</p></div>
         </div>
       </div>
     </section>

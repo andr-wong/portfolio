@@ -165,3 +165,17 @@
   .v7 .foot5 { padding: 20px 0 calc(48px + env(safe-area-inset-bottom)); }
   .v7 .foot5 .rc { width: calc(100% - 40px); }
 }
+
+/* Very small phones: nothing in the hero may set a minimum width wider than the screen. */
+@media (max-width: 900px) {
+  .v7 .hero-row { grid-template-columns: minmax(0, 1fr); }
+  .v7 .cta { flex-wrap: wrap; }
+}
+@media (max-width: 360px) {
+  .v7 .kicker { font-size: 11px; }
+  .v7 .cta .btn { padding: 0 16px; }
+  .v7 nav .btn.solid { padding: 0 8px; }
+}
+@media (max-width: 900px) {
+  .v7[data-by="hand"] nav .btn.solid { color: var(--acc); background: none; }
+}
