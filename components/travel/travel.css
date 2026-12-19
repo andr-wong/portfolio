@@ -53,3 +53,16 @@
 .tv-large .tv-figure img { max-height: calc(100vh - 12rem); object-fit: contain; margin: 0 auto; }
 .tv-large-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; }
 .tv-large-nav p { margin: 0; font-family: var(--font-mono), monospace; font-size: 0.8125rem; color: var(--tv-dim); }
+/* Globe page. Inert until data-map="on", so visitors without the map get the plain document. */
+.tv-globe { position: relative; isolation: isolate; }
+.tv-globe-map { position: fixed; inset: 0; z-index: -2; }
+.tv-globe-scrim { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgba(18, 17, 16, 0.88) 0%, rgba(18, 17, 16, 0.6) 45%, rgba(18, 17, 16, 0) 80%); }
+.tv-globe[data-map='on'] .tv-still { display: none; }
+.tv-globe[data-map='on'] .tv-main { pointer-events: none; margin-left: 0; }
+.tv-globe[data-map='on'] .tv-main a { pointer-events: auto; }
+.tv-country { padding: 1rem 1.25rem; background: rgba(18, 17, 16, 0.85); border: 1px solid var(--tv-line); position: fixed; right: clamp(1rem, 4vw, 2.5rem); bottom: clamp(1rem, 4vw, 2.5rem); z-index: 1; max-width: min(22rem, calc(100vw - 2rem)); }
+.tv-country:not(:has(*)) { display: none; }
+.tv-country ul { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+.tv-country a { display: block; padding: 0.6rem 0; font-weight: 600; }
+.tv-country button { margin-top: 0.5rem; min-height: 2.75rem; padding: 0.5rem 1rem; background: transparent; color: var(--tv-paper); border: 1px solid var(--tv-paper); border-radius: 999px; font: inherit; font-size: 0.9375rem; cursor: pointer; }
+.tv-country button:hover { background: var(--tv-paper); color: var(--tv-ink); }
