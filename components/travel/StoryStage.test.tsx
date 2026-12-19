@@ -6,6 +6,7 @@ import { getAlbum, getTravelData } from '@/lib/travel/load'
 import { buildTimeline, OPEN_RAMP, storyStateAt, type Segment } from '@/lib/travel/timeline'
 import { createFakePort, type FakePort } from './map/fakePort'
 import type { MapSupportEnv } from './map/support'
+import { revealStyle } from './PhotoReveal'
 import StoryDocument from './StoryDocument'
 import StoryStage from './StoryStage'
 import { storyMapView } from './storyView'
@@ -119,19 +120,48 @@ describe('StoryStage', () => {
     const button = stage().querySelector<HTMLButtonElement>(`.tv-reveal [data-gallery="${seg.stopId}"]`)!
     expect(button.type).toBe('button')
     expect(button.tabIndex).toBe(-1)
-    expect(stage().getAttribute('aria-hidden')).toBe('true')
+    expect(button.closest('[aria-hidden="true"]')).not.toBeNull()
   })
 
-  it('grows the photo from its dot and fills the screen when open', async () => {
-    const { view } = await mountOn()
+  it('hides the stage’s duplicate photo and dimming from assistive tech, but not the map and its attribution', async () => {
+    const { view, stage } = await mountOn()
+    await scrollStory(view.container, midOf(photoSegments[0]))
+    expect(stage().querySelector('.tv-reveal')!.getAttribute('aria-hidden')).toBe('true')
+    expect(stage().querySelector('.tv-story-scrim')!.getAttribute('aria-hidden')).toBe('true')
+    const map = stage().querySelector<HTMLElement>('.tv-story-map')!
+    for (const el of [map, ...map.querySelectorAll('*')]) {
+      expect(el.closest('[aria-hidden="true"], [inert]')).toBeNull()
+      expect(el.hasAttribute('tabindex')).toBe(false)
+    }
+  })
+
+  it('hands the map adapter a plain inner element, not the one it positions', async () => {
+    let given: HTMLElement | null = null
+    const fake = createFakePort()
+    const view = render(
+      <StoryStage album={asia} data={data} createPort={async (el) => ((given = el), fake)} readEnv={() => ON}>
+        <StoryDocument album={asia} data={data} />
+      </StoryStage>,
+    )
+    await waitFor(() => expect(given).not.toBeNull())
+    const outer = view.container.querySelector('.tv-story-map')!
+    expect(given!.parentElement).toBe(outer)
+    expect(given!.className).toBe('tv-map-inner')
+  })
+
+  it('grows the photo from its stop’s dot and fills the screen when open', async () => {
+    // Projects 1° to 1000 px, so a photo taken 0.002° from its stop's centre lands 2 px away from the dot.
+    const fake = createFakePort()
+    const { view } = await mountOn({ ...fake, project: ([lng, lat]) => ({ x: lng * 1000, y: lat * 1000 }) })
     const seg = photoSegments[0]
-    await scrollStory(view.container, seg.start + (seg.end - seg.start) * OPEN_RAMP * 0.01)
+    const p = await scrollStory(view.container, seg.start + (seg.end - seg.start) * OPEN_RAMP * 0.01)
     const lens = view.container.querySelector<HTMLElement>('.tv-reveal-lens')!
-    const photo = photoById(seg.photoId)
-    // The fake port projects a coordinate to (lng, lat) pixels, left of and above the centre here.
-    const [dx, dy] = lens.style.transform.match(/-?[\d.]+(?=px)/g)!.map(Number)
-    expect(dx).toBeCloseTo(photo.coord[0] - window.innerWidth / 2, 0)
-    expect(dy).toBeCloseTo(photo.coord[1] - window.innerHeight / 2, 0)
+    const [lng, lat] = data.stops.find((s) => s.id === seg.stopId)!.center
+    const viewport = { width: window.innerWidth, height: window.innerHeight }
+    const open = storyStateAt(timeline, p).open
+    expect(lens.style.transform).toBe(revealStyle({ x: lng * 1000, y: lat * 1000 }, viewport, open).transform)
+    const [photoLng, photoLat] = photoById(seg.photoId).coord
+    expect(lens.style.transform).not.toBe(revealStyle({ x: photoLng * 1000, y: photoLat * 1000 }, viewport, open).transform)
     expect(Number(lens.style.transform.match(/scale\(([\d.]+)\)/)![1])).toBeLessThan(0.05)
 
     await scrollStory(view.container, midOf(seg))

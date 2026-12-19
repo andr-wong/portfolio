@@ -175,6 +175,16 @@ function wrapMap(map: MapboxMap, failures: Set<(reason: string) => void>, failur
 }
 
 /**
+ * The canvas is decoration: the page carries the same content as text. Hide only the
+ * canvas from assistive technology and the tab order; the attribution and logo controls
+ * stay visible, clickable and focusable, as Mapbox requires.
+ */
+export function hideCanvasFromAssistiveTech(canvas: HTMLElement): void {
+  canvas.setAttribute('aria-hidden', 'true')
+  canvas.setAttribute('tabindex', '-1')
+}
+
+/**
  * Page scroll drives the story, so the wheel never zooms the map. The globe
  * can still be dragged to turn it. The camera is set by the page.
  */
@@ -198,6 +208,7 @@ const INTERACTION: Readonly<Partial<MapOptions>> = {
 export const createMapboxPort: CreateMapPort = async (container, token) => {
   const [{ default: mapboxgl }] = await Promise.all([import('mapbox-gl'), import('mapbox-gl/dist/mapbox-gl.css')])
   const map = new mapboxgl.Map({ ...INTERACTION, container, accessToken: token, style: travelStyle() })
+  hideCanvasFromAssistiveTech(map.getCanvas())
   const failures = new Set<(reason: string) => void>()
   let failed: string | null = null
   let loaded = false

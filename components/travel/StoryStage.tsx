@@ -67,18 +67,19 @@ function useStoryFrames(album: Album, data: TravelData, port: MapPort | null, ti
   const latest = useRef<StoryState | null>(null)
   /** The stop the visitor is at or heading to; null in the intro. */
   const lastStopId = useRef<string | null>(null)
-  const photos = useMemo(() => new Map(data.photos.map((p) => [p.id, p])), [data])
+  const stops = useMemo(() => new Map(data.stops.map((s) => [s.id, s])), [data])
 
   const paint = useCallback(
     (state: StoryState) => {
       if (scrim.current) scrim.current.style.opacity = String(MAP_DIM * clamp01(state.open / DIM_RAMP))
-      const photo = state.photoId ? photos.get(state.photoId) : undefined
-      if (!port || !lens.current || !photo) return
-      const style = revealStyle(port.project(photo.coord), stageViewport(stage.current), state.open)
+      // The photo opens from its stop's dot, where the map draws it.
+      const stop = state.photoId && state.stopId ? stops.get(state.stopId) : undefined
+      if (!port || !lens.current || !stop) return
+      const style = revealStyle(port.project(stop.center), stageViewport(stage.current), state.open)
       lens.current.style.transform = style.transform
       lens.current.style.opacity = style.opacity
     },
-    [port, photos],
+    [port, stops],
   )
 
   const onProgress = useCallback(
@@ -131,7 +132,8 @@ function useReturnToDocument(status: MapStatus, lastStopId: RefObject<string | n
  * Wraps the server-rendered StoryDocument. While the map is pending or off the page is that
  * document, untouched. When on, a sticky stage holds the map and one photo, and scrolling the
  * track moves through the story; the document's stop sections stay in the page for assistive
- * technology, visually hidden by CSS.
+ * technology, visually hidden by CSS. The stage's duplicate photo and dimming are hidden from
+ * assistive technology; the map is not, so its attribution stays usable (the adapter hides the canvas).
  */
 export default function StoryStage({
   album,
@@ -175,9 +177,12 @@ export default function StoryStage({
       {children}
       {status !== 'off' && (
         <div ref={track} className="tv-story-track" style={{ '--tv-screens': timeline.screens } as CSSProperties}>
-          <div ref={stage} className="tv-story-stage" aria-hidden="true" data-corner={on && scene.corner ? '' : undefined}>
-            <div ref={mapRef} className="tv-story-map" inert />
-            <div ref={scrim} className="tv-story-scrim" />
+          <div ref={stage} className="tv-story-stage" data-corner={on && scene.corner ? '' : undefined}>
+            {/* Positioned here; the adapter gets the plain inner element, which its stylesheet restyles. */}
+            <div className="tv-story-map">
+              <div ref={mapRef} className="tv-map-inner" />
+            </div>
+            <div ref={scrim} className="tv-story-scrim" aria-hidden="true" />
             {on && photo && stop && <PhotoReveal photo={photo} stop={stop} lensRef={lens} />}
           </div>
         </div>

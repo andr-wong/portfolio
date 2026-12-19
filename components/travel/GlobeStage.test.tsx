@@ -36,7 +36,7 @@ describe('GlobeStage', () => {
     await waitFor(() => expect(view.container.querySelector('[data-map="off"]')).not.toBeNull())
     expect(view.container.querySelectorAll('a[data-album]')).toHaveLength(data.albums.length)
     expect(view.container.querySelector('[aria-live]')).toBeNull()
-    expect(view.container.querySelector('.tv-globe-map')?.childElementCount).toBe(0)
+    expect(view.container.querySelector('.tv-globe-map .tv-map-inner')?.childElementCount).toBe(0)
   })
 
   it('spins and shows every country once on', async () => {
@@ -49,12 +49,28 @@ describe('GlobeStage', () => {
     expect(views(fake)[0][1].countries).toEqual(allCountries(data))
   })
 
-  it('keeps the live map out of assistive tech and the tab order', async () => {
+  it('leaves the map container visible to assistive tech, so its attribution stays usable, and out of the tab order', async () => {
+    // The adapter hides only the canvas; the fake port has none, so check the containers themselves.
     const { view } = mount(ON)
     await waitFor(() => expect(view.container.querySelector('[data-map="on"]')).not.toBeNull())
     const map = view.container.querySelector('.tv-globe-map')!
-    expect(map.getAttribute('aria-hidden')).toBe('true')
-    expect(map.hasAttribute('tabindex')).toBe(false)
+    for (const el of [map, map.querySelector('.tv-map-inner')!]) {
+      expect(el.closest('[aria-hidden="true"], [inert]')).toBeNull()
+      expect(el.hasAttribute('tabindex')).toBe(false)
+    }
+  })
+
+  it('hands the map adapter a plain inner element, not the one it positions', async () => {
+    let given: HTMLElement | null = null
+    const fake = createFakePort()
+    const view = render(
+      <GlobeStage data={data} createPort={async (el) => ((given = el), fake)} readEnv={() => ON}>
+        <h1>Travel</h1>
+      </GlobeStage>,
+    )
+    await waitFor(() => expect(given).not.toBeNull())
+    expect(given!.parentElement).toBe(view.container.querySelector('.tv-globe-map'))
+    expect(given!.className).toBe('tv-map-inner')
   })
 
   it('focusing an album link highlights it; blurring clears it', async () => {

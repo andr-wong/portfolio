@@ -19,8 +19,8 @@ describe('storyMapView', () => {
   })
 
   it('has one dot per stop and marks the current stop active', () => {
-    const photo = timeline.segments.find((s) => s.kind === 'photo')!
-    const state = storyStateAt(timeline, (photo.start + photo.end) / 2)
+    const travel = timeline.segments.find((s) => s.kind === 'travel')!
+    const state = storyStateAt(timeline, (travel.start + travel.end) / 2)
     const view = storyMapView(asia, data, state)
     expect(view.dots.map((d) => d.id)).toEqual(asia.stopIds)
     for (const dot of view.dots) {
@@ -28,6 +28,21 @@ describe('storyMapView', () => {
     }
     expect(view.activeDotId).toBe(state.stopId)
     expect(view.activeDotId).not.toBeNull()
+  })
+
+  it('keeps the dot pulsing while a photo opens from it', () => {
+    const photo = timeline.segments.find((s) => s.kind === 'photo')!
+    const state = storyStateAt(timeline, photo.start + (photo.end - photo.start) * 0.1)
+    expect(state.open).toBeGreaterThan(0)
+    expect(state.open).toBeLessThan(1)
+    expect(storyMapView(asia, data, state).activeDotId).toBe(state.stopId)
+  })
+
+  it('stops the pulse while a photo fills the screen', () => {
+    const photo = timeline.segments.find((s) => s.kind === 'photo')!
+    const state = storyStateAt(timeline, (photo.start + photo.end) / 2)
+    expect(state.open).toBe(1)
+    expect(storyMapView(asia, data, state).activeDotId).toBeNull()
   })
 
   it('has no active dot and no progress at the start', () => {

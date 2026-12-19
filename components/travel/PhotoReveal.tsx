@@ -41,14 +41,14 @@ export function revealStyle(origin: Point, viewport: Viewport, open: number): { 
 
 /**
  * One story photo, grown out of its dot. Shown whole (uncropped) when fully open, with a
- * single caption line and the stop's "See all" button. Lives inside the aria-hidden stage,
- * so the button is kept out of the tab order; keyboard users reach the gallery from the
+ * single caption line and the stop's "See all" button. Hidden from assistive technology, as
+ * the document carries the same photo, so the button is kept out of the tab order; keyboard users reach the gallery from the
  * document's own button.
  */
 export default function PhotoReveal({ photo, stop, lensRef }: { photo: Photo; stop: Stop; lensRef: Ref<HTMLDivElement> }) {
   const caption = [photo.place, monthYear(photo.takenAt), photo.caption].filter(Boolean).join(' · ')
   return (
-    <div className="tv-reveal">
+    <div className="tv-reveal" aria-hidden="true">
       <div className="tv-reveal-lens" ref={lensRef}>
         <div className="tv-reveal-frame">
           <PhotoFigure key={photo.id} photo={photo} priority sizes="100vw" />

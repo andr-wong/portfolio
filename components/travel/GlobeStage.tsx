@@ -74,7 +74,10 @@ export default function GlobeStage({
       onMouseOver={(e) => on && setHighlight(albumSlugAt(e.target))}
       onMouseOut={clearHighlight}
     >
-      <div ref={mapRef} className="tv-globe-map" aria-hidden="true" />
+      {/* Positioned here; the adapter gets the plain inner element, which its stylesheet restyles. It hides the canvas, not the attribution. */}
+      <div className="tv-globe-map">
+        <div ref={mapRef} className="tv-map-inner" />
+      </div>
       {on && <div className="tv-globe-scrim" aria-hidden="true" />}
       {children}
       {on && (
