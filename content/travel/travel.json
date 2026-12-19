@@ -1,0 +1,921 @@
+{
+  "home": {
+    "name": "Adelaide",
+    "coord": [
+      138.601,
+      -34.928
+    ]
+  },
+  "albums": [
+    {
+      "slug": "sample-asia-2026",
+      "title": "Sample · Asia 2026",
+      "start": "2026-03-02T01:10:00Z",
+      "end": "2026-04-16T10:00:00Z",
+      "days": 53,
+      "hasRoute": true,
+      "order": 1,
+      "countries": [
+        "JP",
+        "KR",
+        "TH",
+        "TW"
+      ],
+      "stopIds": [
+        "sample-asia-2026-1",
+        "sample-asia-2026-2",
+        "sample-asia-2026-3",
+        "sample-asia-2026-4",
+        "sample-asia-2026-5"
+      ]
+    },
+    {
+      "slug": "sample-europe-2024",
+      "title": "Sample · Europe 2024",
+      "start": "2024-06-05T10:00:00Z",
+      "end": "2024-06-15T08:45:00Z",
+      "days": null,
+      "hasRoute": true,
+      "order": 2,
+      "countries": [
+        "IT",
+        "PT"
+      ],
+      "stopIds": [
+        "sample-europe-2024-1",
+        "sample-europe-2024-2"
+      ]
+    },
+    {
+      "slug": "sample-adelaide",
+      "title": "Sample · Adelaide",
+      "start": "2025-01-10T07:00:00Z",
+      "end": "2025-01-18T02:00:00Z",
+      "days": null,
+      "hasRoute": false,
+      "order": 3,
+      "countries": [
+        "AU"
+      ],
+      "stopIds": [
+        "sample-adelaide-1",
+        "sample-adelaide-2",
+        "sample-adelaide-3"
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "id": "sample-asia-2026-1",
+      "albumSlug": "sample-asia-2026",
+      "name": "Tokyo",
+      "country": "JP",
+      "start": "2026-03-02T01:10:00Z",
+      "end": "2026-03-03T08:00:00Z",
+      "center": [
+        139.694,
+        35.689
+      ],
+      "pinned": false,
+      "photoIds": [
+        "sample-001",
+        "sample-002",
+        "sample-003",
+        "sample-004"
+      ]
+    },
+    {
+      "id": "sample-asia-2026-2",
+      "albumSlug": "sample-asia-2026",
+      "name": "Kyoto",
+      "country": "JP",
+      "start": "2026-03-09T03:00:00Z",
+      "end": "2026-03-10T01:45:00Z",
+      "center": [
+        135.769,
+        35.011
+      ],
+      "pinned": false,
+      "photoIds": [
+        "sample-005",
+        "sample-006",
+        "sample-007"
+      ]
+    },
+    {
+      "id": "sample-asia-2026-3",
+      "albumSlug": "sample-asia-2026",
+      "name": "Seoul",
+      "country": "KR",
+      "start": "2026-03-20T04:00:00Z",
+      "end": "2026-03-21T02:30:00Z",
+      "center": [
+        126.979,
+        37.566
+      ],
+      "pinned": false,
+      "photoIds": [
+        "sample-008",
+        "sample-009",
+        "sample-010"
+      ]
+    },
+    {
+      "id": "sample-asia-2026-4",
+      "albumSlug": "sample-asia-2026",
+      "name": "Taipei",
+      "country": "TW",
+      "start": "2026-04-01T03:15:00Z",
+      "end": "2026-04-02T05:05:00Z",
+      "center": [
+        121.567,
+        25.032
+      ],
+      "pinned": false,
+      "photoIds": [
+        "sample-011",
+        "sample-012",
+        "sample-013"
+      ]
+    },
+    {
+      "id": "sample-asia-2026-5",
+      "albumSlug": "sample-asia-2026",
+      "name": "Bangkok",
+      "country": "TH",
+      "start": "2026-04-15T02:00:00Z",
+      "end": "2026-04-16T10:00:00Z",
+      "center": [
+        100.504,
+        13.755
+      ],
+      "pinned": false,
+      "photoIds": [
+        "sample-014",
+        "sample-015",
+        "sample-016",
+        "sample-017"
+      ]
+    },
+    {
+      "id": "sample-europe-2024-1",
+      "albumSlug": "sample-europe-2024",
+      "name": "Lisbon",
+      "country": "PT",
+      "start": "2024-06-05T10:00:00Z",
+      "end": "2024-06-06T09:30:00Z",
+      "center": [
+        -9.138,
+        38.721
+      ],
+      "pinned": false,
+      "photoIds": [
+        "sample-018",
+        "sample-019",
+        "sample-020"
+      ]
+    },
+    {
+      "id": "sample-europe-2024-2",
+      "albumSlug": "sample-europe-2024",
+      "name": "Rome",
+      "country": "IT",
+      "start": "2024-06-14T11:00:00Z",
+      "end": "2024-06-15T08:45:00Z",
+      "center": [
+        12.498,
+        41.902
+      ],
+      "pinned": false,
+      "photoIds": [
+        "sample-021",
+        "sample-022",
+        "sample-023"
+      ]
+    },
+    {
+      "id": "sample-adelaide-1",
+      "albumSlug": "sample-adelaide",
+      "name": "Glenelg",
+      "country": "AU",
+      "start": "2025-01-10T07:00:00Z",
+      "end": "2025-01-10T09:30:00Z",
+      "center": [
+        138.517,
+        -34.98
+      ],
+      "pinned": false,
+      "photoIds": [
+        "sample-024",
+        "sample-025"
+      ]
+    },
+    {
+      "id": "sample-adelaide-2",
+      "albumSlug": "sample-adelaide",
+      "name": "Adelaide Hills",
+      "country": "AU",
+      "start": "2025-01-14T00:30:00Z",
+      "end": "2025-01-14T03:10:00Z",
+      "center": [
+        138.7,
+        -35
+      ],
+      "pinned": false,
+      "photoIds": [
+        "sample-026",
+        "sample-027"
+      ]
+    },
+    {
+      "id": "sample-adelaide-3",
+      "albumSlug": "sample-adelaide",
+      "name": "Adelaide",
+      "country": "AU",
+      "start": "2025-01-18T02:00:00Z",
+      "end": "2025-01-18T02:00:00Z",
+      "center": [
+        138.601,
+        -34.928
+      ],
+      "pinned": true,
+      "photoIds": [
+        "sample-zone"
+      ]
+    }
+  ],
+  "photos": [
+    {
+      "id": "sample-001",
+      "albumSlug": "sample-asia-2026",
+      "stopId": "sample-asia-2026-1",
+      "sources": [
+        {
+          "width": 1200,
+          "url": "/travel/sample/sample-001.svg"
+        }
+      ],
+      "width": 1200,
+      "height": 800,
+      "placeholder": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%3E%3Crect%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23c2410c%22%2F%3E%3C%2Fsvg%3E",
+      "takenAt": "2026-03-02T01:10:00Z",
+      "coord": [
+        139.692,
+        35.69
+      ],
+      "pinned": false,
+      "country": "JP",
+      "place": "Tokyo",
+      "hero": true,
+      "caption": "Sample caption: a crossing at dusk"
+    },
+    {
+      "id": "sample-002",
+      "albumSlug": "sample-asia-2026",
+      "stopId": "sample-asia-2026-1",
+      "sources": [
+        {
+          "width": 800,
+          "url": "/travel/sample/sample-002.svg"
+        }
+      ],
+      "width": 800,
+      "height": 1200,
+      "placeholder": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%3E%3Crect%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%230f766e%22%2F%3E%3C%2Fsvg%3E",
+      "takenAt": "2026-03-02T05:40:00Z",
+      "coord": [
+        139.693,
+        35.689
+      ],
+      "pinned": false,
+      "country": "JP",
+      "place": "Tokyo",
+      "hero": false,
+      "caption": null
+    },
+    {
+      "id": "sample-003",
+      "albumSlug": "sample-asia-2026",
+      "stopId": "sample-asia-2026-1",
+      "sources": [
+        {
+          "width": 1200,
+          "url": "/travel/sample/sample-003.svg"
+        }
+      ],
+      "width": 1200,
+      "height": 800,
+      "placeholder": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%3E%3Crect%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%231d4ed8%22%2F%3E%3C%2Fsvg%3E",
+      "takenAt": "2026-03-03T02:20:00Z",
+      "coord": [
+        139.694,
+        35.688
+      ],
+      "pinned": false,
+      "country": "JP",
+      "place": "Tokyo",
+      "hero": false,
+      "caption": null
+    },
+    {
+      "id": "sample-004",
+      "albumSlug": "sample-asia-2026",
+      "stopId": "sample-asia-2026-1",
+      "sources": [
+        {
+          "width": 800,
+          "url": "/travel/sample/sample-004.svg"
+        }
+      ],
+      "width": 800,
+      "height": 1200,
+      "placeholder": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%3E%3Crect%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%237c3aed%22%2F%3E%3C%2Fsvg%3E",
+      "takenAt": "2026-03-03T08:00:00Z",
+      "coord": [
+        139.696,
+        35.687
+      ],
+      "pinned": false,
+      "country": "JP",
+      "place": "Tokyo",
+      "hero": false,
+      "caption": null
+    },
+    {
+      "id": "sample-005",
+      "albumSlug": "sample-asia-2026",
+      "stopId": "sample-asia-2026-2",
+      "sources": [
+        {
+          "width": 1200,
+          "url": "/travel/sample/sample-005.svg"
+        }
+      ],
+      "width": 1200,
+      "height": 800,
+      "placeholder": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%3E%3Crect%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23be185d%22%2F%3E%3C%2Fsvg%3E",
+      "takenAt": "2026-03-09T03:00:00Z",
+      "coord": [
+        135.768,
+        35.012
+      ],
+      "pinned": false,
+      "country": "JP",
+      "place": "Kyoto",
+      "hero": true,
+      "caption": "Sample caption: lanterns after rain"
+    },
+    {
+      "id": "sample-006",
+      "albumSlug": "sample-asia-2026",
+      "stopId": "sample-asia-2026-2",
+      "sources": [
+        {
+          "width": 800,
+          "url": "/travel/sample/sample-006.svg"
+        }
+      ],
+      "width": 800,
+      "height": 1200,
+      "placeholder": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%3E%3Crect%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%234d7c0f%22%2F%3E%3C%2Fsvg%3E",
+      "takenAt": "2026-03-09T06:30:00Z",
+      "coord": [
+        135.769,
+        35.011
+      ],
+      "pinned": false,
+      "country": "JP",
+      "place": "Kyoto",
+      "hero": false,
+      "caption": null
+    },
+    {
+      "id": "sample-007",
+      "albumSlug": "sample-asia-2026",
+      "stopId": "sample-asia-2026-2",
+      "sources": [
+        {
+          "width": 1200,
+          "url": "/travel/sample/sample-007.svg"
+        }
+      ],
+      "width": 1200,
+      "height": 800,
+      "placeholder": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%3E%3Crect%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23a16207%22%2F%3E%3C%2Fsvg%3E",
+      "takenAt": "2026-03-10T01:45:00Z",
+      "coord": [
+        135.771,
+        35.01
+      ],
+      "pinned": false,
+      "country": "JP",
+      "place": "Kyoto",
+      "hero": false,
+      "caption": null
+    },
+    {
+      "id": "sample-008",
+      "albumSlug": "sample-asia-2026",
+      "stopId": "sample-asia-2026-3",
+      "sources": [
+        {
+          "width": 800,
+          "url": "/travel/sample/sample-008.svg"
+        }
+      ],
+      "width": 800,
+      "height": 1200,
+      "placeholder": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%3E%3Crect%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23c2410c%22%2F%3E%3C%2Fsvg%3E",
+      "takenAt": "2026-03-20T04:00:00Z",
+      "coord": [
+        126.978,
+        37.567
+      ],
+      "pinned": false,
+      "country": "KR",
+      "place": "Seoul",
+      "hero": true,
+      "caption": null
+    },
+    {
+      "id": "sample-009",
+      "albumSlug": "sample-asia-2026",
+      "stopId": "sample-asia-2026-3",
+      "sources": [
+        {
+          "width": 1200,
+          "url": "/travel/sample/sample-009.svg"
+        }
+      ],
+      "width": 1200,
+      "height": 800,
+      "placeholder": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%3E%3Crect%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%230f766e%22%2F%3E%3C%2Fsvg%3E",
+      "takenAt": "2026-03-20T09:10:00Z",
+      "coord": [
+        126.979,
+        37.566
+      ],
+      "pinned": false,
+      "country": "KR",
+      "place": "Seoul",
+      "hero": false,
+      "caption": null
+    },
+    {
+      "id": "sample-010",
+      "albumSlug": "sample-asia-2026",
+      "stopId": "sample-asia-2026-3",
+      "sources": [
+        {
+          "width": 1200,
+          "url": "/travel/sample/sample-010.svg"
+        }
+      ],
+      "width": 1200,
+      "height": 800,
+      "placeholder": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%3E%3Crect%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%231d4ed8%22%2F%3E%3C%2Fsvg%3E",
+      "takenAt": "2026-03-21T02:30:00Z",
+      "coord": [
+        126.981,
+        37.565
+      ],
+      "pinned": false,
+      "country": "KR",
+      "place": "Seoul",
+      "hero": false,
+      "caption": null
+    },
+    {
+      "id": "sample-011",
+      "albumSlug": "sample-asia-2026",
+      "stopId": "sample-asia-2026-4",
+      "sources": [
+        {
+          "width": 1200,
+          "url": "/travel/sample/sample-011.svg"
+        }
+      ],
+      "width": 1200,
+      "height": 800,
+      "placeholder": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%3E%3Crect%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%237c3aed%22%2F%3E%3C%2Fsvg%3E",
+      "takenAt": "2026-04-01T03:15:00Z",
+      "coord": [
+        121.565,
+        25.033
+      ],
+      "pinned": false,
+      "country": "TW",
+      "place": "Taipei",
+      "hero": false,
+      "caption": "Sample caption: a night market queue"
+    },
+    {
+      "id": "sample-012",
+      "albumSlug": "sample-asia-2026",
+      "stopId": "sample-asia-2026-4",
+      "sources": [
+        {
+          "width": 800,
+          "url": "/travel/sample/sample-012.svg"
+        }
+      ],
+      "width": 800,
+      "height": 1200,
+      "placeholder": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%3E%3Crect%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23be185d%22%2F%3E%3C%2Fsvg%3E",
+      "takenAt": "2026-04-01T07:50:00Z",
+      "coord": [
+        121.567,
+        25.032
+      ],
+      "pinned": false,
+      "country": "TW",
+      "place": "Taipei",
+      "hero": false,
+      "caption": null
+    },
+    {
+      "id": "sample-013",
+      "albumSlug": "sample-asia-2026",
+      "stopId": "sample-asia-2026-4",
+      "sources": [
+        {
+          "width": 1200,
+          "url": "/travel/sample/sample-013.svg"
+        }
+      ],
+      "width": 1200,
+      "height": 800,
+      "placeholder": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%3E%3Crect%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%234d7c0f%22%2F%3E%3C%2Fsvg%3E",
+      "takenAt": "2026-04-02T05:05:00Z",
+      "coord": [
+        121.568,
+        25.031
+      ],
+      "pinned": false,
+      "country": "TW",
+      "place": "Taipei",
+      "hero": false,
+      "caption": null
+    },
+    {
+      "id": "sample-014",
+      "albumSlug": "sample-asia-2026",
+      "stopId": "sample-asia-2026-5",
+      "sources": [
+        {
+          "width": 1200,
+          "url": "/travel/sample/sample-014.svg"
+        }
+      ],
+      "width": 1200,
+      "height": 800,
+      "placeholder": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%3E%3Crect%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23a16207%22%2F%3E%3C%2Fsvg%3E",
+      "takenAt": "2026-04-15T02:00:00Z",
+      "coord": [
+        100.502,
+        13.756
+      ],
+      "pinned": false,
+      "country": "TH",
+      "place": "Bangkok",
+      "hero": true,
+      "caption": null
+    },
+    {
+      "id": "sample-015",
+      "albumSlug": "sample-asia-2026",
+      "stopId": "sample-asia-2026-5",
+      "sources": [
+        {
+          "width": 800,
+          "url": "/travel/sample/sample-015.svg"
+        }
+      ],
+      "width": 800,
+      "height": 1200,
+      "placeholder": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%3E%3Crect%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23c2410c%22%2F%3E%3C%2Fsvg%3E",
+      "takenAt": "2026-04-15T06:20:00Z",
+      "coord": [
+        100.503,
+        13.755
+      ],
+      "pinned": false,
+      "country": "TH",
+      "place": "Bangkok",
+      "hero": false,
+      "caption": null
+    },
+    {
+      "id": "sample-016",
+      "albumSlug": "sample-asia-2026",
+      "stopId": "sample-asia-2026-5",
+      "sources": [
+        {
+          "width": 1200,
+          "url": "/travel/sample/sample-016.svg"
+        }
+      ],
+      "width": 1200,
+      "height": 800,
+      "placeholder": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%3E%3Crect%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%230f766e%22%2F%3E%3C%2Fsvg%3E",
+      "takenAt": "2026-04-16T03:40:00Z",
+      "coord": [
+        100.504,
+        13.755
+      ],
+      "pinned": false,
+      "country": "TH",
+      "place": "Bangkok",
+      "hero": false,
+      "caption": null
+    },
+    {
+      "id": "sample-017",
+      "albumSlug": "sample-asia-2026",
+      "stopId": "sample-asia-2026-5",
+      "sources": [
+        {
+          "width": 800,
+          "url": "/travel/sample/sample-017.svg"
+        }
+      ],
+      "width": 800,
+      "height": 1200,
+      "placeholder": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%3E%3Crect%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%231d4ed8%22%2F%3E%3C%2Fsvg%3E",
+      "takenAt": "2026-04-16T10:00:00Z",
+      "coord": [
+        100.506,
+        13.754
+      ],
+      "pinned": false,
+      "country": "TH",
+      "place": "Bangkok",
+      "hero": false,
+      "caption": null
+    },
+    {
+      "id": "sample-018",
+      "albumSlug": "sample-europe-2024",
+      "stopId": "sample-europe-2024-1",
+      "sources": [
+        {
+          "width": 1200,
+          "url": "/travel/sample/sample-018.svg"
+        }
+      ],
+      "width": 1200,
+      "height": 800,
+      "placeholder": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%3E%3Crect%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%237c3aed%22%2F%3E%3C%2Fsvg%3E",
+      "takenAt": "2024-06-05T10:00:00Z",
+      "coord": [
+        -9.139,
+        38.722
+      ],
+      "pinned": false,
+      "country": "PT",
+      "place": "Lisbon",
+      "hero": true,
+      "caption": "Sample caption: a tram on a hill"
+    },
+    {
+      "id": "sample-019",
+      "albumSlug": "sample-europe-2024",
+      "stopId": "sample-europe-2024-1",
+      "sources": [
+        {
+          "width": 800,
+          "url": "/travel/sample/sample-019.svg"
+        }
+      ],
+      "width": 800,
+      "height": 1200,
+      "placeholder": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%3E%3Crect%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23be185d%22%2F%3E%3C%2Fsvg%3E",
+      "takenAt": "2024-06-05T15:00:00Z",
+      "coord": [
+        -9.138,
+        38.721
+      ],
+      "pinned": false,
+      "country": "PT",
+      "place": "Lisbon",
+      "hero": false,
+      "caption": null
+    },
+    {
+      "id": "sample-020",
+      "albumSlug": "sample-europe-2024",
+      "stopId": "sample-europe-2024-1",
+      "sources": [
+        {
+          "width": 1200,
+          "url": "/travel/sample/sample-020.svg"
+        }
+      ],
+      "width": 1200,
+      "height": 800,
+      "placeholder": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%3E%3Crect%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%234d7c0f%22%2F%3E%3C%2Fsvg%3E",
+      "takenAt": "2024-06-06T09:30:00Z",
+      "coord": [
+        -9.137,
+        38.72
+      ],
+      "pinned": false,
+      "country": "PT",
+      "place": "Lisbon",
+      "hero": false,
+      "caption": null
+    },
+    {
+      "id": "sample-021",
+      "albumSlug": "sample-europe-2024",
+      "stopId": "sample-europe-2024-2",
+      "sources": [
+        {
+          "width": 800,
+          "url": "/travel/sample/sample-021.svg"
+        }
+      ],
+      "width": 800,
+      "height": 1200,
+      "placeholder": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%3E%3Crect%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23a16207%22%2F%3E%3C%2Fsvg%3E",
+      "takenAt": "2024-06-14T11:00:00Z",
+      "coord": [
+        12.496,
+        41.903
+      ],
+      "pinned": false,
+      "country": "IT",
+      "place": "Rome",
+      "hero": true,
+      "caption": null
+    },
+    {
+      "id": "sample-022",
+      "albumSlug": "sample-europe-2024",
+      "stopId": "sample-europe-2024-2",
+      "sources": [
+        {
+          "width": 1200,
+          "url": "/travel/sample/sample-022.svg"
+        }
+      ],
+      "width": 1200,
+      "height": 800,
+      "placeholder": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%3E%3Crect%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23c2410c%22%2F%3E%3C%2Fsvg%3E",
+      "takenAt": "2024-06-14T16:20:00Z",
+      "coord": [
+        12.498,
+        41.902
+      ],
+      "pinned": false,
+      "country": "IT",
+      "place": "Rome",
+      "hero": false,
+      "caption": null
+    },
+    {
+      "id": "sample-023",
+      "albumSlug": "sample-europe-2024",
+      "stopId": "sample-europe-2024-2",
+      "sources": [
+        {
+          "width": 1200,
+          "url": "/travel/sample/sample-023.svg"
+        }
+      ],
+      "width": 1200,
+      "height": 800,
+      "placeholder": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%3E%3Crect%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%230f766e%22%2F%3E%3C%2Fsvg%3E",
+      "takenAt": "2024-06-15T08:45:00Z",
+      "coord": [
+        12.499,
+        41.901
+      ],
+      "pinned": false,
+      "country": "IT",
+      "place": "Rome",
+      "hero": false,
+      "caption": null
+    },
+    {
+      "id": "sample-024",
+      "albumSlug": "sample-adelaide",
+      "stopId": "sample-adelaide-1",
+      "sources": [
+        {
+          "width": 1200,
+          "url": "/travel/sample/sample-024.svg"
+        }
+      ],
+      "width": 1200,
+      "height": 800,
+      "placeholder": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%3E%3Crect%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%231d4ed8%22%2F%3E%3C%2Fsvg%3E",
+      "takenAt": "2025-01-10T07:00:00Z",
+      "coord": [
+        138.516,
+        -34.98
+      ],
+      "pinned": false,
+      "country": "AU",
+      "place": "Glenelg",
+      "hero": true,
+      "caption": "Sample caption: the jetty at golden hour"
+    },
+    {
+      "id": "sample-025",
+      "albumSlug": "sample-adelaide",
+      "stopId": "sample-adelaide-1",
+      "sources": [
+        {
+          "width": 800,
+          "url": "/travel/sample/sample-025.svg"
+        }
+      ],
+      "width": 800,
+      "height": 1200,
+      "placeholder": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%3E%3Crect%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%237c3aed%22%2F%3E%3C%2Fsvg%3E",
+      "takenAt": "2025-01-10T09:30:00Z",
+      "coord": [
+        138.517,
+        -34.981
+      ],
+      "pinned": false,
+      "country": "AU",
+      "place": "Glenelg",
+      "hero": false,
+      "caption": null
+    },
+    {
+      "id": "sample-026",
+      "albumSlug": "sample-adelaide",
+      "stopId": "sample-adelaide-2",
+      "sources": [
+        {
+          "width": 1200,
+          "url": "/travel/sample/sample-026.svg"
+        }
+      ],
+      "width": 1200,
+      "height": 800,
+      "placeholder": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%3E%3Crect%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23be185d%22%2F%3E%3C%2Fsvg%3E",
+      "takenAt": "2025-01-14T00:30:00Z",
+      "coord": [
+        138.7,
+        -35
+      ],
+      "pinned": false,
+      "country": "AU",
+      "place": "Adelaide Hills",
+      "hero": false,
+      "caption": null
+    },
+    {
+      "id": "sample-027",
+      "albumSlug": "sample-adelaide",
+      "stopId": "sample-adelaide-2",
+      "sources": [
+        {
+          "width": 800,
+          "url": "/travel/sample/sample-027.svg"
+        }
+      ],
+      "width": 800,
+      "height": 1200,
+      "placeholder": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%3E%3Crect%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%234d7c0f%22%2F%3E%3C%2Fsvg%3E",
+      "takenAt": "2025-01-14T03:10:00Z",
+      "coord": [
+        138.701,
+        -35.001
+      ],
+      "pinned": false,
+      "country": "AU",
+      "place": "Adelaide Hills",
+      "hero": true,
+      "caption": null
+    },
+    {
+      "id": "sample-zone",
+      "albumSlug": "sample-adelaide",
+      "stopId": "sample-adelaide-3",
+      "sources": [
+        {
+          "width": 1200,
+          "url": "/travel/sample/sample-zone.svg"
+        }
+      ],
+      "width": 1200,
+      "height": 800,
+      "placeholder": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%3E%3Crect%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23a16207%22%2F%3E%3C%2Fsvg%3E",
+      "takenAt": "2025-01-18T02:00:00Z",
+      "coord": [
+        138.601,
+        -34.928
+      ],
+      "pinned": true,
+      "country": "AU",
+      "place": "Adelaide",
+      "hero": true,
+      "caption": "Sample caption: pinned to the city centre"
+    }
+  ]
+}
