@@ -34,6 +34,15 @@ describe('short profile grid', () => {
   })
 })
 
+describe('device pictures', () => {
+  it('puts a phone-shaped screenshot in the phone frame, not a crop of the desktop one', () => {
+    document.body.innerHTML = renderToStaticMarkup(<Profile />)
+    const img = document.querySelector('.p-hero .phone img')!
+    expect(decodeURIComponent(img.getAttribute('src')!)).toContain('/work/headcount-phone.png')
+    expect(Number(img.getAttribute('height'))).toBeGreaterThan(Number(img.getAttribute('width')) * 2)
+  })
+})
+
 describe('trip route', () => {
   beforeEach(() => { document.body.innerHTML = renderToStaticMarkup(<Profile />) })
 

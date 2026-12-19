@@ -16,7 +16,7 @@ export default function Profile() {
           <div className="card p-hero rv">
             <div className="glow" aria-hidden="true"></div>
             <div className="dev tablet" aria-hidden="true"><Image src="/work/reimbursement.png" alt="" width={1280} height={800} sizes={SHOT_SIZES} /></div>
-            <div className="dev phone" aria-hidden="true"><Image src="/work/headcount.png" alt="" width={1280} height={800} sizes={SHOT_SIZES} /></div>
+            <div className="dev phone" aria-hidden="true"><Image src="/work/headcount-phone.png" alt="" width={780} height={1688} sizes="220px" /></div>
             <h3>I turn jobs people do <span className="acc">by hand</span> into software.</h3>
           </div>
 

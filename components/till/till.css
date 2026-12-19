@@ -510,8 +510,8 @@ body:has(.v7) { margin: 0; }
   box-shadow: 0 60px 80px rgba(0,0,0,.6), 0 0 0 1px #3a3530, 0 0 80px rgba(var(--acc-rgb, 255,106,61), .22); animation: v7-float 7s ease-in-out infinite; }
 .v7 .p-hero .dev img { display: block; width: 100%; height: auto; border-radius: 10px; }
 .v7 .p-hero .tablet { right: -30px; top: 40px; width: 560px; }
-.v7 .p-hero .phone { right: 30px; top: 250px; width: 200px; padding: 7px; border-radius: 20px; animation-delay: -2s; }
-.v7 .p-hero .phone img { height: 330px; border-radius: 14px; object-fit: cover; object-position: top left; }
+.v7 .p-hero .phone { right: 30px; top: 170px; width: 190px; padding: 7px; border-radius: 26px; animation-delay: -2s; }
+.v7 .p-hero .phone img { border-radius: 20px; }
 @keyframes v7-float { 50% { translate: 0 -12px; } }
 
 .v7 .badges { position: absolute; right: -10px; bottom: -14px; width: 330px; height: 190px; cursor: pointer; }
