@@ -90,6 +90,50 @@ describe('GlobeStage', () => {
     expect(region.querySelector('a')).toBeNull()
   })
 
+  it('keeps one live region in the DOM before and after a country is clicked', async () => {
+    const { fake, view } = mount(ON)
+    await waitFor(() => expect(view.container.querySelector('[data-map="on"]')).not.toBeNull())
+    const before = view.container.querySelector('[aria-live="polite"]')!
+    act(() => fake.clickCountry('JP'))
+    const after = view.container.querySelector('[aria-live="polite"]')!
+    expect(after).toBe(before)
+    expect(after.querySelector('a')).not.toBeNull()
+  })
+
+  it('after Close, focus moves to the first album link, not body', async () => {
+    const { fake, view, link } = mount(ON)
+    await waitFor(() => expect(view.container.querySelector('[data-map="on"]')).not.toBeNull())
+    act(() => fake.clickCountry('JP'))
+    const close = screen.getByRole('button', { name: /close/i })
+    close.focus()
+    fireEvent.click(close)
+    expect(document.activeElement).toBe(link(data.albums[0].slug))
+    expect(document.activeElement).not.toBe(document.body)
+  })
+
+  it('Escape inside the panel dismisses it and restores focus', async () => {
+    const { fake, view, link } = mount(ON)
+    await waitFor(() => expect(view.container.querySelector('[data-map="on"]')).not.toBeNull())
+    act(() => fake.clickCountry('JP'))
+    const panelLink = view.container.querySelector<HTMLElement>('[aria-live] a')!
+    panelLink.focus()
+    fireEvent.keyDown(panelLink, { key: 'Escape' })
+    expect(view.container.querySelector('[aria-live] a')).toBeNull()
+    expect(document.activeElement).toBe(link(data.albums[0].slug))
+  })
+
+  it('moving between children of one album link does not clear the highlight', async () => {
+    const { fake, view, link } = mount(ON)
+    await waitFor(() => expect(view.container.querySelector('[data-map="on"]')).not.toBeNull())
+    const slug = 'sample-europe-2024'
+    const a = link(slug)
+    fireEvent.mouseOver(a)
+    await waitFor(() => expect(fake.calls).toContainEqual(['setView', globeView(data, slug)]))
+    const count = fake.calls.length
+    fireEvent.mouseOut(a.querySelector('.tv-play')!, { relatedTarget: a.querySelector('.tv-album-title') })
+    expect(fake.calls.length).toBe(count)
+  })
+
   it('a country with no albums offers nothing', async () => {
     const { fake, view } = mount(ON)
     await waitFor(() => expect(view.container.querySelector('[data-map="on"]')).not.toBeNull())

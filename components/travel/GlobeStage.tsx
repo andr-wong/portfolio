@@ -10,6 +10,9 @@ import type { CreateMapPort } from './map/MapPort'
 import type { MapSupportEnv } from './map/support'
 import { useMapPort } from './map/useMapPort'
 
+const albumElementAt = (target: EventTarget | null): HTMLElement | null =>
+  target instanceof Element ? target.closest<HTMLElement>('[data-album]') : null
+
 const albumSlugAt = (target: EventTarget | null): string | null =>
   target instanceof Element ? (target.closest<HTMLElement>('[data-album]')?.dataset.album ?? null) : null
 
@@ -50,24 +53,38 @@ export default function GlobeStage({
 
   const on = status === 'on'
   const albums = country ? albumsForCountry(data, country) : []
-  const highlightFrom = (slug: string | null) => () => on && setHighlight(slug)
+  const wrapperRef = useRef<HTMLDivElement>(null)
+  // Leaving one child of an album link for another child of the same link is not leaving it.
+  const clearHighlight = (e: { target: EventTarget | null; relatedTarget: EventTarget | null }) => {
+    const from = albumElementAt(e.target)
+    if (on && !(from && from === albumElementAt(e.relatedTarget))) setHighlight(null)
+  }
+  const dismissCountry = () => {
+    setCountry(null)
+    wrapperRef.current?.querySelector<HTMLElement>('a[data-album]')?.focus()
+  }
 
   return (
     <div
+      ref={wrapperRef}
       className="tv-globe"
       data-map={status}
       onFocus={(e) => on && setHighlight(albumSlugAt(e.target))}
-      onBlur={highlightFrom(null)}
+      onBlur={clearHighlight}
       onMouseOver={(e) => on && setHighlight(albumSlugAt(e.target))}
-      onMouseOut={highlightFrom(null)}
+      onMouseOut={clearHighlight}
     >
       <div ref={mapRef} className="tv-globe-map" aria-hidden="true" />
       {on && <div className="tv-globe-scrim" aria-hidden="true" />}
       {children}
       {on && (
-        <div className="tv-country" aria-live="polite">
+        <div
+          className="tv-country"
+          aria-live="polite"
+          onKeyDown={(e) => e.key === 'Escape' && country && dismissCountry()}
+        >
           {albums.length > 0 && country && (
-            <>
+            <div className="tv-country-box">
               <p className="tv-meta">Albums with {countryName(country)}</p>
               <ul>
                 {albums.map((album) => (
@@ -76,10 +93,10 @@ export default function GlobeStage({
                   </li>
                 ))}
               </ul>
-              <button type="button" onClick={() => setCountry(null)}>
+              <button type="button" onClick={dismissCountry}>
                 Close
               </button>
-            </>
+            </div>
           )}
         </div>
       )}
