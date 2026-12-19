@@ -1,0 +1,188 @@
+// @vitest-environment jsdom
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { act, cleanup, fireEvent, render, waitFor, within } from '@testing-library/react'
+import { photoAlt } from '@/lib/travel/atlas'
+import { getAlbum, getTravelData } from '@/lib/travel/load'
+import { buildTimeline, OPEN_RAMP, storyStateAt, type Segment } from '@/lib/travel/timeline'
+import { createFakePort, type FakePort } from './map/fakePort'
+import type { MapSupportEnv } from './map/support'
+import StoryDocument from './StoryDocument'
+import StoryStage from './StoryStage'
+import { storyMapView } from './storyView'
+
+const data = getTravelData()
+const asia = getAlbum('sample-asia-2026')!
+const timeline = buildTimeline(asia, data)
+const ON: MapSupportEnv = { token: 'pk.x', reducedMotion: false, webgl: true }
+const OFF: MapSupportEnv = { ...ON, reducedMotion: true }
+const TRACK_HEIGHT = 10_000
+
+type PhotoSegment = Extract<Segment, { kind: 'photo' }>
+const photoSegments = timeline.segments.filter((s): s is PhotoSegment => s.kind === 'photo')
+const travelSegment = timeline.segments.find((s) => s.kind === 'travel')!
+
+let scrollIntoView: ReturnType<typeof vi.fn>
+let scrollTo: ReturnType<typeof vi.fn>
+
+beforeEach(() => {
+  scrollIntoView = vi.fn()
+  scrollTo = vi.fn()
+  Element.prototype.scrollIntoView = scrollIntoView as unknown as Element['scrollIntoView']
+  window.scrollTo = scrollTo as unknown as typeof window.scrollTo
+})
+afterEach(cleanup)
+
+function mount(env: MapSupportEnv, fake: FakePort = createFakePort()) {
+  const view = render(
+    <StoryStage album={asia} data={data} createPort={async () => fake} readEnv={() => env}>
+      <StoryDocument album={asia} data={data} />
+    </StoryStage>,
+  )
+  const wrapper = () => view.container.firstElementChild as HTMLElement
+  const stage = () => view.container.querySelector<HTMLElement>('.tv-story-stage')!
+  return { fake, view, wrapper, stage }
+}
+
+async function mountOn(fake: FakePort = createFakePort()) {
+  const mounted = mount(ON, fake)
+  await waitFor(() => expect(mounted.wrapper().getAttribute('data-map')).toBe('on'))
+  return mounted
+}
+
+const cameras = (fake: FakePort) => fake.calls.filter((c) => (c as unknown[])[0] === 'setCamera').map((c) => (c as unknown[])[1])
+const views = (fake: FakePort) => fake.calls.filter((c) => (c as unknown[])[0] === 'setView').map((c) => (c as unknown[])[1])
+
+/** Places the track so the story reads `progress`, scrolls, and returns the progress the page will compute. */
+async function scrollStory(container: HTMLElement, progress: number): Promise<number> {
+  const track = container.querySelector<HTMLElement>('.tv-story-track')!
+  const travel = TRACK_HEIGHT - window.innerHeight
+  const top = -progress * travel
+  track.getBoundingClientRect = () => ({ top, height: TRACK_HEIGHT }) as DOMRect
+  await act(async () => {
+    window.dispatchEvent(new Event('scroll'))
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(null)))
+  })
+  return -top / travel
+}
+
+const midOf = (s: Segment) => (s.start + s.end) / 2
+const photoById = (id: string) => data.photos.find((p) => p.id === id)!
+
+describe('StoryStage', () => {
+  it('leaves the plain document alone when the map is off', async () => {
+    const fake = createFakePort()
+    const { view, wrapper } = mount(OFF, fake)
+    await waitFor(() => expect(view.container.querySelector('.tv-story-track')).toBeNull())
+    expect(wrapper().hasAttribute('data-map')).toBe(false)
+    expect(view.container.querySelectorAll('section.tv-stop')).toHaveLength(asia.stopIds.length)
+    expect(view.container.querySelector('[aria-hidden="true"] img')).toBeNull()
+    expect(fake.calls).toEqual([])
+  })
+
+  it('shows the plain document while the map is pending', () => {
+    const { view, wrapper } = mount(ON, createFakePort())
+    expect(wrapper().hasAttribute('data-map')).toBe(false)
+    expect(view.container.querySelector('.tv-reveal')).toBeNull()
+  })
+
+  it('sets data-map="on" and sends a camera and a view once on', async () => {
+    const { fake } = await mountOn()
+    const start = storyStateAt(timeline, 0)
+    await waitFor(() => expect(cameras(fake)).toContainEqual(start.camera))
+    expect(views(fake)).toContainEqual(storyMapView(asia, data, start))
+  })
+
+  it('sends a new camera when progress changes', async () => {
+    const { fake, view } = await mountOn()
+    const p = await scrollStory(view.container, midOf(travelSegment))
+    const state = storyStateAt(timeline, p)
+    expect(cameras(fake).at(-1)).toEqual(state.camera)
+    expect(views(fake).at(-1)).toEqual(storyMapView(asia, data, state))
+    expect(state.camera).not.toEqual(timeline.globe)
+  })
+
+  it('shows the photo for the current state with its alt text', async () => {
+    const { view, stage } = await mountOn()
+    const seg = photoSegments[1]
+    const p = await scrollStory(view.container, midOf(seg))
+    const state = storyStateAt(timeline, p)
+    expect(state.photoId).toBe(seg.photoId)
+    const img = within(stage()).getByAltText(photoAlt(photoById(seg.photoId)))
+    expect(img.getAttribute('sizes')).toBe('100vw')
+    expect(stage().hasAttribute('data-corner')).toBe(state.mapMode === 'corner')
+  })
+
+  it('offers that stop’s gallery from the open photo, outside the tab order', async () => {
+    const { view, stage } = await mountOn()
+    const seg = photoSegments[0]
+    await scrollStory(view.container, midOf(seg))
+    const button = stage().querySelector<HTMLButtonElement>(`.tv-reveal [data-gallery="${seg.stopId}"]`)!
+    expect(button.type).toBe('button')
+    expect(button.tabIndex).toBe(-1)
+    expect(stage().getAttribute('aria-hidden')).toBe('true')
+  })
+
+  it('grows the photo from its dot and fills the screen when open', async () => {
+    const { view } = await mountOn()
+    const seg = photoSegments[0]
+    await scrollStory(view.container, seg.start + (seg.end - seg.start) * OPEN_RAMP * 0.01)
+    const lens = view.container.querySelector<HTMLElement>('.tv-reveal-lens')!
+    const photo = photoById(seg.photoId)
+    // The fake port projects a coordinate to (lng, lat) pixels, left of and above the centre here.
+    const [dx, dy] = lens.style.transform.match(/-?[\d.]+(?=px)/g)!.map(Number)
+    expect(dx).toBeCloseTo(photo.coord[0] - window.innerWidth / 2, 0)
+    expect(dy).toBeCloseTo(photo.coord[1] - window.innerHeight / 2, 0)
+    expect(Number(lens.style.transform.match(/scale\(([\d.]+)\)/)![1])).toBeLessThan(0.05)
+
+    await scrollStory(view.container, midOf(seg))
+    expect(lens.style.transform).toBe('translate(0px, 0px) scale(1)')
+  })
+
+  it('takes the photo away between stops', async () => {
+    const { view } = await mountOn()
+    await scrollStory(view.container, midOf(photoSegments[0]))
+    expect(view.container.querySelector('.tv-reveal')).not.toBeNull()
+    await scrollStory(view.container, midOf(travelSegment))
+    expect(view.container.querySelector('.tv-reveal')).toBeNull()
+  })
+
+  it('keeps every stop section in the document while the map is on', async () => {
+    const { view } = await mountOn()
+    const sections = [...view.container.querySelectorAll('section.tv-stop')]
+    expect(sections.map((s) => s.id)).toEqual(asia.stopIds.map((id) => `stop-${id}`))
+    for (const section of sections) {
+      expect(section.closest('[aria-hidden="true"]')).toBeNull()
+      expect(section.closest('[hidden]')).toBeNull()
+    }
+  })
+
+  it('scrolls the story to a stop when its See all button takes keyboard focus', async () => {
+    const { view } = await mountOn()
+    const seg = photoSegments.find((s) => s.first && s.stopId === asia.stopIds[2])!
+    await scrollStory(view.container, 0)
+    const button = view.container.querySelector<HTMLElement>(`#stop-${seg.stopId} [data-gallery]`)!
+    fireEvent.focus(button)
+    expect(scrollTo).toHaveBeenCalledTimes(1)
+    const { top } = scrollTo.mock.calls[0][0] as { top: number }
+    const progress = top / (TRACK_HEIGHT - window.innerHeight)
+    const state = storyStateAt(timeline, progress)
+    expect(state).toMatchObject({ stopId: seg.stopId, photoId: seg.photoId, open: 1 })
+  })
+
+  it('returns to the plain document when the port reports a failure', async () => {
+    const { fake, view, wrapper } = await mountOn()
+    const seg = photoSegments.find((s) => s.stopId === asia.stopIds[1])!
+    await scrollStory(view.container, midOf(seg))
+    act(() => fake.fail('context lost'))
+    await waitFor(() => expect(wrapper().hasAttribute('data-map')).toBe(false))
+    expect(view.container.querySelector('.tv-story-track')).toBeNull()
+    const images = view.container.querySelectorAll('section.tv-stop img')
+    expect(images.length).toBeGreaterThan(0)
+    for (const img of images) {
+      expect(img.closest('[aria-hidden="true"]')).toBeNull()
+      expect(img.closest('[hidden]')).toBeNull()
+    }
+    expect(scrollIntoView).toHaveBeenCalled()
+    expect(scrollIntoView.mock.contexts.at(-1)).toBe(view.container.querySelector(`#stop-${seg.stopId}`))
+  })
+})

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Gallery from '@/components/travel/Gallery'
 import StoryDocument from '@/components/travel/StoryDocument'
+import StoryStage from '@/components/travel/StoryStage'
 import { getAlbum, getAlbumSlugs, getTravelData } from '@/lib/travel/load'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://andrwong.com'
@@ -30,7 +31,9 @@ export default async function AlbumPage({ params }: Props) {
   const next = data.albums.find((a) => a.order > album.order) ?? data.albums[0]
   return (
     <main className="tv-main">
-      <StoryDocument album={album} data={data} />
+      <StoryStage album={album} data={data}>
+        <StoryDocument album={album} data={data} />
+      </StoryStage>
       <Gallery album={album} data={data} />
       <nav className="tv-next" aria-label="More travel">
         {next.slug !== album.slug && <Link href={`/travel/${next.slug}`}>Next: {next.title} →</Link>}

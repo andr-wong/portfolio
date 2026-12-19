@@ -1,0 +1,45 @@
+import { describe, expect, it } from 'vitest'
+import { albumRoute } from '@/lib/travel/atlas'
+import { getAlbum, getTravelData } from '@/lib/travel/load'
+import { buildTimeline, storyStateAt } from '@/lib/travel/timeline'
+import { storyMapView } from './storyView'
+
+const data = getTravelData()
+const asia = getAlbum('sample-asia-2026')!
+const timeline = buildTimeline(asia, data)
+
+describe('storyMapView', () => {
+  it('lights only the album’s countries and draws its route at the state’s progress', () => {
+    const state = storyStateAt(timeline, 0.3)
+    const view = storyMapView(asia, data, state)
+    expect(view.countries).toEqual(asia.countries)
+    expect(view.routes).toEqual([albumRoute(asia, data)])
+    expect(view.routeProgress).toBe(state.routeProgress)
+    expect(state.routeProgress).toBeGreaterThan(0)
+  })
+
+  it('has one dot per stop and marks the current stop active', () => {
+    const photo = timeline.segments.find((s) => s.kind === 'photo')!
+    const state = storyStateAt(timeline, (photo.start + photo.end) / 2)
+    const view = storyMapView(asia, data, state)
+    expect(view.dots.map((d) => d.id)).toEqual(asia.stopIds)
+    for (const dot of view.dots) {
+      expect(dot.coord).toEqual(data.stops.find((s) => s.id === dot.id)!.center)
+    }
+    expect(view.activeDotId).toBe(state.stopId)
+    expect(view.activeDotId).not.toBeNull()
+  })
+
+  it('has no active dot and no progress at the start', () => {
+    const view = storyMapView(asia, data, storyStateAt(timeline, 0))
+    expect(view.activeDotId).toBeNull()
+    expect(view.routeProgress).toBe(0)
+  })
+
+  it('draws no route for an album without one', () => {
+    const home = data.albums.find((a) => !a.hasRoute)!
+    const view = storyMapView(home, data, storyStateAt(buildTimeline(home, data), 0.5))
+    expect(view.routes).toEqual([])
+    expect(view.dots).toHaveLength(home.stopIds.length)
+  })
+})
