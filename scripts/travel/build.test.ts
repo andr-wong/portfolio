@@ -9,6 +9,8 @@ import type { BuildInput, RawPhoto } from './types'
 const build = (input: BuildInput = SAMPLE) => buildTravelData(input)
 const album = (slug: string) => build().data.albums.find((a) => a.slug === slug)!
 const CITY_CENTRE: LngLat = [138.601, -34.928]
+/** The raw place of the sample photo inside the zone; it must never be published. */
+const PRIVATE_PLACE = 'Sample Private Lane'
 
 const raw = (id: string, over: Partial<RawPhoto> = {}): RawPhoto => ({
   id,
@@ -63,6 +65,24 @@ describe('buildTravelData with the sample', () => {
     const stop = data.stops.find((s) => s.id === photo.stopId)!
     expect(photo).toMatchObject({ pinned: true, coord: CITY_CENTRE })
     expect(stop).toMatchObject({ pinned: true, center: CITY_CENTRE })
+  })
+
+  it('publishes the city name, never the raw place, for a pinned photo', () => {
+    const { data } = build()
+    const photo = data.photos.find((p) => p.id === 'sample-zone-street')!
+    const stop = data.stops.find((s) => s.id === photo.stopId)!
+    expect(photo).toMatchObject({ pinned: true, place: 'Adelaide' })
+    expect(stop.name).toBe('Adelaide')
+    expect(JSON.stringify(data)).not.toContain(PRIVATE_PLACE)
+  })
+
+  it('never publishes the raw place of a pinned photo, even when it names the stop', () => {
+    const zone = { center: [10, 50] as LngLat, radiusM: 300 }
+    const photos = [0, 1, 2].map((i) => raw(`z-${i}`, { coord: [10.0004, 50], place: PRIVATE_PLACE, takenAt: `2026-03-02T0${i}:00:00Z` }))
+    const { data } = build(inputWith(photos, { zones: [zone] }))
+    expect(data.photos.map((p) => p.place)).toEqual(['Adelaide', 'Adelaide', 'Adelaide'])
+    expect(data.stops.map((s) => s.name)).toEqual(['Adelaide'])
+    expect(JSON.stringify(data)).not.toContain(PRIVATE_PLACE)
   })
 
   it('publishes no coordinate inside any zone, all rounded', () => {

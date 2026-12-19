@@ -50,7 +50,7 @@
       "slug": "sample-adelaide",
       "title": "Sample · Adelaide",
       "start": "2025-01-10T07:00:00Z",
-      "end": "2025-01-18T02:00:00Z",
+      "end": "2025-01-18T05:00:00Z",
       "days": null,
       "hasRoute": false,
       "order": 3,
@@ -233,14 +233,15 @@
       "name": "Adelaide",
       "country": "AU",
       "start": "2025-01-18T02:00:00Z",
-      "end": "2025-01-18T02:00:00Z",
+      "end": "2025-01-18T05:00:00Z",
       "center": [
         138.601,
         -34.928
       ],
       "pinned": true,
       "photoIds": [
-        "sample-zone"
+        "sample-zone",
+        "sample-zone-street"
       ]
     }
   ],
@@ -916,6 +917,30 @@
       "place": "Adelaide",
       "hero": true,
       "caption": "Sample caption: pinned to the city centre"
+    },
+    {
+      "id": "sample-zone-street",
+      "albumSlug": "sample-adelaide",
+      "stopId": "sample-adelaide-3",
+      "sources": [
+        {
+          "width": 800,
+          "url": "/travel/sample/sample-zone-street.svg"
+        }
+      ],
+      "width": 800,
+      "height": 1200,
+      "placeholder": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228%22%20height%3D%228%22%3E%3Crect%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%230f766e%22%2F%3E%3C%2Fsvg%3E",
+      "takenAt": "2025-01-18T05:00:00Z",
+      "coord": [
+        138.601,
+        -34.928
+      ],
+      "pinned": true,
+      "country": "AU",
+      "place": "Adelaide",
+      "hero": false,
+      "caption": null
     }
   ]
 }

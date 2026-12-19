@@ -79,19 +79,21 @@ function toPhoto(c: Candidate, placed: Placed, stopId: string, input: BuildInput
     coord: placed.coord,
     pinned: placed.pinned,
     country: c.where.country,
-    place: c.where.place,
+    place: placed.place,
     hero: input.heroIds.has(raw.id),
     caption: raw.caption,
   }
 }
 
+/** Where a photo is published. A pinned photo takes the city's name as well as its centre: its own place name could name the private spot. */
+function toPlaced(c: Candidate, input: BuildInput, cityCentre: LngLat): Placed {
+  const { coord, pinned } = publishCoord(c.where.coord, input.zones, cityCentre)
+  const place = pinned ? input.home.name : c.where.place
+  return { id: c.raw.id, takenAt: c.raw.takenAt, coord, pinned, country: c.where.country, place }
+}
+
 function buildAlbum(settings: AlbumSettings, members: readonly Candidate[], input: BuildInput, cityCentre: LngLat): AlbumBuild {
-  const placed = new Map<string, Placed>(
-    members.map((c) => {
-      const { coord, pinned } = publishCoord(c.where.coord, input.zones, cityCentre)
-      return [c.raw.id, { id: c.raw.id, takenAt: c.raw.takenAt, coord, pinned, country: c.where.country, place: c.where.place }]
-    }),
-  )
+  const placed = new Map<string, Placed>(members.map((c) => [c.raw.id, toPlaced(c, input, cityCentre)]))
   const byId = new Map(members.map((c) => [c.raw.id, c]))
   const stops = groupIntoStops([...placed.values()]).map((d, i) => toStop(d, settings.slug, i + 1, input, cityCentre))
   const photos = stops.flatMap((stop) =>

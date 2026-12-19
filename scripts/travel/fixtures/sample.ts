@@ -65,6 +65,8 @@ const SPECS: readonly Spec[] = [
   { id: 'sample-027', album: ADELAIDE, at: '2025-01-14T03:10:00Z', coord: nudge(HILLS, 1), country: 'AU', place: 'Adelaide Hills', shape: 'P', hero: true },
   { id: 'sample-zone', album: ADELAIDE, at: '2025-01-18T02:00:00Z', coord: [ZONE_CENTRE[0] + 0.0004, ZONE_CENTRE[1]], country: 'AU', place: 'Adelaide', shape: 'L', hero: true, caption: 'Sample caption: pinned to the city centre' },
   { id: 'sample-noloc', album: ADELAIDE, at: '2025-01-20T04:00:00Z', coord: null, country: null, place: null, shape: 'P', hero: false },
+  // Inside the zone with a place name of its own, standing in for a street or suburb. The build must publish the city name instead.
+  { id: 'sample-zone-street', album: ADELAIDE, at: '2025-01-18T05:00:00Z', coord: [ZONE_CENTRE[0] + 0.0005, ZONE_CENTRE[1] - 0.0003], country: 'AU', place: 'Sample Private Lane', shape: 'P', hero: false },
 ]
 
 const SIZES: Record<Shape, { width: number; height: number }> = {
