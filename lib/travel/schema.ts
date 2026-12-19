@@ -1,19 +1,26 @@
 import { z } from 'zod'
-import { TravelDataError, type TravelData } from './types'
+import { COORD_DECIMALS, roundCoord } from './privacy'
+import { TravelDataError, type LngLat, type TravelData } from './types'
 
 export { TravelDataError } from './types'
 
-const lngLat = z.tuple([
-  z.number().min(-180).max(180),
-  z.number().min(-90).max(90),
-])
+/** Published coordinates are rounded, so an exact one in the file means it skipped the build. */
+const lngLat = z
+  .tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)])
+  .refine((c) => {
+    const rounded = roundCoord(c as LngLat)
+    return rounded[0] === c[0] && rounded[1] === c[1]
+  }, `must have at most ${COORD_DECIMALS} decimal places`)
 const country = z.string().regex(/^[A-Z]{2}$/, 'must be an upper-case ISO 3166-1 alpha-2 code')
 
 const photoSchema = z.object({
   id: z.string().min(1),
   albumSlug: z.string().min(1),
   stopId: z.string().min(1),
-  sources: z.array(z.object({ width: z.number().positive(), url: z.string().min(1) })).min(1),
+  sources: z
+    .array(z.object({ width: z.number().positive(), url: z.string().min(1) }))
+    .min(1)
+    .refine((list) => list.every((s, i) => i === 0 || s.width > list[i - 1].width), 'must be in strictly ascending width order'),
   width: z.number().positive(),
   height: z.number().positive(),
   placeholder: z.string(),
@@ -110,6 +117,8 @@ function linkProblems(data: z.infer<typeof travelDataSchema>): string[] {
     if (!stop) problems.push(`photo "${photo.id}" names stop "${photo.stopId}" which does not exist`)
     else if (!stop.photoIds.includes(photo.id)) {
       problems.push(`photo "${photo.id}" is not listed by its stop "${stop.id}"`)
+    } else if (stop.albumSlug !== photo.albumSlug) {
+      problems.push(`photo "${photo.id}" names album "${photo.albumSlug}" but its stop "${stop.id}" is in "${stop.albumSlug}"`)
     }
     if (!albumsBySlug.has(photo.albumSlug)) {
       problems.push(`photo "${photo.id}" names album "${photo.albumSlug}" which does not exist`)

@@ -38,6 +38,19 @@ function toCandidate(raw: RawPhoto, input: BuildInput): Candidate | null {
   return settings && upload && where ? { raw, settings, where, upload } : null
 }
 
+const isValidZone = (zone: BuildInput['zones'][number]): boolean =>
+  zone.center.every(Number.isFinite) && Number.isFinite(zone.radiusM) && zone.radiusM > 0
+
+/** A zone that cannot match anything would fail open: every photo in it would be published where it was taken. */
+function assertZones(input: BuildInput): void {
+  const bad = input.zones.findIndex((zone) => !isValidZone(zone))
+  if (bad !== -1) {
+    throw new TravelDataError(
+      `private zone ${bad + 1} is invalid: it needs a finite centre and a positive, finite radius in metres.`,
+    )
+  }
+}
+
 function assertCityCentre(centre: LngLat, input: BuildInput): void {
   if (isInAnyZone(centre, input.zones)) {
     throw new TravelDataError(
@@ -121,6 +134,7 @@ const byOrder = (a: AlbumSettings, b: AlbumSettings): number => a.order - b.orde
  * `unplaced` lists photos left out: no location, country or place, no album settings, or no upload.
  */
 export function buildTravelData(input: BuildInput): { readonly data: TravelData; readonly unplaced: readonly RawPhoto[] } {
+  assertZones(input)
   const cityCentre = roundCoord(input.home.coord)
   assertCityCentre(cityCentre, input)
 

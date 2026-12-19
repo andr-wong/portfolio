@@ -131,6 +131,32 @@ describe('parseTravelData', () => {
     expect(() => parseTravelData({ ...VALID, home: { name: 'h', coord: [Number.NaN, 0] } })).toThrow(TravelDataError)
   })
 
+  it('rejects a coordinate with more than 3 decimals and names the record', () => {
+    expect(() => parseTravelData(withPhoto({ coord: [139.7012, 35.7] }))).toThrow(/photos "p1" at coord.*3 decimal/)
+    expect(() => parseTravelData(withStop({ center: [139.7, 35.70001] }))).toThrow(/stops "s1" at center/)
+    expect(() => parseTravelData({ ...VALID, home: { name: 'h', coord: [138.6007, -34.9] } })).toThrow(/home.coord/)
+    expect(() => parseTravelData(withPhoto({ coord: [139.701, -35.123] }))).not.toThrow()
+  })
+
+  it('rejects sources that are not in strictly ascending width order', () => {
+    const descending = [
+      { width: 1600, url: '/travel/p1-1600.jpg' },
+      { width: 640, url: '/travel/p1-640.jpg' },
+    ]
+    const repeated = [
+      { width: 640, url: '/travel/a.jpg' },
+      { width: 640, url: '/travel/b.jpg' },
+    ]
+    expect(() => parseTravelData(withPhoto({ sources: descending }))).toThrow(/photos "p1" at sources.*ascending/)
+    expect(() => parseTravelData(withPhoto({ sources: repeated }))).toThrow(/ascending/)
+  })
+
+  it("rejects a photo whose album is not its stop's album", () => {
+    const other = { ...ALBUM, slug: 'sample-other', stopIds: [] }
+    const bad = { ...VALID, albums: [ALBUM, other], photos: [{ ...PHOTO, albumSlug: 'sample-other' }] }
+    expect(() => parseTravelData(bad)).toThrow(/photo "p1" names album "sample-other" but its stop "s1" is in "sample-japan"/)
+  })
+
   it('rejects non-object input', () => {
     expect(() => parseTravelData(null)).toThrow(TravelDataError)
   })

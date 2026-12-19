@@ -186,6 +186,16 @@ describe('buildTravelData edge cases', () => {
     expect(() => build(input)).toThrow(/city centre/)
   })
 
+  it.each([
+    ['a NaN radius', { center: [138.45, -34.9] as LngLat, radiusM: Number.NaN }],
+    ['a negative radius', { center: [138.45, -34.9] as LngLat, radiusM: -300 }],
+    ['a zero radius', { center: [138.45, -34.9] as LngLat, radiusM: 0 }],
+    ['an infinite radius', { center: [138.45, -34.9] as LngLat, radiusM: Number.POSITIVE_INFINITY }],
+    ['a NaN coordinate', { center: [Number.NaN, -34.9] as LngLat, radiusM: 300 }],
+  ])('fails closed on a private zone with %s instead of matching nothing', (_name, zone) => {
+    expect(() => build({ ...SAMPLE, zones: [...SAMPLE.zones, zone] })).toThrow(/private zone 2 is invalid/)
+  })
+
   it('replaces a stop centre that lands inside a zone and marks the stop pinned', () => {
     const zone = { center: [10, 50] as LngLat, radiusM: 300 }
     const around = [
