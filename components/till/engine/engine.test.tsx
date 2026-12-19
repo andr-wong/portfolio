@@ -2,7 +2,8 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import TillPage from '../TillPage'
-import { startEngine } from './index'
+import { SCENES, startEngine } from './index'
+import { startPiano } from './projects'
 import { skyFor } from './profile'
 import { reply } from './terminal'
 
@@ -46,6 +47,7 @@ describe('startEngine', () => {
     expect(errors).not.toHaveBeenCalled()
     expect(root.querySelectorAll('*').length).toBe(once)
     expect(root.querySelector('#clock')!.textContent).toMatch(/^\d\d:\d\d$/)
+    expect(SCENES).toContain(startPiano)
   })
 
   it('shows Adelaide time on the profile card', () => {

@@ -71,46 +71,32 @@
   .v7 .ico { flex: none; width: 46px; height: 46px; }
   .v7 .till { margin-top: 0; }
 
-  /* ---------- receipts: cards size to what's in them ---------- */
-  .v7 .bento { gap: 14px; }
-  .v7 .bento .card { display: block; min-height: 0 !important; padding: 24px; }
-  .v7 .bento .card h3 { max-width: none; margin-top: 8px; font-size: 23px; }
-  .v7 .bento .c-ba { height: 380px; padding: 0; }
-  .v7 .ba .after img { height: 100%; object-fit: cover; object-position: 70% top; }
-  .v7 .c-ba .txt { padding: 60px 24px 22px; }
 
-  .v7 .bento .c-words { display: flex; flex-direction: column; }
-  .v7 .floaty { order: 1; position: static; display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 18px; }
-  .v7 .floaty span { position: relative; left: 0 !important; top: 0 !important; font-size: 13.5px !important; opacity: 1; color: rgba(239, 235, 228, .34); }
-  .v7[data-by="hand"] .floaty span { color: #7a7363; }
-  .v7 .tally-row { margin: 18px 0; }
 
-  .v7 .c-code .code { position: static; width: auto; height: 152px; margin: 20px -24px -24px; padding: 14px 16px; border-width: 1px 0 0; border-radius: 0; font-size: 10.5px; overflow-x: auto; }
+
+
+
+
+
+
+
   .v7 .code .n { width: 18px; }
 
   .v7 .phones { position: static; margin: 22px 0 -24px; }
-  .v7 .ph { width: 43%; }
-  .v7 .ph .top { font-size: 7.5px; letter-spacing: .04em; white-space: nowrap; }
-  .v7 .ph .it { font-size: 10px; overflow: hidden; }
 
-  .v7 .c-auroc .why { max-width: none; }
-  .v7 .chart { position: static; display: block; width: 100%; height: auto; margin-top: 14px; }
-  .v7 .chart :is(.gl, .lb, .ghost text) { font-size: 12.5px; }
 
-  .v7 .days, .v7 .trip-foot { position: static; }
+
+
+  .v7 .days { position: static; }
   .v7 .days { margin-top: 22px; }
-  .v7 .trip-foot { margin-top: 14px; }
 
-  .v7 .bento .c-pin { display: flex; height: 180px; }
-  .v7 .bento .c-piano { padding-bottom: 0; }
-  .v7 .c-piano canvas { position: static; display: block; width: calc(100% + 48px); height: 120px; margin: 18px -24px 0; }
-  .v7 .bento .c-ask h3 { margin: 0 0 18px; }
-  .v7 .copy { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; font-size: 13px; }
 
-  .v7 .feed-list { position: static; height: 190px; margin: 14px 0 -24px; }
-  .v7 .feed-list li { grid-template-columns: 40px 1fr; }
-  .v7 .diff { position: static; margin-top: 20px; overflow-x: auto; font-size: 10.5px; }
-  .v7 .diff div.l { width: max-content; min-width: 100%; }
+
+
+
+
+
+
 
   /* ---------- swipe rows: projects and time cards ---------- */
   .v7 :is(.projects, .shifts) { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(50% - 50vw); padding-inline: max(20px, 50vw - 320px); scroll-padding-inline: max(20px, 50vw - 320px); }

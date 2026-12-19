@@ -3,14 +3,14 @@ import { startSheet } from './hero';
 import { startPaper } from './paper';
 import { startPrinter } from './print';
 import { startBadges, startLocalTime, startTyping } from './profile';
-import { startMap, startRouter, startScan, startVision } from './projects';
+import { startMap, startPiano, startRouter, startScan, startVision } from './projects';
 import { createStage, type Stage } from './stage';
 import { startStack } from './stack';
 import { startTerminal } from './terminal';
 
-const SCENES: ((stage: Stage) => void)[] = [
+export const SCENES: ((stage: Stage) => void)[] = [
   startSheet, startLocalTime, startTyping, startBadges,
-  startMap, startRouter, startVision, startScan, startStack, startScrollProgress, startInk, startFooter,
+  startMap, startPiano, startRouter, startVision, startScan, startStack, startScrollProgress, startInk, startFooter,
 ];
 
 // Starts everything and returns the function that stops it all.
