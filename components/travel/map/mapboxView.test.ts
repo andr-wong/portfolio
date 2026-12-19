@@ -38,6 +38,11 @@ describe('routesData', () => {
     expect(data.features[0].geometry.coordinates[0]).not.toBe(VIEW.routes[0][0])
   })
 
+  it('draws a route across the 180° meridian the short way', () => {
+    const data = routesData([[[179, 0], [-179, 1]]])
+    expect(data.features[0].geometry.coordinates).toEqual([[179, 0], [181, 1]])
+  })
+
   it('drops routes with fewer than two points', () => {
     expect(routesData([[[1, 2]], []]).features).toHaveLength(0)
   })

@@ -1,11 +1,13 @@
+import { unwrapRoute } from '@/lib/travel/geo'
 import type { LngLat } from '@/lib/travel/types'
 
 const W = 400
 const H = 200
 const PAD = 14
 
-/** Small static picture of one or more routes. Decorative, so hidden from assistive tech. */
-export default function RouteStill({ routes }: { routes: readonly (readonly LngLat[])[] }) {
+/** Small static picture of one or more routes, each drawn the short way across the 180° meridian. Decorative, so hidden from assistive tech. */
+export default function RouteStill({ routes: given }: { routes: readonly (readonly LngLat[])[] }) {
+  const routes = given.map(unwrapRoute)
   const points = routes.flat()
   if (points.length === 0) return null
   const lngs = points.map((p) => p[0])

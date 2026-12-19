@@ -1,3 +1,4 @@
+import { unwrapRoute } from '@/lib/travel/geo'
 import type { Camera } from '@/lib/travel/timeline'
 import type { LngLat } from '@/lib/travel/types'
 import type { MapView } from './MapPort'
@@ -22,6 +23,7 @@ export type DotsData = FeatureCollection<{ type: 'Point'; coordinates: Position 
 
 const position = (coord: LngLat): Position => [coord[0], coord[1]]
 
+/** One line per route, drawn the short way across the 180° meridian. */
 export function routesData(routes: MapView['routes']): RoutesData {
   return {
     type: 'FeatureCollection',
@@ -30,7 +32,7 @@ export function routesData(routes: MapView['routes']): RoutesData {
       .map((route) => ({
         type: 'Feature',
         properties: {},
-        geometry: { type: 'LineString', coordinates: route.map(position) },
+        geometry: { type: 'LineString', coordinates: unwrapRoute(route).map(position) },
       })),
   }
 }
