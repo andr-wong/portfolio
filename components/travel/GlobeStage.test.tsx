@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { allCountries } from '@/lib/travel/atlas'
@@ -15,7 +15,15 @@ const data = getTravelData()
 const ON: MapSupportEnv = { token: 'pk.x', reducedMotion: false, webgl: true }
 const OFF: MapSupportEnv = { ...ON, token: undefined }
 
-afterEach(cleanup)
+// The map logs why it is off; these tests assert on it rather than print it.
+let warn: MockInstance<typeof console.warn>
+beforeEach(() => {
+  warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+})
+afterEach(() => {
+  cleanup()
+  warn.mockRestore()
+})
 
 function mount(env: MapSupportEnv, fake: FakePort = createFakePort()) {
   const view = render(
@@ -37,6 +45,19 @@ describe('GlobeStage', () => {
     expect(view.container.querySelectorAll('a[data-album]')).toHaveLength(data.albums.length)
     expect(view.container.querySelector('[aria-live]')).toBeNull()
     expect(view.container.querySelector('.tv-globe-map .tv-map-inner')?.childElementCount).toBe(0)
+    expect(warn).toHaveBeenCalledWith('[travel] map off: no token (NEXT_PUBLIC_MAPBOX_TOKEN is not set)')
+  })
+
+  it('starts the map at the whole-globe view over home, not at a default', async () => {
+    let first: unknown
+    const fake = createFakePort()
+    render(
+      <GlobeStage data={data} createPort={async (_el, _token, _signal, camera) => ((first = camera), fake)} readEnv={() => ON}>
+        <h1>Travel</h1>
+      </GlobeStage>,
+    )
+    await waitFor(() => expect(first).toBeDefined())
+    expect(first).toEqual({ center: data.home.coord, zoom: ZOOM.globe, pitch: 0, bearing: 0 })
   })
 
   it('spins and shows every country once on', async () => {
@@ -172,6 +193,7 @@ describe('GlobeStage', () => {
     act(() => fake.fail('context lost'))
     await waitFor(() => expect(view.container.querySelector('[data-map="off"]')).not.toBeNull())
     expect(view.container.querySelector('[aria-live]')).toBeNull()
+    expect(warn).toHaveBeenCalledWith('[travel] map off: context lost')
   })
 })
 

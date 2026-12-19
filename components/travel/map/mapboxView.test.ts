@@ -4,6 +4,8 @@ import type { MapView } from './MapPort'
 import {
   cameraOptions,
   dotsData,
+  describeMapError,
+  errorStatus,
   isFatalMapError,
   pulseAt,
   PULSE_PERIOD_MS,
@@ -124,18 +126,53 @@ describe('pulseAt', () => {
 })
 
 describe('isFatalMapError', () => {
-  it('treats every error before the first load as fatal', () => {
-    expect(isFatalMapError({ loaded: false, status: undefined })).toBe(true)
-    expect(isFatalMapError({ loaded: false, status: 404 })).toBe(true)
+  it('before the first load, ends the map on a rejected token or a setup error with no HTTP status', () => {
+    expect(isFatalMapError({ loaded: false, status: 401, fromTile: false })).toBe(true)
+    expect(isFatalMapError({ loaded: false, status: 403, fromTile: true })).toBe(true)
+    expect(isFatalMapError({ loaded: false, status: undefined, fromTile: false })).toBe(true)
+  })
+
+  it('before the first load, lets a failed glyph or tile request through, with or without a status', () => {
+    expect(isFatalMapError({ loaded: false, status: 404, fromTile: false })).toBe(false)
+    expect(isFatalMapError({ loaded: false, status: 500, fromTile: true })).toBe(false)
+    expect(isFatalMapError({ loaded: false, status: undefined, fromTile: true })).toBe(false)
   })
 
   it('treats a rejected token as fatal after load', () => {
-    expect(isFatalMapError({ loaded: true, status: 401 })).toBe(true)
-    expect(isFatalMapError({ loaded: true, status: 403 })).toBe(true)
+    expect(isFatalMapError({ loaded: true, status: 401, fromTile: true })).toBe(true)
+    expect(isFatalMapError({ loaded: true, status: 403, fromTile: false })).toBe(true)
   })
 
-  it('ignores a single failed tile after load', () => {
-    expect(isFatalMapError({ loaded: true, status: 404 })).toBe(false)
-    expect(isFatalMapError({ loaded: true, status: undefined })).toBe(false)
+  it('ignores a single failed tile, or anything without a status, after load', () => {
+    expect(isFatalMapError({ loaded: true, status: 404, fromTile: true })).toBe(false)
+    expect(isFatalMapError({ loaded: true, status: undefined, fromTile: false })).toBe(false)
+  })
+})
+
+describe('errorStatus', () => {
+  it('reads a positive HTTP status and nothing else', () => {
+    expect(errorStatus(Object.assign(new Error('Forbidden'), { status: 403 }))).toBe(403)
+    expect(errorStatus(Object.assign(new Error(''), { status: 0 }))).toBeUndefined()
+    expect(errorStatus(new Error('style'))).toBeUndefined()
+    expect(errorStatus(null)).toBeUndefined()
+  })
+})
+
+describe('describeMapError', () => {
+  it('gives the status and the message', () => {
+    expect(describeMapError(Object.assign(new Error('Not Found'), { status: 404 }))).toBe('404 Not Found')
+    expect(describeMapError(new Error('Style is not done loading'))).toBe('Style is not done loading')
+  })
+
+  it('never repeats an access token found in the message', () => {
+    const error = new Error('Failed to fetch https://api.mapbox.com/v4/x.json?secure&access_token=pk.secret123&a=1')
+    const described = describeMapError(error)
+    expect(described).not.toContain('pk.secret123')
+    expect(described).toContain('access_token=[redacted]&a=1')
+  })
+
+  it('says something even for an empty error', () => {
+    expect(describeMapError(Object.assign(new Error(''), { status: 503 }))).toBe('503')
+    expect(describeMapError(undefined)).toBe('unknown error')
   })
 })

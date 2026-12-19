@@ -35,14 +35,14 @@ export default function GlobeStage({
   readEnv?: () => MapSupportEnv
 }) {
   const mapRef = useRef<HTMLDivElement>(null)
-  const { status, port } = useMapPort(mapRef, createPort, readEnv)
+  const camera: Camera = { center: data.home.coord, zoom: ZOOM.globe, pitch: 0, bearing: 0 }
+  const { status, port } = useMapPort(mapRef, createPort, readEnv, camera)
   const [highlight, setHighlight] = useState<string | null>(null)
   const [country, setCountry] = useState<string | null>(null)
 
   useEffect(() => {
     if (!port) return
-    const camera: Camera = { center: data.home.coord, zoom: ZOOM.globe, pitch: 0, bearing: 0 }
-    port.setCamera(camera)
+    port.setCamera({ center: data.home.coord, zoom: ZOOM.globe, pitch: 0, bearing: 0 })
     port.setSpin(true)
     return port.onCountryClick(setCountry)
   }, [port, data])
@@ -74,7 +74,7 @@ export default function GlobeStage({
       onMouseOver={(e) => on && setHighlight(albumSlugAt(e.target))}
       onMouseOut={clearHighlight}
     >
-      {/* Positioned here; the adapter gets the plain inner element, which its stylesheet restyles. It hides the canvas, not the attribution. */}
+      {/* Positioned here; the adapter builds its map in an element of its own inside the plain inner one. It hides the canvas, not the attribution. */}
       <div className="tv-globe-map">
         <div ref={mapRef} className="tv-map-inner" />
       </div>

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest'
 import { act, cleanup, fireEvent, render, waitFor, within } from '@testing-library/react'
 import { photoAlt } from '@/lib/travel/atlas'
 import { getAlbum, getTravelData } from '@/lib/travel/load'
@@ -23,6 +23,8 @@ const photoSegments = timeline.segments.filter((s): s is PhotoSegment => s.kind 
 const travelSegment = timeline.segments.find((s) => s.kind === 'travel')!
 
 let scrollIntoView: ReturnType<typeof vi.fn>
+// The map logs why it is off; these tests assert on it rather than print it.
+let warn: MockInstance<typeof console.warn>
 let scrollTo: ReturnType<typeof vi.fn>
 
 beforeEach(() => {
@@ -30,8 +32,12 @@ beforeEach(() => {
   scrollTo = vi.fn()
   Element.prototype.scrollIntoView = scrollIntoView as unknown as Element['scrollIntoView']
   window.scrollTo = scrollTo as unknown as typeof window.scrollTo
+  warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
 })
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  warn.mockRestore()
+})
 
 function mount(env: MapSupportEnv, fake: FakePort = createFakePort()) {
   const view = render(
@@ -78,6 +84,7 @@ describe('StoryStage', () => {
     expect(view.container.querySelectorAll('section.tv-stop')).toHaveLength(asia.stopIds.length)
     expect(view.container.querySelector('[aria-hidden="true"] img')).toBeNull()
     expect(fake.calls).toEqual([])
+    expect(warn).toHaveBeenCalledWith('[travel] map off: reduced motion is on')
   })
 
   it('shows the plain document while the map is pending', () => {
@@ -264,6 +271,7 @@ describe('StoryStage', () => {
     await scrollStory(view.container, midOf(seg))
     act(() => fake.fail('context lost'))
     await waitFor(() => expect(wrapper().hasAttribute('data-map')).toBe(false))
+    expect(warn).toHaveBeenCalledWith('[travel] map off: context lost')
     expect(view.container.querySelector('.tv-story-track')).toBeNull()
     const images = view.container.querySelectorAll('section.tv-stop img')
     expect(images.length).toBeGreaterThan(0)

@@ -16,7 +16,7 @@ export interface MapPort {
   setCamera(camera: Camera): void
   setView(view: MapView): void
   setSpin(on: boolean): void
-  /** CSS pixels inside the container. */
+  /** CSS pixels inside the container. After destroy, the container's top left corner. */
   project(coord: LngLat): { readonly x: number; readonly y: number }
   onCountryClick(cb: (iso: string) => void): () => void
   /** Load error, bad token, context lost. */
@@ -24,4 +24,17 @@ export interface MapPort {
   destroy(): void
 }
 
-export type CreateMapPort = (container: HTMLElement, token: string) => Promise<MapPort>
+/**
+ * Creates a map inside `container` (in an element of its own, so two maps never share a node)
+ * and resolves once it has loaded. On `signal` abort it removes the map and rejects.
+ * `camera`, when given, is the first view, so the map never shows a default first.
+ */
+export type CreateMapPort = (container: HTMLElement, token: string, signal: AbortSignal, camera?: Camera) => Promise<MapPort>
+
+/** A rejection whose message already says why the map is off, ready to log as it is. */
+export class MapOffError extends Error {
+  constructor(reason: string) {
+    super(reason)
+    this.name = 'MapOffError'
+  }
+}

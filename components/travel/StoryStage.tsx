@@ -233,7 +233,7 @@ export default function StoryStage({ album, data, children, createPort, readEnv 
       {status !== 'off' && (
         <div ref={track} className="tv-story-track" style={{ '--tv-screens': timeline.screens } as CSSProperties}>
           <div ref={stage} className="tv-story-stage" data-corner={on && scene.corner ? '' : undefined}>
-            {/* Positioned here; the adapter gets the plain inner element, which its stylesheet restyles. */}
+            {/* Positioned here; the adapter builds its map in an element of its own inside the plain inner one. */}
             <div className="tv-story-map">
               <div ref={mapRef} className="tv-map-inner" />
             </div>

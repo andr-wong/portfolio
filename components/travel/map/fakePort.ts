@@ -1,6 +1,6 @@
 import type { Camera } from '@/lib/travel/timeline'
 import type { LngLat } from '@/lib/travel/types'
-import type { MapPort, MapView } from './MapPort'
+import type { CreateMapPort, MapPort, MapView } from './MapPort'
 
 export type FakePort = MapPort & {
   readonly calls: readonly unknown[]
@@ -31,4 +31,35 @@ export function createFakePort(): FakePort {
     fail: (reason) => [...failListeners].forEach((cb) => cb(reason)),
     clickCountry: (iso) => [...clickListeners].forEach((cb) => cb(iso)),
   }
+}
+
+export interface CreateCall {
+  readonly container: HTMLElement
+  readonly token: string
+  readonly signal: AbortSignal
+  readonly camera: Camera | undefined
+}
+
+export interface DeferredCreate {
+  readonly create: CreateMapPort
+  readonly calls: readonly CreateCall[]
+  /** Settles the `n`th creation (from 0) with `port`. */
+  resolve(n: number, port: MapPort): void
+}
+
+/**
+ * A CreateMapPort for tests that stays pending until told, and, like the real
+ * adapter, rejects as soon as its signal aborts. Every call is recorded.
+ */
+export function deferredCreate(): DeferredCreate {
+  const calls: CreateCall[] = []
+  const resolvers: ((port: MapPort) => void)[] = []
+  const create: CreateMapPort = (container, token, signal, camera) => {
+    calls.push({ container, token, signal, camera })
+    return new Promise<MapPort>((resolve, reject) => {
+      resolvers.push(resolve)
+      signal.addEventListener('abort', () => reject(signal.reason), { once: true })
+    })
+  }
+  return { create, calls, resolve: (n, port) => resolvers[n](port) }
 }

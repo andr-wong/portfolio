@@ -106,12 +106,35 @@ export function pulseAt(ms: number): { readonly radius: number; readonly opacity
   }
 }
 
+/** The HTTP status of a failed request. A network failure, a CSP block or a style error has none (or 0). */
+export function errorStatus(error: unknown): number | undefined {
+  const status = (error as { status?: unknown } | null | undefined)?.status
+  return typeof status === 'number' && status > 0 ? status : undefined
+}
+
 /**
- * The map reports every failed request as an error, including one missing
- * tile. Only these end the map: anything before the style first loads, and a
- * rejected token afterwards.
+ * The map reports every failed request as an error, including one missing tile or
+ * glyph range; those never end it. Mapbox attaches the tile to such an error (a glyph
+ * failure surfaces through the tile that needed it). A rejected token always ends it.
+ * Before the style first loads, so does an error with no HTTP status that is not a
+ * tile's: a style or setup error, or a style or TileJSON request that never got a
+ * response (network, CSP).
  */
-export function isFatalMapError(error: { readonly loaded: boolean; readonly status: number | undefined }): boolean {
-  if (!error.loaded) return true
-  return error.status === 401 || error.status === 403
+export function isFatalMapError(error: {
+  readonly loaded: boolean
+  readonly status: number | undefined
+  readonly fromTile: boolean
+}): boolean {
+  if (error.status === 401 || error.status === 403) return true
+  return !error.loaded && !error.fromTile && error.status === undefined
+}
+
+/** Mapbox request URLs carry the token as a query parameter. */
+const ACCESS_TOKEN = /access_token=[^&\s]+/g
+
+/** Status and message, for the console. Never includes an access token. */
+export function describeMapError(error: unknown): string {
+  const status = errorStatus(error)
+  const message = (error instanceof Error ? error.message : '').replace(ACCESS_TOKEN, 'access_token=[redacted]')
+  return [status, message].filter((part) => part !== undefined && part !== '').join(' ') || 'unknown error'
 }

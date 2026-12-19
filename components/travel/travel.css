@@ -56,9 +56,9 @@
 /* Globe page. Inert until data-map="on", so visitors without the map get the plain document. */
 .tv-globe { position: relative; isolation: isolate; }
 .tv-globe-map { position: fixed; inset: 0; z-index: -2; }
-/* Until the map is on, its full-viewport wrapper must not take clicks meant for the page. */
-.tv-globe:not([data-map='on']) .tv-globe-map { pointer-events: none; }
-/* The element handed to the map adapter. Mapbox's stylesheet sets its position, so it is sized, not placed. */
+/* Until the map is on, its full-viewport wrapper is unseen (still sized, so the map can load) and takes no clicks meant for the page. */
+.tv-globe:not([data-map='on']) .tv-globe-map { visibility: hidden; pointer-events: none; }
+/* The element handed to the map adapter, which builds the map in a full-size child of its own. */
 .tv-map-inner { width: 100%; height: 100%; }
 .tv-globe-scrim { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgba(18, 17, 16, 0.88) 0%, rgba(18, 17, 16, 0.6) 45%, rgba(18, 17, 16, 0) 80%); }
 .tv-globe[data-map='on'] .tv-still { display: none; }

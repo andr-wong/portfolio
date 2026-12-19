@@ -1,10 +1,12 @@
 import type { GeoJSONSource, Map as MapboxMap, MapMouseEvent, MapOptions } from 'mapbox-gl'
 import { ZOOM, type Camera } from '@/lib/travel/timeline'
 import type { LngLat } from '@/lib/travel/types'
-import type { CreateMapPort, MapPort, MapView } from './MapPort'
+import { MapOffError, type CreateMapPort, type MapPort, type MapView } from './MapPort'
 import {
   cameraOptions,
+  describeMapError,
   dotsData,
+  errorStatus,
   isFatalMapError,
   pulseAt,
   routesData,
@@ -51,11 +53,6 @@ function frameLoop(frame: (now: number, dtMs: number) => void): Loop {
       id = null
     },
   }
-}
-
-function errorStatus(error: unknown): number | undefined {
-  const status = (error as { status?: unknown } | null)?.status
-  return typeof status === 'number' ? status : undefined
 }
 
 function applyView(map: MapboxMap, prev: MapView | null, next: MapView): void {
@@ -125,8 +122,8 @@ const subscribe = <T>(set: Set<(value: T) => void>, cb: (value: T) => void) => {
   return () => void set.delete(cb)
 }
 
-/** Wraps a loaded map. `failures` and `failure` belong to the loader, which watches the map's errors. */
-function wrapMap(map: MapboxMap, failures: Set<(reason: string) => void>, failure: () => string | null): MapPort {
+/** Wraps a loaded map. `failures` belongs to the loader, which watches the map's errors. `element` is the map's own. */
+function wrapMap(map: MapboxMap, element: HTMLElement, failures: Failures): MapPort {
   const clicks = new Set<(iso: string) => void>()
   let view: MapView | null = null
   let camera: Camera | null = null
@@ -153,14 +150,15 @@ function wrapMap(map: MapboxMap, failures: Set<(reason: string) => void>, failur
       else motion.spin.stop()
     },
     project(coord: LngLat) {
+      if (destroyed) return { x: 0, y: 0 }
       const point = map.project([coord[0], coord[1]])
       return { x: point.x, y: point.y }
     },
     onCountryClick: (cb) => subscribe(clicks, cb),
     onFailure(cb) {
-      const reason = failure()
-      if (reason !== null) queueMicrotask(() => failures.has(cb) && cb(reason))
-      return subscribe(failures, cb)
+      const reason = failures.reason
+      if (reason !== null) queueMicrotask(() => failures.listeners.has(cb) && cb(reason))
+      return subscribe(failures.listeners, cb)
     },
     destroy() {
       if (destroyed) return
@@ -168,8 +166,9 @@ function wrapMap(map: MapboxMap, failures: Set<(reason: string) => void>, failur
       motion.unwire()
       unwireClicks()
       clicks.clear()
-      failures.clear()
+      failures.listeners.clear()
       map.remove()
+      element.remove()
     },
   }
 }
@@ -189,8 +188,6 @@ export function hideCanvasFromAssistiveTech(canvas: HTMLElement): void {
  * can still be dragged to turn it. The camera is set by the page.
  */
 const INTERACTION: Readonly<Partial<MapOptions>> = {
-  center: [0, 20],
-  zoom: ZOOM.globe,
   scrollZoom: false,
   boxZoom: false,
   doubleClickZoom: false,
@@ -199,49 +196,104 @@ const INTERACTION: Readonly<Partial<MapOptions>> = {
   pitchWithRotate: false,
 }
 
-/**
- * Loads the map library and its stylesheet, then resolves once the style has
- * loaded. Rejects (and removes the map) on any error before that. Afterwards,
- * a rejected token or a lost WebGL context is reported through onFailure;
- * a single failed tile is not.
- */
-export const createMapboxPort: CreateMapPort = async (container, token) => {
-  const [{ default: mapboxgl }] = await Promise.all([import('mapbox-gl'), import('mapbox-gl/dist/mapbox-gl.css')])
-  const map = new mapboxgl.Map({ ...INTERACTION, container, accessToken: token, style: travelStyle() })
-  hideCanvasFromAssistiveTech(map.getCanvas())
-  const failures = new Set<(reason: string) => void>()
-  let failed: string | null = null
-  let loaded = false
-  const fail = (reason: string) => {
-    if (failed !== null) return
-    failed = reason
-    ;[...failures].forEach((cb) => cb(reason))
+/** Where the map starts when the page gives no camera. */
+const DEFAULT_VIEW: Readonly<Partial<MapOptions>> = { center: [0, 20], zoom: ZOOM.globe }
+
+const CONTEXT_LOST = 'WebGL context lost'
+
+/** Failures after load: the first reason, kept for late subscribers, and who to tell. */
+interface Failures {
+  reason: string | null
+  readonly listeners: Set<(reason: string) => void>
+}
+
+const messageOf = (error: unknown): string => (error instanceof Error ? error.message : String(error))
+
+const abortError = (signal: AbortSignal): unknown => signal.reason ?? new DOMException('Aborted', 'AbortError')
+
+async function loadLibrary(): Promise<typeof import('mapbox-gl').default> {
+  try {
+    const [{ default: mapboxgl }] = await Promise.all([import('mapbox-gl'), import('mapbox-gl/dist/mapbox-gl.css')])
+    return mapboxgl
+  } catch (error) {
+    throw new MapOffError(`adapter failed to load: ${messageOf(error)}`)
   }
+}
+
+/**
+ * The map's own element inside `container`. Mapbox styles and, on remove, unstyles the element it
+ * is given, so two maps in one container (React StrictMode runs effects twice in development)
+ * must never share one.
+ */
+function mapElement(container: HTMLElement): HTMLElement {
+  const element = document.createElement('div')
+  element.style.width = '100%'
+  element.style.height = '100%'
+  container.append(element)
+  return element
+}
+
+/**
+ * Resolves with the port once the style has loaded. Before that, a fatal error, a lost context or
+ * `signal` aborting removes the map and its element and rejects. Afterwards, a rejected token or a
+ * lost context is reported through onFailure. Every error that ends nothing is logged.
+ */
+function whenLoaded(map: MapboxMap, element: HTMLElement, signal: AbortSignal): Promise<MapPort> {
+  const failures: Failures = { reason: null, listeners: new Set() }
+  const fail = (reason: string) => {
+    if (failures.reason !== null) return
+    failures.reason = reason
+    ;[...failures.listeners].forEach((cb) => cb(reason))
+  }
+  let loaded = false
 
   return new Promise<MapPort>((resolve, reject) => {
     let settled = false
-    const abort = (error: Error) => {
-      if (settled) return
+    const settle = () => {
       settled = true
+      signal.removeEventListener('abort', onAbort)
+    }
+    const stop = (error: unknown) => {
+      if (settled) return
+      settle()
       map.remove()
+      element.remove()
       reject(error)
     }
+    const onAbort = () => stop(abortError(signal))
+    signal.addEventListener('abort', onAbort, { once: true })
     map.on('error', (event) => {
-      const error: unknown = event.error
-      if (!isFatalMapError({ loaded, status: errorStatus(error) })) return
-      const reason = error instanceof Error && error.message ? error.message : 'map error'
-      if (loaded) fail(reason)
-      else abort(error instanceof Error ? error : new Error(reason))
+      const status = errorStatus(event.error)
+      const detail = describeMapError(event.error)
+      // A failed tile or glyph request carries its tile; the library's types do not declare it.
+      const fromTile = (event as { tile?: unknown }).tile !== undefined
+      if (!isFatalMapError({ loaded, status, fromTile })) console.warn(`[travel] map: ${detail} (not fatal)`)
+      else if (loaded) fail(`error after load: ${detail}`)
+      else stop(new MapOffError(`error before load: ${detail}`))
     })
-    map.on('webglcontextlost', () => {
-      if (loaded) fail('webgl context lost')
-      else abort(new Error('webgl context lost'))
-    })
+    map.on('webglcontextlost', () => (loaded ? fail(CONTEXT_LOST) : stop(new MapOffError(CONTEXT_LOST))))
     map.once('load', () => {
       if (settled) return
-      settled = true
+      settle()
       loaded = true
-      resolve(wrapMap(map, failures, () => failed))
+      resolve(wrapMap(map, element, failures))
     })
   })
+}
+
+/** Loads the map library and its stylesheet, then builds the map; see CreateMapPort and whenLoaded. */
+export const createMapboxPort: CreateMapPort = async (container, token, signal, camera) => {
+  const mapboxgl = await loadLibrary()
+  if (signal.aborted) throw abortError(signal)
+  const element = mapElement(container)
+  const view = camera ? cameraOptions(camera) : DEFAULT_VIEW
+  let map: MapboxMap
+  try {
+    map = new mapboxgl.Map({ ...INTERACTION, ...view, container: element, accessToken: token, style: travelStyle() })
+  } catch (error) {
+    element.remove()
+    throw new MapOffError(`creation failed: ${messageOf(error)}`)
+  }
+  hideCanvasFromAssistiveTech(map.getCanvas())
+  return whenLoaded(map, element, signal)
 }
