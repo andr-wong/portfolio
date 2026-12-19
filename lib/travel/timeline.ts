@@ -36,6 +36,8 @@ export interface Timeline {
   readonly route: readonly LngLat[]
   /** Resting camera for each stop that has segments, keyed by stop id. */
   readonly cameras: Readonly<Record<string, Camera>>
+  /** Share (0..1) of the route's length reached on arriving at each stop that has segments. Empty without a route. */
+  readonly routeShares: Readonly<Record<string, number>>
 }
 
 export interface StoryState {
@@ -135,7 +137,9 @@ export function buildTimeline(album: Album, data: TravelData): Timeline {
     stops.filter((s) => staged.has(s.id)).map((s) => [s.id, restingCamera(s)]),
   )
   const globe: Camera = { center: globeCentre(stops, data), zoom: ZOOM.globe, pitch: 0, bearing: 0 }
-  return { segments, screens, globe, route: albumRoute(album, data), cameras }
+  const route = albumRoute(album, data)
+  const routeShares = stopRouteShares(stops, route, staged)
+  return { segments, screens, globe, route, cameras, routeShares }
 }
 
 /**
@@ -166,7 +170,7 @@ function cameraBefore(timeline: Timeline, index: number): Camera {
 }
 
 /** Share of the route's length at each vertex. All zero when the route has no length. */
-function routeShares(route: readonly LngLat[]): readonly number[] {
+function vertexShares(route: readonly LngLat[]): readonly number[] {
   const cumulative = route.reduce<number[]>((acc, point, i) => {
     acc.push(i === 0 ? 0 : acc[i - 1] + haversineM(route[i - 1], point))
     return acc
@@ -175,31 +179,23 @@ function routeShares(route: readonly LngLat[]): readonly number[] {
   return cumulative.map((d) => (total > 0 ? d / total : 0))
 }
 
-/**
- * Route share reached by the end of each segment. A travel segment arrives at
- * its stop's vertex, so stops passed without segments are counted; the outro
- * completes the route. The route is home, the album's stops in order, home.
- */
-function arrivalShares(timeline: Timeline): readonly number[] {
-  const { route, cameras, segments } = timeline
-  if (route.length === 0) return segments.map(() => 0)
-  const shares = routeShares(route)
-  let vertex = 0
-  let share = 0
-  return segments.map((seg) => {
-    if (seg.kind === 'outro') return 1
-    if (seg.kind === 'travel') {
-      const at = cameras[seg.toStopId].center
-      const found = route.findIndex(
-        (p, i) => i > vertex && i < route.length - 1 && p[0] === at[0] && p[1] === at[1],
-      )
-      if (found !== -1) {
-        vertex = found
-        share = shares[found]
-      }
-    }
-    return share
-  })
+/** Route is home, the album's stops in order, home: stop i sits at vertex i + 1. */
+function stopRouteShares(
+  stops: readonly Stop[],
+  route: readonly LngLat[],
+  staged: ReadonlySet<string>,
+): Readonly<Record<string, number>> {
+  if (route.length === 0) return {}
+  const shares = vertexShares(route)
+  return Object.fromEntries(stops.flatMap((s, i) => (staged.has(s.id) ? [[s.id, shares[i + 1]]] : [])))
+}
+
+/** Route share reached by the end of a segment. The outro completes the route. */
+function arrivalShare(timeline: Timeline, seg: Segment): number {
+  if (timeline.route.length === 0) return 0
+  if ('toStopId' in seg) return timeline.routeShares[seg.toStopId]
+  if ('stopId' in seg) return timeline.routeShares[seg.stopId]
+  return seg.kind === 'outro' ? 1 : 0
 }
 
 function openAmount(seg: Extract<Segment, { kind: 'photo' }>, u: number): number {
@@ -217,8 +213,8 @@ export function storyStateAt(timeline: Timeline, progress: number): StoryState {
   const index = found === -1 ? timeline.segments.length - 1 : found
   const seg = timeline.segments[index]
   const u = Math.min(1, Math.max(0, (p - seg.start) / (seg.end - seg.start)))
-  const arrival = arrivalShares(timeline)
-  const shareFrom = index === 0 ? 0 : arrival[index - 1]
+  const shareFrom = index === 0 ? 0 : arrivalShare(timeline, timeline.segments[index - 1])
+  const shareTo = arrivalShare(timeline, seg)
   const eased = easeInOutCubic(u)
   const base = { kind: seg.kind, stopId: null, photoId: null, open: 0, mapMode: 'full' } as const
 
@@ -231,16 +227,16 @@ export function storyStateAt(timeline: Timeline, progress: number): StoryState {
       photoId: seg.photoId,
       open,
       mapMode: open === 1 ? 'corner' : 'full',
-      routeProgress: arrival[index],
+      routeProgress: shareTo,
     }
   }
   if (seg.kind === 'travel') {
     const camera = flightCamera(cameraBefore(timeline, index), timeline.cameras[seg.toStopId], u, timeline.globe)
-    return { ...base, camera, stopId: seg.toStopId, routeProgress: mix(shareFrom, arrival[index], eased) }
+    return { ...base, camera, stopId: seg.toStopId, routeProgress: mix(shareFrom, shareTo, eased) }
   }
   const camera =
     seg.kind === 'outro'
       ? flightCamera(cameraBefore(timeline, index), timeline.globe, u, timeline.globe)
       : timeline.globe
-  return { ...base, camera, routeProgress: mix(shareFrom, arrival[index], eased) }
+  return { ...base, camera, routeProgress: mix(shareFrom, shareTo, eased) }
 }

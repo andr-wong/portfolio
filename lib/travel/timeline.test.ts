@@ -346,6 +346,34 @@ describe('edge cases', () => {
     samples(100).forEach((p) => expect(storyStateAt(t, p).routeProgress).toBe(0))
   })
 
+  it('two consecutive stops with identical centres keep routeProgress right and non-decreasing', () => {
+    const t = build([
+      { center: [10, 10], heroes: 1, pinned: true },
+      { center: [10, 10], heroes: 1, pinned: true },
+      { center: [30, 40], heroes: 1 },
+    ])
+    const route = t.route
+    const legs = route.slice(1).map((p, i) => haversineM(route[i], p))
+    const total = legs.reduce((a, b) => a + b, 0)
+    const share = (vertex: number): number =>
+      legs.slice(0, vertex).reduce((a, b) => a + b, 0) / total
+    expect(t.routeShares['t-0']).toBeCloseTo(share(1), 10)
+    expect(t.routeShares['t-1']).toBeCloseTo(share(2), 10)
+    expect(t.routeShares['t-2']).toBeCloseTo(share(3), 10)
+    expect(t.routeShares['t-1']).toBe(t.routeShares['t-0'])
+    const arrivals = t.segments
+      .filter((s) => s.kind === 'travel')
+      .map((s) => storyStateAt(t, s.end - 1e-9).routeProgress)
+    arrivals.forEach((a, i) => expect(a).toBeCloseTo(t.routeShares[`t-${i}`], 6))
+    const values = samples(300).map((p) => storyStateAt(t, p).routeProgress)
+    values.slice(1).forEach((v, i) => expect(v).toBeGreaterThanOrEqual(values[i]))
+    expect(values.at(-1)).toBe(1)
+  })
+
+  it('has no route shares without a route', () => {
+    expect(timelineFor('sample-adelaide').routeShares).toEqual({})
+  })
+
   it('does not mutate the timeline', () => {
     const t = asia()
     const snapshot = JSON.stringify(t)
