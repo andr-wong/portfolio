@@ -57,4 +57,13 @@ describe('storyMapView', () => {
     expect(view.routes).toEqual([])
     expect(view.dots).toHaveLength(home.stopIds.length)
   })
+
+  it('builds the route and dots once per album; only progress and the active dot change per frame', () => {
+    const a = storyMapView(asia, data, storyStateAt(timeline, 0.2))
+    const b = storyMapView(asia, data, storyStateAt(timeline, 0.4))
+    expect(b.routes).toBe(a.routes)
+    expect(b.dots).toBe(a.dots)
+    expect(b.countries).toBe(a.countries)
+    expect(b.routeProgress).not.toBe(a.routeProgress)
+  })
 })

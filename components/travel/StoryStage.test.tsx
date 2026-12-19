@@ -199,6 +199,53 @@ describe('StoryStage', () => {
     expect(state).toMatchObject({ stopId: seg.stopId, photoId: seg.photoId, open: 1 })
   })
 
+  it('scrolls to where the route passes a stop with no hero photo when focus lands there', async () => {
+    const { view } = await mountOn()
+    const quiet = asia.stopIds.find((id) => !photoSegments.some((s) => s.stopId === id))!
+    const nextStaged = asia.stopIds.slice(asia.stopIds.indexOf(quiet) + 1).find((id) => photoSegments.some((s) => s.stopId === id))!
+    await scrollStory(view.container, 0)
+    fireEvent.focus(view.container.querySelector<HTMLElement>(`#stop-${quiet} [data-gallery]`)!)
+    expect(scrollTo).toHaveBeenCalledTimes(1)
+    const { top } = scrollTo.mock.calls[0][0] as { top: number }
+    const state = storyStateAt(timeline, top / (TRACK_HEIGHT - window.innerHeight))
+    expect(state).toMatchObject({ kind: 'travel', stopId: nextStaged })
+  })
+
+  it('scrolls to a stop for any focusable element inside its hidden section, not only See all', async () => {
+    const { view } = await mountOn()
+    const seg = photoSegments.find((s) => s.first && s.stopId === asia.stopIds[1])!
+    await scrollStory(view.container, 0)
+    const heading = view.container.querySelector<HTMLElement>(`#stop-${seg.stopId} h2`)!
+    heading.tabIndex = 0
+    fireEvent.focus(heading)
+    const { top } = scrollTo.mock.calls[0][0] as { top: number }
+    expect(storyStateAt(timeline, top / (TRACK_HEIGHT - window.innerHeight))).toMatchObject({ photoId: seg.photoId, open: 1 })
+  })
+
+  it('does not move the story when focus returns to the stop already on screen', async () => {
+    const { view } = await mountOn()
+    const seg = photoSegments.find((s) => s.first && s.stopId === asia.stopIds[0])!
+    await scrollStory(view.container, midOf(seg))
+    fireEvent.focus(view.container.querySelector<HTMLElement>(`#stop-${seg.stopId} [data-gallery]`)!)
+    expect(scrollTo).not.toHaveBeenCalled()
+  })
+
+  it('fetches the photo on screen and the next one, and no further', async () => {
+    // Uses the last photos, which no earlier test in this file reaches: preload links outlive a test.
+    const [current, next, after] = photoSegments.slice(-3)
+    const { view } = await mountOn()
+    await scrollStory(view.container, midOf(current))
+    const preloaded = () =>
+      [...document.head.querySelectorAll<HTMLLinkElement>('link[rel="preload"][as="image"]')].map((l) => l.getAttribute('imagesrcset'))
+    const srcset = (id: string) => photoById(id).sources.map((s) => `${s.url} ${s.width}w`).join(', ')
+    expect(preloaded()).toContain(srcset(next.photoId))
+    expect(preloaded()).not.toContain(srcset(after.photoId))
+    const link = [...document.head.querySelectorAll<HTMLLinkElement>('link[rel="preload"]')].find(
+      (l) => l.getAttribute('imagesrcset') === srcset(next.photoId),
+    )!
+    expect(link.getAttribute('imagesizes')).toBe('100vw')
+  })
+
   it('returns to the plain document when the port reports a failure', async () => {
     const { fake, view, wrapper } = await mountOn()
     const seg = photoSegments.find((s) => s.stopId === asia.stopIds[1])!

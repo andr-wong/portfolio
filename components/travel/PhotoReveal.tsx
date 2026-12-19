@@ -2,9 +2,12 @@ import type { Ref } from 'react'
 import type { Photo, Stop } from '@/lib/travel/types'
 import { monthYear } from './format'
 import PhotoFigure from './PhotoFigure'
+import { clamp01 } from './useScrollProgress'
 
 /** Diameter, in CSS pixels, of the photo when it is still a dot on the map. */
 const DOT_PX = 14
+/** Fully open, the photo fills the viewport. */
+export const REVEAL_SIZES = '100vw'
 /** Share of the opening over which the dot fades in. */
 const FADE_IN = 0.06
 
@@ -19,7 +22,6 @@ export interface Viewport {
 }
 
 const smoothstep = (t: number): number => t * t * (3 - 2 * t)
-const clamp01 = (n: number): number => Math.min(1, Math.max(0, n))
 
 /**
  * Transform and opacity for the reveal's lens, a circle `width + height` across centred
@@ -51,7 +53,7 @@ export default function PhotoReveal({ photo, stop, lensRef }: { photo: Photo; st
     <div className="tv-reveal" aria-hidden="true">
       <div className="tv-reveal-lens" ref={lensRef}>
         <div className="tv-reveal-frame">
-          <PhotoFigure key={photo.id} photo={photo} priority sizes="100vw" />
+          <PhotoFigure key={photo.id} photo={photo} priority sizes={REVEAL_SIZES} />
         </div>
       </div>
       <div className="tv-reveal-caption">

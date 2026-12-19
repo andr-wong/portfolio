@@ -2,11 +2,13 @@
 
 import { useEffect, useState, type RefObject } from 'react'
 
+export const clamp01 = (n: number): number => Math.min(1, Math.max(0, n))
+
 /** 0..1 share of the element scrolled past, updated at most once per animation frame. */
 export function scrollProgress(rect: { top: number; height: number }, viewportHeight: number): number {
   const travel = rect.height - viewportHeight
   if (travel <= 0) return 0
-  return Math.min(1, Math.max(0, -rect.top / travel))
+  return clamp01(-rect.top / travel)
 }
 
 const defaultViewportHeight = () => window.innerHeight

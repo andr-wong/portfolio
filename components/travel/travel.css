@@ -68,6 +68,9 @@
 .tv-country a { display: block; padding: 0.6rem 0; font-weight: 600; }
 .tv-country button { margin-top: 0.5rem; min-height: 2.75rem; padding: 0.5rem 1rem; background: transparent; color: var(--tv-paper); border: 1px solid var(--tv-paper); border-radius: 999px; font: inherit; font-size: 0.9375rem; cursor: pointer; }
 .tv-country button:hover { background: var(--tv-paper); color: var(--tv-ink); }
+/* Travel pages are always dark: no light page margin or overscroll around them. */
+html:has(.tv), html:has(.tv) body { background: #121110; }
+html:has(.tv) body { margin: 0; }
 /* Album story. Inert until data-map="on", so visitors without the map get the plain document. */
 .tv-story-track { height: 0; }
 .tv-story-stage { position: fixed; top: 0; left: 0; width: 100vw; height: 100svh; overflow: hidden; visibility: hidden; pointer-events: none; }
@@ -76,14 +79,19 @@
 .tv-story-map, .tv-story-map .mapboxgl-canvas-container { pointer-events: none; }
 .tv-story-scrim { position: absolute; inset: 0; z-index: 1; background: var(--tv-ink); opacity: 0; }
 .tv-storystage[data-map='on'] .tv-still { display: none; }
-/* Kept for assistive technology. Fixed, so focusing a button inside never scrolls the page. */
-.tv-storystage[data-map='on'] .tv-stop { position: fixed; top: 0; left: 0; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Kept for assistive technology. Fixed, so focusing inside never scrolls the page; far off screen, so lazy photos are not fetched again. */
+.tv-storystage[data-map='on'] .tv-stop { position: fixed; top: 0; left: -10000px; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Whatever takes keyboard focus inside a hidden stop is shown on the stage, like a skip link, while the story moves to that stop. */
+.tv-storystage[data-map='on'] .tv-stop:focus-within { overflow: visible; clip-path: none; }
+.tv-storystage[data-map='on'] .tv-stop :focus-visible { position: fixed; z-index: 5; right: clamp(1rem, 4vw, 2.5rem); bottom: clamp(1rem, 4vw, 2rem); left: auto; top: auto; margin: 0; background: var(--tv-ink); color: var(--tv-paper); }
+/* One visible "See all" at a time: the focused one stands in for the open photo's. */
+.tv-storystage[data-map='on']:has(.tv-stop :focus-visible) .tv-reveal-caption .tv-seeall { visibility: hidden; }
 .tv-storystage[data-map='on'] .tv-story-track { width: 100vw; height: calc(var(--tv-screens) * 100svh); margin-inline: calc(50% - 50vw); }
 .tv-storystage[data-map='on'] .tv-story-stage { position: sticky; visibility: visible; }
 .tv-story-stage[data-corner] .tv-story-map { z-index: 3; overflow: hidden; transform: translate(calc(-1 * clamp(1rem, 4vw, 2.5rem)), clamp(1rem, 4vw, 2.5rem)) scale(0.24); border-radius: 48px; box-shadow: 0 0 0 4px var(--tv-line); animation: tv-fade-in 0.25s ease both; }
 .tv-reveal { position: absolute; inset: 0; z-index: 2; }
 /* A circle as wide as the viewport's width plus height, so at full size it covers every corner. Moved and scaled per frame. */
-.tv-reveal-lens { position: absolute; left: 50%; top: 50%; width: calc(100vw + 100svh); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; overflow: hidden; background: var(--tv-ink); opacity: 0; will-change: transform, opacity; }
+.tv-reveal-lens { position: absolute; left: 50%; top: 50%; width: calc(100vw + 100svh); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; overflow: hidden; background: var(--tv-ink); opacity: 0; }
 .tv-reveal-frame { position: absolute; left: 50%; top: 50%; width: 100vw; height: 100svh; translate: -50% -50%; }
 .tv-reveal .tv-figure { margin: 0; width: 100%; height: 100%; }
 .tv-reveal .tv-figure img { width: 100%; height: 100%; max-height: none; object-fit: contain; background-color: transparent; background-size: contain; background-repeat: no-repeat; background-position: center; }
