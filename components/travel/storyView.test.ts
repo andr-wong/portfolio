@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { albumRoute } from '@/lib/travel/atlas'
 import { getAlbum, getTravelData } from '@/lib/travel/load'
 import { buildTimeline, storyStateAt } from '@/lib/travel/timeline'
-import { storyMapView } from './storyView'
+import { HOME_DOT_ID, storyMapView } from './storyView'
 
 const data = getTravelData()
 const asia = getAlbum('sample-asia-2026')!
@@ -18,12 +18,13 @@ describe('storyMapView', () => {
     expect(state.routeProgress).toBeGreaterThan(0)
   })
 
-  it('has one dot per stop and marks the current stop active', () => {
+  it('has one dot per stop, plus home for an album with a route, and marks the current stop active', () => {
     const travel = timeline.segments.find((s) => s.kind === 'travel')!
     const state = storyStateAt(timeline, (travel.start + travel.end) / 2)
     const view = storyMapView(asia, data, state)
-    expect(view.dots.map((d) => d.id)).toEqual(asia.stopIds)
-    for (const dot of view.dots) {
+    expect(view.dots.map((d) => d.id)).toEqual([HOME_DOT_ID, ...asia.stopIds])
+    expect(view.dots[0].coord).toEqual(data.home.coord)
+    for (const dot of view.dots.slice(1)) {
       expect(dot.coord).toEqual(data.stops.find((s) => s.id === dot.id)!.center)
     }
     expect(view.activeDotId).toBe(state.stopId)
@@ -55,7 +56,14 @@ describe('storyMapView', () => {
     const home = data.albums.find((a) => !a.hasRoute)!
     const view = storyMapView(home, data, storyStateAt(buildTimeline(home, data), 0.5))
     expect(view.routes).toEqual([])
-    expect(view.dots).toHaveLength(home.stopIds.length)
+    expect(view.dots.map((d) => d.id)).toEqual(home.stopIds)
+  })
+
+  it('never pulses the home dot, at any point in the story', () => {
+    expect(asia.stopIds).not.toContain(HOME_DOT_ID)
+    for (let i = 0; i <= 200; i += 1) {
+      expect(storyMapView(asia, data, storyStateAt(timeline, i / 200)).activeDotId).not.toBe(HOME_DOT_ID)
+    }
   })
 
   it('builds the route and dots once per album; only progress and the active dot change per frame', () => {
