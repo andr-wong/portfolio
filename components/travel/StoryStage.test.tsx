@@ -246,6 +246,18 @@ describe('StoryStage', () => {
     expect(link.getAttribute('imagesizes')).toBe('100vw')
   })
 
+  it('keeps the stop sections and the stage as siblings in one wrapper, which the CSS stacks', async () => {
+    // jsdom cannot test stacking; this guards the structure the z-index rules rely on:
+    // the stage and the focused stop share .tv-storystage's stacking context, and the stop is not inside the stage.
+    const { view, wrapper, stage } = await mountOn()
+    expect(wrapper().classList.contains('tv-storystage')).toBe(true)
+    expect(stage().closest('.tv-storystage')).toBe(wrapper())
+    for (const button of view.container.querySelectorAll<HTMLElement>('section.tv-stop [data-gallery]')) {
+      expect(button.closest('.tv-storystage')).toBe(wrapper())
+      expect(stage().contains(button)).toBe(false)
+    }
+  })
+
   it('returns to the plain document when the port reports a failure', async () => {
     const { fake, view, wrapper } = await mountOn()
     const seg = photoSegments.find((s) => s.stopId === asia.stopIds[1])!

@@ -60,6 +60,15 @@ describe('GlobeStage', () => {
     }
   })
 
+  it('marks the map wrapper as not on while pending or off, which the CSS keys its click-through on', async () => {
+    // jsdom cannot test stacking or hit-testing; this guards the hook `.tv-globe:not([data-map='on']) .tv-globe-map` relies on.
+    const pending = mount(ON)
+    expect(pending.view.container.querySelector('.tv-globe[data-map="pending"] > .tv-globe-map')).not.toBeNull()
+    cleanup()
+    const off = mount(OFF)
+    await waitFor(() => expect(off.view.container.querySelector('.tv-globe[data-map="off"] > .tv-globe-map')).not.toBeNull())
+  })
+
   it('hands the map adapter a plain inner element, not the one it positions', async () => {
     let given: HTMLElement | null = null
     const fake = createFakePort()

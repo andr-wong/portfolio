@@ -16,7 +16,7 @@
 .tv *, .tv *::before, .tv *::after { box-sizing: border-box; }
 .tv a { color: inherit; }
 .tv a:focus-visible, .tv button:focus-visible { outline: 2px solid var(--tv-accent); outline-offset: 3px; }
-.tv-top { padding: 1.25rem clamp(1rem, 4vw, 2.5rem); font-family: var(--font-mono), monospace; font-size: 0.8125rem; }
+.tv-top { position: relative; z-index: 2; padding: 1.25rem clamp(1rem, 4vw, 2.5rem); font-family: var(--font-mono), monospace; font-size: 0.8125rem; }
 .tv-top a { text-decoration: none; color: var(--tv-dim); }
 .tv-top a:hover { color: var(--tv-paper); }
 .tv-main { width: min(100%, 52rem); margin: 0 auto; padding: 1rem clamp(1rem, 4vw, 2.5rem) 5rem; }
@@ -56,6 +56,8 @@
 /* Globe page. Inert until data-map="on", so visitors without the map get the plain document. */
 .tv-globe { position: relative; isolation: isolate; }
 .tv-globe-map { position: fixed; inset: 0; z-index: -2; }
+/* Until the map is on, its full-viewport wrapper must not take clicks meant for the page. */
+.tv-globe:not([data-map='on']) .tv-globe-map { pointer-events: none; }
 /* The element handed to the map adapter. Mapbox's stylesheet sets its position, so it is sized, not placed. */
 .tv-map-inner { width: 100%; height: 100%; }
 .tv-globe-scrim { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgba(18, 17, 16, 0.88) 0%, rgba(18, 17, 16, 0.6) 45%, rgba(18, 17, 16, 0) 80%); }
@@ -71,10 +73,23 @@
 /* Travel pages are always dark: no light page margin or overscroll around them. */
 html:has(.tv), html:has(.tv) body { background: #121110; }
 html:has(.tv) body { margin: 0; }
-/* Album story. Inert until data-map="on", so visitors without the map get the plain document. */
+/* Album story. Inert until data-map="on", so visitors without the map get the plain document.
+   Stacking, bottom to top. In the page (.tv, the root stacking context):
+     1. the document in flow (story header, the hidden stop sections' boxes, links after the story)
+     2. .tv-storystage: its own stacking context (isolation), z-index auto
+     3. .tv-top, the site nav: z-index 2, above both stages, so the back link always takes clicks
+     4. .tv-gallery, the dialog: z-index 50, portalled into .tv, above everything
+   Inside .tv-storystage:
+     a. the track, in flow
+     b. .tv-story-stage, sticky: z-index 1, its own context holding, bottom to top,
+        the map (0, so Mapbox's controls stay inside it), the dimming scrim (1),
+        the reveal (2: photo lens, then caption and "See all"), the corner map (3, only in corner mode)
+     c. a hidden stop holding keyboard focus: z-index 2, above the whole stage, so its focused
+        control (fixed, bottom right) is the visible focus indicator */
+.tv-storystage { position: relative; isolation: isolate; }
 .tv-story-track { height: 0; }
-.tv-story-stage { position: fixed; top: 0; left: 0; width: 100vw; height: 100svh; overflow: hidden; visibility: hidden; pointer-events: none; }
-.tv-story-map { position: absolute; inset: 0; transform-origin: top right; }
+.tv-story-stage { position: fixed; z-index: 1; top: 0; left: 0; width: 100vw; height: 100svh; overflow: hidden; visibility: hidden; pointer-events: none; }
+.tv-story-map { position: absolute; inset: 0; z-index: 0; transform-origin: top right; }
 /* Touch and drag on the map scroll the page. Mapbox's own stylesheet keeps its attribution and logo controls clickable. */
 .tv-story-map, .tv-story-map .mapboxgl-canvas-container { pointer-events: none; }
 .tv-story-scrim { position: absolute; inset: 0; z-index: 1; background: var(--tv-ink); opacity: 0; }
@@ -82,7 +97,7 @@ html:has(.tv) body { margin: 0; }
 /* Kept for assistive technology. Fixed, so focusing inside never scrolls the page; far off screen, so lazy photos are not fetched again. */
 .tv-storystage[data-map='on'] .tv-stop { position: fixed; top: 0; left: -10000px; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* Whatever takes keyboard focus inside a hidden stop is shown on the stage, like a skip link, while the story moves to that stop. */
-.tv-storystage[data-map='on'] .tv-stop:focus-within { overflow: visible; clip-path: none; }
+.tv-storystage[data-map='on'] .tv-stop:focus-within { z-index: 2; overflow: visible; clip-path: none; }
 .tv-storystage[data-map='on'] .tv-stop :focus-visible { position: fixed; z-index: 5; right: clamp(1rem, 4vw, 2.5rem); bottom: clamp(1rem, 4vw, 2rem); left: auto; top: auto; margin: 0; background: var(--tv-ink); color: var(--tv-paper); }
 /* One visible "See all" at a time: the focused one stands in for the open photo's. */
 .tv-storystage[data-map='on']:has(.tv-stop :focus-visible) .tv-reveal-caption .tv-seeall { visibility: hidden; }
