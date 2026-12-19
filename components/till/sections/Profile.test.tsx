@@ -35,11 +35,24 @@ describe('short profile grid', () => {
 })
 
 describe('device pictures', () => {
-  it('puts a phone-shaped screenshot in the phone frame, not a crop of the desktop one', () => {
-    document.body.innerHTML = renderToStaticMarkup(<Profile />)
-    const img = document.querySelector('.p-hero .phone img')!
-    expect(decodeURIComponent(img.getAttribute('src')!)).toContain('/work/headcount-count-phone.png')
-    expect(Number(img.getAttribute('height'))).toBeGreaterThan(Number(img.getAttribute('width')) * 2)
+  beforeEach(() => { document.body.innerHTML = renderToStaticMarkup(<Profile />) })
+  const shot = (sel: string) => {
+    const img = document.querySelector(sel)!
+    return { src: decodeURIComponent(img.getAttribute('src')!), ratio: Number(img.getAttribute('width')) / Number(img.getAttribute('height')) }
+  }
+
+  it('puts a phone-shaped capture in the phone, under a status bar and camera island', () => {
+    const { src, ratio } = shot('.p-hero .phone .screen img')
+    expect(src).toContain('/work/headcount-phone-screen.png')
+    expect(ratio).toBeCloseTo(390 / 844, 2)
+    expect(document.querySelector('.p-hero .phone .screen .island')).not.toBeNull()
+    expect(document.querySelector('.p-hero .phone .screen .status')?.textContent).toContain('9:15')
+  })
+
+  it('puts a tablet-shaped capture in the tablet', () => {
+    const { src, ratio } = shot('.p-hero .tablet .screen img')
+    expect(src).toContain('/work/reimbursement-tablet.png')
+    expect(ratio).toBeCloseTo(1180 / 820, 2)
   })
 })
 

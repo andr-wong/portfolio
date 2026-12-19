@@ -506,12 +506,25 @@ body:has(.v7) { margin: 0; }
 .v7 .pgrid .p-hero { min-height: 520px; display: flex; align-items: flex-end; background-color: #16100d; }
 .v7 .p-hero .glow { right: -120px; top: -80px; }
 .v7 .pgrid .p-hero h3 { max-width: 430px; font-size: clamp(30px, 3vw, 40px); text-shadow: 0 2px 20px #000; }
-.v7 .p-hero .dev { position: absolute; padding: 10px; border-radius: 18px; background: #0b0a09; transform: perspective(1400px) rotateX(18deg) rotateY(-24deg) rotateZ(6deg);
-  box-shadow: 0 60px 80px rgba(0,0,0,.6), 0 0 0 1px #3a3530, 0 0 80px rgba(var(--acc-rgb, 255,106,61), .22); animation: v7-float 7s ease-in-out infinite; }
-.v7 .p-hero .dev img { display: block; width: 100%; height: auto; border-radius: 10px; }
-.v7 .p-hero .tablet { right: -30px; top: 40px; width: 560px; }
-.v7 .p-hero .phone { right: 30px; top: 170px; width: 190px; padding: 7px; border-radius: 26px; animation-delay: -2s; }
-.v7 .p-hero .phone img { border-radius: 20px; }
+/* Devices are sized from --w so bezel, corners and buttons keep their proportions at any size. */
+.v7 .p-hero .dev { position: absolute; width: var(--w); padding: calc(var(--w) * var(--bezel)); border-radius: calc(var(--w) * var(--corner));
+  background: linear-gradient(145deg, #3b3b40, #18181b 38%, #0c0c0e); transform: perspective(1600px) rotateX(14deg) rotateY(-20deg) rotateZ(5deg);
+  box-shadow: inset 0 0 0 1px #5a5a61, inset 0 0 0 2px #0a0a0b, -1px 1px 0 #2c2c30, -2px 2px 0 #232326, -3px 3px 0 #1a1a1c, -4px 4px 0 #111113,
+    -22px 40px 60px rgba(0,0,0,.6), 0 0 90px rgba(var(--acc-rgb, 255,106,61), .16); animation: v7-float 7s ease-in-out infinite; }
+.v7 .p-hero .screen { position: relative; overflow: hidden; border-radius: calc(var(--w) * var(--corner) - var(--w) * var(--bezel)); background: #000; }
+.v7 .p-hero .screen img { display: block; width: 100%; height: auto; }
+.v7 .p-hero .screen::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,.14), rgba(255,255,255,0) 32%); }
+.v7 .p-hero .tablet { --w: 540px; --bezel: .022; --corner: .045; right: -40px; top: 14px; }
+.v7 .p-hero .tablet::before { content: ''; position: absolute; left: 50%; top: calc(var(--w) * .008); width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: #2a2a30; box-shadow: 0 0 0 1px #111; }
+.v7 .p-hero .phone { --w: 168px; --bezel: .035; --corner: .17; right: 34px; top: 112px; animation-delay: -2s; }
+.v7 .p-hero .phone::before, .v7 .p-hero .phone::after { content: ''; position: absolute; width: 3px; border-radius: 2px; background: linear-gradient(90deg, #17171a, #3a3a40); }
+.v7 .p-hero .phone::before { left: -3px; top: 21%; height: 7%; box-shadow: 0 calc(var(--w) * .2) 0 #2a2a2e, 0 calc(var(--w) * .37) 0 #2a2a2e; }
+.v7 .p-hero .phone::after { right: -3px; top: 30%; height: 12%; }
+.v7 .p-hero .status { position: absolute; inset: 0 0 auto 0; height: calc(var(--w) * .12); padding: 0 calc(var(--w) * .085); display: flex; align-items: center; justify-content: space-between;
+  color: #fff; font: 600 calc(var(--w) * .042)/1 var(--disp); letter-spacing: 0; }
+.v7 .p-hero .island { position: absolute; left: 50%; top: 22%; width: 30%; height: 56%; margin-left: -15%; border-radius: 99px; background: #000; }
+.v7 .p-hero .batt { width: calc(var(--w) * .062); height: calc(var(--w) * .03); padding: 1px; border-radius: 2.5px; border: 1px solid rgba(255,255,255,.6); }
+.v7 .p-hero .batt i { display: block; width: 78%; height: 100%; border-radius: 1px; background: #fff; }
 @keyframes v7-float { 50% { translate: 0 -12px; } }
 
 .v7 .badges { position: absolute; right: -10px; bottom: -14px; width: 330px; height: 190px; cursor: pointer; }
@@ -591,6 +604,7 @@ body:has(.v7) { margin: 0; }
 .v7[data-by="hand"] .pgrid .p-hero { background-color: var(--card); }
 .v7[data-by="hand"] .pgrid .p-hero h3 { text-shadow: 0 0 12px var(--card), 0 0 4px var(--card); }
 .v7[data-by="hand"] .p-hero .dev { background: #fffdf6; border: 2px solid #3a362d; box-shadow: 5px 6px 0 rgba(58,54,45,.18); }
+.v7[data-by="hand"] .p-hero .dev::before, .v7[data-by="hand"] .p-hero .dev::after, .v7[data-by="hand"] .p-hero .screen::after { display: none; }
 .v7[data-by="hand"] .p-hero .dev img { filter: grayscale(1) contrast(1.1); }
 .v7[data-by="hand"] .pgrid :is(.lab, .note, .p-jobs li, .p-now .clock small) { color: #3a362d; font-family: inherit; }
 .v7[data-by="hand"] .pgrid .p-jobs li.next, .v7[data-by="hand"] .p-now .clock { color: var(--text); font-family: inherit; }

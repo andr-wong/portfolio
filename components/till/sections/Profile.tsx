@@ -15,8 +15,13 @@ export default function Profile() {
         <div className="pgrid">
           <div className="card p-hero rv">
             <div className="glow" aria-hidden="true"></div>
-            <div className="dev tablet" aria-hidden="true"><Image src="/work/reimbursement.png" alt="" width={1280} height={800} sizes={SHOT_SIZES} /></div>
-            <div className="dev phone" aria-hidden="true"><Image src="/work/headcount-count-phone.png" alt="" width={780} height={1688} sizes="220px" /></div>
+            <div className="dev tablet" aria-hidden="true"><div className="screen"><Image src="/work/reimbursement-tablet.png" alt="" width={2360} height={1640} sizes={SHOT_SIZES} /></div></div>
+            <div className="dev phone" aria-hidden="true">
+              <div className="screen">
+                <Image src="/work/headcount-phone-screen.png" alt="" width={780} height={1688} sizes="220px" />
+                <div className="status"><span>9:15</span><i className="island"></i><span className="batt"><i></i></span></div>
+              </div>
+            </div>
             <h3>I turn jobs people do <span className="acc">by hand</span> into software.</h3>
           </div>
 

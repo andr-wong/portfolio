@@ -175,9 +175,8 @@
   .v7 .pgrid .card h3 { font-size: 24px; }
   .v7 .pgrid .p-hero { min-height: 520px; }
   .v7 .pgrid .p-hero h3 { font-size: 30px; max-width: 300px; }
-  .v7 .p-hero .tablet { width: 400px; right: -90px; top: 28px; }
-  .v7 .p-hero .phone { width: 118px; right: 18px; top: 96px; padding: 5px; border-radius: 18px; }
-  .v7 .p-hero .phone img { border-radius: 14px; }
+  .v7 .p-hero .tablet { --w: 400px; right: -90px; top: 28px; }
+  .v7 .p-hero .phone { --w: 118px; right: 18px; top: 96px; }
   .v7 .pgrid .p-floor { min-height: 330px; }
   .v7 .badges { right: -30px; }
   .v7 .pgrid .p-trip { min-height: 0; }
