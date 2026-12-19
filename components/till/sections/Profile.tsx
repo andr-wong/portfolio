@@ -1,0 +1,99 @@
+import Image from 'next/image';
+import { vars } from '../vars';
+
+const SHOT_SIZES = '(max-width: 900px) 90vw, 560px';
+
+// The short version of Andrew: each card is one plain sentence and one picture that shows it.
+// Every fact here is from cv.md.
+export default function Profile() {
+  return (
+    <section id="profile">
+      <div className="wrap">
+        <div className="secno rv">No. 01 <i></i> SHORT PROFILE</div>
+        <h2 className="rv">The <span className="acc">short</span> version</h2>
+        <div className="pgrid">
+          <div className="card p-hero rv">
+            <div className="glow" aria-hidden="true"></div>
+            <div className="dev tablet" aria-hidden="true"><Image src="/work/reimbursement.png" alt="" width={1280} height={800} sizes={SHOT_SIZES} /></div>
+            <div className="dev phone" aria-hidden="true"><Image src="/work/headcount.png" alt="" width={1280} height={800} sizes={SHOT_SIZES} /></div>
+            <h3>I turn jobs people do <span className="acc">by hand</span> into software.</h3>
+          </div>
+
+          <div className="card p-floor rv" style={vars({ '--d': '1' })}>
+            <div className="lab">McDonald&apos;s · JB Hi-Fi · Myer</div>
+            <h3>Shift work since 2019.</h3>
+            <p className="note">9 or 10/10 reviews in a row: <b>13</b></p>
+            <div className="badges" id="badges" tabIndex={0} role="img" aria-label="Name badges: McDonald's crew trainer, JB Hi-Fi retail, Myer sales">
+              <div className="bd b1"><i></i><b>Crew Trainer</b><span>McDonald&apos;s</span></div>
+              <div className="bd b2"><i></i><b>Retail</b><span>JB Hi-Fi</span></div>
+              <div className="bd b3"><i></i><b>Sales, Level 4</b><span>Myer</span></div>
+            </div>
+          </div>
+
+          <div className="card p-trip rv">
+            <div className="lab">Oct → Nov 2026</div>
+            <h3>53 days solo across Asia, planned in an app I built for it.</h3>
+            <svg className="route" viewBox="0 0 500 170" preserveAspectRatio="none" aria-hidden="true">
+              <path className="land" d="M0 120 Q60 60 140 90 T300 70 T500 90 V170 H0Z" />
+              <path className="path" d="M30 150 C 120 40, 200 140, 270 80 S 400 30, 470 100" />
+              <circle cx="30" cy="150" r="5" /><circle cx="270" cy="80" r="4" /><circle cx="470" cy="100" r="5" />
+              <g className="plane"><path d="M-8 -3 L8 0 L-8 3 L-5 0Z" /></g>
+            </svg>
+            <p className="note onpic">65 commits on the road</p>
+          </div>
+
+          <div className="card p-church rv" style={vars({ '--d': '1' })}>
+            <div className="lab">Hope Church Adelaide</div>
+            <h3>Most of what I build is for my church.</h3>
+            <div className="orbit" aria-hidden="true">
+              <div className="core">HOPE</div>
+              <div className="sat"><span>Headcount</span></div>
+              <div className="sat s2"><span>Claims</span></div>
+              <div className="sat s3"><span>Setup</span></div>
+            </div>
+          </div>
+
+          <div className="card p-now rv">
+            <div className="lab">Adelaide · ACDT</div>
+            <p className="clock"><span id="clock">--:--</span><small>local</small></p>
+            <span className="pill-next"><i></i>Next: Deloitte</span>
+            <div className="sky" id="sky" aria-hidden="true"></div>
+          </div>
+
+          <div className="card p-jobs rv" style={vars({ '--d': '1' })}>
+            <div className="lab">so far</div>
+            <h3>Manual jobs I&rsquo;ve replaced.</h3>
+            <ul>
+              <li className="done">WhatsApp head counts</li>
+              <li className="done">laminated checklist</li>
+              <li className="done">Excel claim form</li>
+              <li className="next">next: weekly driver matching</li>
+            </ul>
+          </div>
+
+          <div className="card p-ask rv">
+            <div className="glow" aria-hidden="true"></div>
+            <h3>Got a job that&rsquo;s still done by hand?</h3>
+            <a href="#talk">Tell me about it ›</a>
+          </div>
+
+          <div className="card p-next rv" style={vars({ '--d': '1' })}>
+            <div className="say">
+              <div className="lab">right now</div>
+              <h3>Finishing my degree, starting at Deloitte, still building for church.</h3>
+            </div>
+            <pre id="pcode" aria-hidden="true">
+              <span className="n">1</span><span className="kw">const</span> next = jobs{'\n'}
+              <span className="n">2</span>{'  '}.filter(j =&gt; j.<span className="kw">doneByHand</span>){'\n'}
+              <span className="n">3</span>{'  '}.sort(byHoursSaved){'\n'}
+              <span className="n">4</span>{'\n'}
+              <span className="n">5</span><span className="kw">for</span> (<span className="kw">const</span> job <span className="kw">of</span> next) {'{'}{'\n'}
+              <span className="n">6</span>{'  '}<span className="kw">await</span> build(job){'\n'}
+              <span className="n">7</span>{'}'}
+            </pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

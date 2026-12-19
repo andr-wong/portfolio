@@ -5,7 +5,7 @@ import Claim from './sections/Claim';
 import DayJobs from './sections/DayJobs';
 import Hero from './sections/Hero';
 import Ledger from './sections/Ledger';
-import Receipts from './sections/Receipts';
+import Profile from './sections/Profile';
 import Retired from './sections/Retired';
 import Stack from './sections/Stack';
 import TopNav from './sections/TopNav';
@@ -22,7 +22,7 @@ export default function TillPage() {
       <TopNav />
       <main>
         <Hero />
-        <Receipts />
+        <Profile />
         <Retired />
         <Stack />
         <DayJobs />

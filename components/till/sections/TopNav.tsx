@@ -1,4 +1,4 @@
-const SECTIONS = [['profile', 'Receipts'], ['projects', 'Retired'], ['stack', 'Stack'], ['shifts', 'Day jobs'], ['journey', 'Ledger'], ['talk', 'Claim']];
+const SECTIONS = [['profile', 'Profile'], ['projects', 'Retired'], ['stack', 'Stack'], ['shifts', 'Day jobs'], ['journey', 'Ledger'], ['talk', 'Claim']];
 
 // Fixed top bar. Below 900px the section links move into the menu, a receipt
 // that drops from the bar and also holds the by-app/by-hand switch.
