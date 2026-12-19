@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import Gallery from '@/components/travel/Gallery'
 import StoryDocument from '@/components/travel/StoryDocument'
 import { getAlbum, getAlbumSlugs, getTravelData } from '@/lib/travel/load'
 
@@ -30,6 +31,7 @@ export default async function AlbumPage({ params }: Props) {
   return (
     <main className="tv-main">
       <StoryDocument album={album} data={data} />
+      <Gallery album={album} data={data} />
       <nav className="tv-next" aria-label="More travel">
         {next.slug !== album.slug && <Link href={`/travel/${next.slug}`}>Next: {next.title} →</Link>}
         <Link href="/travel">All albums</Link>

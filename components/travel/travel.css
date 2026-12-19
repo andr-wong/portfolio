@@ -38,3 +38,18 @@
 .tv-seeall { margin-top: 1.5rem; padding: 0.75rem 1.1rem; min-height: 2.75rem; background: transparent; color: var(--tv-paper); border: 1px solid var(--tv-paper); border-radius: 999px; font: inherit; font-size: 0.9375rem; cursor: pointer; }
 .tv-seeall:hover { background: var(--tv-paper); color: var(--tv-ink); }
 .tv-next { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid var(--tv-line); font-size: 1.125rem; }
+.tv-gallery { position: fixed; inset: 0; z-index: 50; overflow-y: auto; overscroll-behavior: contain; background: var(--tv-ink); color: var(--tv-paper); padding: 0 clamp(1rem, 4vw, 2.5rem) 3rem; }
+.tv-gallery-bar { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; padding: 1rem 0; background: var(--tv-ink); border-bottom: 1px solid var(--tv-line); }
+.tv-gallery-bar h2 { flex: 1 1 12rem; margin: 0; }
+.tv-gallery button:not(.tv-thumb) { min-height: 2.75rem; padding: 0.5rem 1rem; background: transparent; color: var(--tv-paper); border: 1px solid var(--tv-paper); border-radius: 999px; font: inherit; font-size: 0.9375rem; cursor: pointer; }
+.tv-gallery button:not(.tv-thumb):hover { background: var(--tv-paper); color: var(--tv-ink); }
+.tv-gallery button[aria-disabled='true'] { opacity: 0.35; cursor: default; }
+.tv-gallery button[aria-disabled='true']:hover { background: transparent; color: var(--tv-paper); }
+.tv-grid { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 0.75rem; align-items: start; }
+.tv-thumb { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.tv-thumb img { display: block; width: 100%; height: auto; background-color: #1c1a18; background-size: cover; }
+.tv-large { margin: 1.5rem auto 0; max-width: 90rem; }
+.tv-large .tv-figure { margin: 0; }
+.tv-large .tv-figure img { max-height: calc(100vh - 12rem); object-fit: contain; margin: 0 auto; }
+.tv-large-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; }
+.tv-large-nav p { margin: 0; font-family: var(--font-mono), monospace; font-size: 0.8125rem; color: var(--tv-dim); }
