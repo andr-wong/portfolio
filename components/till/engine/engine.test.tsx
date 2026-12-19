@@ -170,6 +170,20 @@ describe('stylesheet', () => {
   it('keeps the display font on headings and body copy', () => {
     expect(css).toMatch(/:is\(h1, h2, h3, h4, \.lede[^{]*\) \{ font-family: var\(--disp\); \}/)
   })
+  it('only applies hover styles where a pointer can hover', () => {
+    const ungated = css.split('\n').filter((line) => line.includes(':hover') && !line.includes('(hover: hover) and (pointer: fine)'))
+    expect(ungated).toEqual([])
+  })
+  it('gives buttons a pressed state', () => {
+    expect(css).toMatch(/\.v7 :is\([^)]*\.btn[^)]*\):active \{ scale: \.97; \}/)
+  })
+  it('floats the phone further than the tablet behind it', () => {
+    const lift = (dev: string) => Number(css.match(new RegExp(`\\.p-hero \\.${dev} \\{[^}]*--lift: -(\\d+)px`))?.[1])
+    expect(lift('phone')).toBeGreaterThan(lift('tablet'))
+  })
+  it('holds the devices still for people who ask for less motion', () => {
+    expect(css).toMatch(/prefers-reduced-motion: reduce\) \{\s*\.v7 \.p-hero :is\(\.dev, \.shade\)[^}]*animation: none/)
+  })
   it('keeps the rules that live markup depends on', () => {
     for (const rule of ['.v7 .shifts:focus-visible {', '.v7 .ph .it.on .bx {', '.v7 .mini-sst .ph {']) expect(css).toContain(rule)
   })

@@ -7,9 +7,10 @@ import { startChecklist, startMap, startPiano, startRouter, startScan, startVisi
 import { createStage, type Stage } from './stage';
 import { startStack } from './stack';
 import { startTerminal } from './terminal';
+import { startTilt } from './tilt';
 
 export const SCENES: ((stage: Stage) => void)[] = [
-  startSheet, startLocalTime, startTyping, startBadges,
+  startSheet, startLocalTime, startTyping, startBadges, startTilt,
   startMap, startChecklist, startPiano, startRouter, startVision, startScan, startStack, startScrollProgress, startInk, startFooter,
 ];
 

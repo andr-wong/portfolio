@@ -49,6 +49,10 @@ describe('device pictures', () => {
     expect(document.querySelector('.p-hero .phone .screen .status')?.textContent).toContain('9:15')
   })
 
+  it('gives each device its own shadow so it can soften as the device lifts', () => {
+    expect(document.querySelectorAll('.p-hero .rig > .shade + .dev')).toHaveLength(2)
+  })
+
   it('puts a tablet-shaped capture in the tablet', () => {
     const { src, ratio } = shot('.p-hero .tablet .screen img')
     expect(src).toContain('/work/reimbursement-tablet.png')
