@@ -1,0 +1,28 @@
+/* 404 only. Builds on till.css: the receipt prints out once and gets stamped VOID, no engine needed. */
+.v7.nf { min-height: 100vh; }
+.v7.nf .hero { min-height: 100vh; }
+.v7.nf nav .wrap { justify-content: space-between; }
+.v7.nf h1 em { font-style: normal; }
+.v7.nf .lede { max-width: 34ch; }
+.v7.nf .cta { flex-wrap: wrap; }
+/* minmax(0, …): the receipt's dotted leaders would otherwise widen its column */
+.v7.nf .hero-row { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+
+.v7 .nf-till { position: relative; justify-self: center; width: min(380px, 100%); transform: rotate(-1.2deg); filter: drop-shadow(0 30px 40px rgba(0,0,0,.55)); }
+.v7 .nf-feed { margin: -12px 18px 0; overflow: hidden; }
+.v7 .nf-paper { position: relative; color: var(--ink); background: var(--paper); padding: 30px 24px 34px; font-size: 13px; line-height: 1.75; transform: translateY(-100%); animation: nf-print 1.6s steps(14) .3s forwards;
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 9px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 14px 9px repeat-x;
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 9px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 14px 9px repeat-x; }
+.v7 .nf-paper .row b { max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@keyframes nf-print { to { transform: none; } }
+.v7 .nf-stamp { right: 24px; bottom: 70px; font-size: 26px; animation: v7-thunk .45s cubic-bezier(.5,0,.75,0) 2.1s forwards; }
+
+@media (max-width: 900px) {
+  .v7.nf .hero-row { grid-template-columns: minmax(0, 1fr); }
+  .v7.nf .hero { min-height: 100svh; }
+  .v7.nf .nf-cv { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v7 .nf-paper { animation: none; transform: none; }
+  .v7 .nf-stamp { animation: none; transform: rotate(-14deg); opacity: .92; }
+}

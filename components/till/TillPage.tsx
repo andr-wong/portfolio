@@ -1,4 +1,4 @@
-import { Bricolage_Grotesque, JetBrains_Mono } from 'next/font/google';
+import { FONT_VARS } from './fonts';
 import StartEngine from './StartEngine';
 import Chrome from './sections/Chrome';
 import Claim from './sections/Claim';
@@ -12,12 +12,9 @@ import TopNav from './sections/TopNav';
 import './till.css';
 import './mobile.css';
 
-const display = Bricolage_Grotesque({ subsets: ['latin'], axes: ['opsz'], variable: '--font-display', display: 'swap' });
-const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
-
 export default function TillPage() {
   return (
-    <div className={`v7 ${display.variable} ${mono.variable}`} data-by="app" data-acc="orange">
+    <div className={`v7 ${FONT_VARS}`} data-by="app" data-acc="orange">
       <noscript><style>{'.v7 .rv{opacity:1;transform:none;filter:none}.v7 .paper{transform:none}'}</style></noscript>
       <TopNav />
       <main>
