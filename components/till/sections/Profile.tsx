@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { vars } from '../vars';
+import { ROUTE_LABEL, ROUTE_PATH, STOPS, toXY, VIEW_BOX } from './tripRoute';
 
 const SHOT_SIZES = '(max-width: 900px) 90vw, 560px';
 
@@ -14,8 +15,14 @@ export default function Profile() {
         <div className="pgrid">
           <div className="card p-hero rv">
             <div className="glow" aria-hidden="true"></div>
-            <div className="dev tablet" aria-hidden="true"><Image src="/work/reimbursement.png" alt="" width={1280} height={800} sizes={SHOT_SIZES} /></div>
-            <div className="dev phone" aria-hidden="true"><Image src="/work/headcount.png" alt="" width={1280} height={800} sizes={SHOT_SIZES} /></div>
+            <div className="rig tablet" aria-hidden="true"><i className="shade"></i><div className="dev"><div className="screen"><Image src="/work/reimbursement-tablet.png" alt="" width={2360} height={1640} sizes={SHOT_SIZES} /></div></div></div>
+            <div className="rig phone" aria-hidden="true">
+              <i className="shade"></i>
+              <div className="dev"><div className="screen">
+                <Image src="/work/headcount-phone-screen.png" alt="" width={780} height={1688} sizes="220px" />
+                <div className="status"><span>9:15</span><i className="island"></i><span className="batt"><i></i></span></div>
+              </div></div>
+            </div>
             <h3>I turn jobs people do <span className="acc">by hand</span> into software.</h3>
           </div>
 
@@ -33,13 +40,20 @@ export default function Profile() {
           <div className="card p-trip rv">
             <div className="lab">Oct → Nov 2026</div>
             <h3>53 days solo across Asia, planned in an app I built for it.</h3>
-            <svg className="route" viewBox="0 0 500 170" preserveAspectRatio="none" aria-hidden="true">
-              <path className="land" d="M0 120 Q60 60 140 90 T300 70 T500 90 V170 H0Z" />
-              <path className="path" d="M30 150 C 120 40, 200 140, 270 80 S 400 30, 470 100" />
-              <circle cx="30" cy="150" r="5" /><circle cx="270" cy="80" r="4" /><circle cx="470" cy="100" r="5" />
-              <g className="plane"><path d="M-8 -3 L8 0 L-8 3 L-5 0Z" /></g>
+            <p className="note">65 commits on the road</p>
+            <svg className="route" viewBox={VIEW_BOX} role="img" aria-label={ROUTE_LABEL}>
+              <path className="path" d={ROUTE_PATH} />
+              {STOPS.map((stop) => {
+                const [x, y] = toXY(stop), [dx, dy, anchor] = stop.label;
+                return (
+                  <g key={stop.name} className={stop.minor ? 'minor' : undefined}>
+                    <circle cx={x} cy={y} r="4" />
+                    <text x={x + dx} y={y + dy} textAnchor={anchor}>{stop.name}</text>
+                  </g>
+                );
+              })}
+              <g className="plane" style={{ offsetPath: `path("${ROUTE_PATH}")` }}><path d="M-8 -3 L8 0 L-8 3 L-5 0Z" /></g>
             </svg>
-            <p className="note onpic">65 commits on the road</p>
           </div>
 
           <div className="card p-church rv" style={vars({ '--d': '1' })}>
@@ -80,7 +94,7 @@ export default function Profile() {
           <div className="card p-next rv" style={vars({ '--d': '1' })}>
             <div className="say">
               <div className="lab">right now</div>
-              <h3>Finishing my degree, starting at Deloitte, still building for church.</h3>
+              <h3>Graduated in 2026, starting at Deloitte, still building for church.</h3>
             </div>
             <pre aria-hidden="true"><code id="pcode">
               <span className="n">1</span><span className="kw">const</span> next = jobs{'\n'}
