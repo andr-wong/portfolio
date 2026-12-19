@@ -10,7 +10,7 @@ const REPLIES: Record<string, string> = {
   trip: '53 days solo across Asia, Oct–Nov 2026, run on an offline-first app I wrote.\n268 commits, 65 of them made during the trip. Family had an invite-only "I\'m safe" view.',
   detector: 'Public Kaggle AUROC 0.877 → 0.9101 after a "defang" step for invisible Unicode and look-alike letters.\nBinned: 0.988 (leaked labels), 0.61 (bigger model on unseen domains). High Distinction.',
   hackathon: 'Mapster · 2nd place, CSC × UPC Hackathon 2025, with the HackerCodex team.',
-  contact: 'Form:      "Lodge a claim", at the bottom of this page\nGitHub:    github.com/andr-wong\nLinkedIn:  linkedin.com/in/andrwong',
+  contact: 'Form:      "Get in touch", at the bottom of this page\nGitHub:    github.com/andr-wong\nLinkedIn:  linkedin.com/in/andrwong',
 };
 
 export function reply(command: string): string | null {

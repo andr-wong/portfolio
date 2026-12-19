@@ -8,8 +8,8 @@ export default function Retired() {
     <>
     <section id="projects">
       <div className="wrap">
-        <div className="secno rv">No. 02 <i></i> RETIRED</div>
-        <h2 className="rv">Retired by <span className="acc">software</span></h2>
+        <div className="secno rv">No. 02 <i></i> REPLACED</div>
+        <h2 className="rv">Replaced by <span className="acc">software</span></h2>
         <p className="h2sub rv" style={vars({ '--d': '1' })}>Each one started as somebody&apos;s manual job.</p>
         <div className="projects">
           <a className="proj rv" href="https://hcf-reimbursement-portal.vercel.app" target="_blank" rel="noopener"><div className="pic"><Image src="/work/reimbursement.png" alt="" width={1280} height={800} sizes="(max-width: 900px) 100vw, 700px" /></div><div className="was">replaces: <span className="x">a fixed Excel form and receipts emailed around</span></div><h3>Reimbursement Portal <em>DEPLOYED</em></h3><p>Claude reads the store, date, total and GST off a photo. Sent claims lock, in the database, not just the UI.</p><div className="fact"><span><b>~560</b>tests</span><span><b>4</b>access levels</span><span><b>5</b>claim states</span></div><div className="foot"><div className="chips"><span>Next.js</span><span>Supabase</span><span>Claude API</span><span>Vitest</span></div><span className="go">Open app <i>↗</i></span></div></a>

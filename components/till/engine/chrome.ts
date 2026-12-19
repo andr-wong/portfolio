@@ -14,7 +14,7 @@ export function startReveals({ root, $, $$, on, whenSeen }: Stage) {
   });
 }
 
-const SECTIONS = [['profile', 'RECEIPTS'], ['projects', 'RETIRED'], ['stack', 'STACK'], ['shifts', 'DAY JOBS'], ['journey', 'LEDGER'], ['talk', 'CLAIM']];
+const SECTIONS = [['profile', 'PROFILE'], ['projects', 'WORK'], ['stack', 'STACK'], ['shifts', 'DAY JOBS'], ['journey', 'LEDGER'], ['talk', 'CONTACT']];
 
 // Scroll-driven: the timeline fill, and the receipt printing down the right edge.
 export function startScrollProgress({ $, $$, on }: Stage) {
@@ -70,7 +70,7 @@ export function startModes({ root, $, $$, on, after, toast }: Stage) {
     after(280, () => { root.dataset.by = hand ? 'hand' : 'app'; });
     $('#byHand').classList.toggle('on', hand);
     $('#byApp').classList.toggle('on', !hand);
-    toast(hand ? 'Now doing it all by hand. Slower, isn’t it?' : 'Back to the app.');
+    toast(hand ? 'By hand mode.' : 'By app mode.');
   };
   on($('#byHand'), 'click', () => setHand(true));
   on($('#byApp'), 'click', () => setHand(false));

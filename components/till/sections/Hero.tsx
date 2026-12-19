@@ -40,7 +40,7 @@ export default function Hero() {
                   <div className="tiny">GST checked: total ÷ 11 ✓</div>
                   <div className="barcode"></div>
                   <div className="thanks">KEEP FOR YOUR RECORDS</div>
-                  <div className="stamp" id="stamp">APPROVED<small>BY THE APP</small></div>
+                  <div className="stamp" id="stamp">PAID</div>
                 </div>
               </div>
             </div></div>

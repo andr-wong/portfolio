@@ -75,7 +75,6 @@ html:has(.v7) { scroll-behavior: smooth; }
 .v7 .barcode { height: 46px; margin: 14px 10px 6px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 7px, transparent 7px 8px, var(--ink) 8px 9px, transparent 9px 13px, var(--ink) 13px 16px, transparent 16px 17px); }
 .v7 .thanks { text-align: center; font-size: 11px; letter-spacing: .2em; }
 .v7 .stamp { position: absolute; right: 30px; bottom: 44px; background: rgba(242,238,228,.82); z-index: 2; padding: 8px 14px; border: 3px solid var(--acc); border-radius: 8px; color: var(--acc); font-weight: 800; font-size: 20px; letter-spacing: .12em; text-align: center; line-height: 1.1; transform: rotate(-14deg) scale(2.4); opacity: 0; }
-.v7 .stamp small { display: block; font-size: 9px; letter-spacing: .2em; }
 .v7 .stamp.on { animation: v7-thunk .45s cubic-bezier(.5,0,.75,0) forwards; }
 @keyframes v7-thunk { to { transform: rotate(-14deg) scale(1); opacity: .92; } }
 .v7 .till.shake { animation: v7-shake .3s; }

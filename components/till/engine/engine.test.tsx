@@ -128,6 +128,15 @@ describe('startEngine', () => {
     stop()
   })
 
+  it('uses the plain wording', () => {
+    const text = root.textContent!
+    for (const gone of ['Retired by', 'Lodge a claim', 'APPROVED', 'BY THE APP', 'Slower, isn']) expect(text).not.toContain(gone)
+    expect(root.querySelector('#projects h2')!.textContent).toBe('Replaced by software')
+    expect(root.querySelector('#talk h2')!.textContent).toBe('Get in touch')
+    expect(root.querySelector('#stamp')!.textContent).toBe('PAID')
+    expect(reply('contact')).toContain('"Get in touch", at the bottom of this page')
+  })
+
   it('has no dead links', () => {
     const hrefs = [...root.querySelectorAll('a')].map((a) => a.getAttribute('href')!)
     for (const href of hrefs) {
